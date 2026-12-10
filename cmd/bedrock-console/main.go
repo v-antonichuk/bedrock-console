@@ -146,6 +146,9 @@ func runHelper(args []string) error {
 	srv := &helper.Server{Policy: pol, Log: log, PeerUID: helper.PeerUID,
 		Datasets: &helper.Datasets{Policy: pol, Run: run, Chown: os.Chown, Chmod: os.Chmod,
 			Shares: source.Shares{Run: run, EtabPath: pol.EtabPath}}}
+	if pol.UserGroup != "" {
+		srv.Users = &helper.Users{Policy: pol, Run: run, Input: run.RunInput, PasswdPath: "/etc/passwd"}
+	}
 	l, err := srv.Listen()
 	if err != nil {
 		return err

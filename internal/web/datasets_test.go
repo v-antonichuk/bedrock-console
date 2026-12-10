@@ -23,6 +23,7 @@ import (
 type zfsNode struct {
 	mu      sync.Mutex
 	changes []string
+	stdin   []string
 }
 
 var changeAnswers = map[string]string{
@@ -38,7 +39,10 @@ var changeAnswers = map[string]string{
 
 func (z *zfsNode) Run(ctx context.Context, name string, args ...string) ([]byte, error) {
 	cmd := name + " " + strings.Join(args, " ")
-	for _, verb := range []string{"zfs create ", "zfs set ", "zfs inherit ", "zfs destroy "} {
+	if cmd == "pdbedit -L -v" {
+		return []byte(pdbeditAlice), nil
+	}
+	for _, verb := range []string{"zfs create ", "zfs set ", "zfs inherit ", "zfs destroy ", "useradd ", "userdel ", "smbpasswd "} {
 		if strings.HasPrefix(cmd, verb) {
 			z.mu.Lock()
 			z.changes = append(z.changes, cmd)
@@ -72,7 +76,13 @@ func newWritableServer(t *testing.T) (*httptest.Server, *zfsNode) {
 		Pools: []string{"data", "apps"}, Protected: []string{"data/media", "apps/appdata", "apps/stacks"},
 		Reserved: []string{"apps/engine", "data/backups"},
 		Presets:  map[string]helper.Preset{"share": {User: me.Username, Group: grp.Name, Mode: "2775"}}}
+	pol.UserGroup, pol.UserUIDMin, pol.UserUIDMax = "bedrock-nas", 3000, 3999
+	passwd := filepath.Join(dir, "passwd")
+	if err := os.WriteFile(passwd, []byte(passwdFile), 0o600); err != nil {
+		t.Fatal(err)
+	}
 	hs := &helper.Server{Policy: pol, Log: slog.New(slog.NewTextHandler(io.Discard, nil)),
+		Users:   &helper.Users{Policy: pol, Run: node, Input: node.Input, PasswdPath: passwd},
 		PeerUID: func(net.Conn) (int, error) { return 1000, nil },
 		Datasets: &helper.Datasets{Policy: pol, Run: node,
 			Shares: source.Shares{Run: commands, EtabPath: filepath.Join(srcData, "etab.txt")},

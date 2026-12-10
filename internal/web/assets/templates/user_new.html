@@ -1,0 +1,27 @@
+{{define "title"}}New user{{end}}
+{{define "content"}}
+<h1>New NAS user</h1>
+<section class="card form">
+  {{with .Error}}<p class="alert" role="alert">{{.}}</p>{{end}}
+  <form method="post" action="/users/new">
+    <input type="hidden" name="csrf" value="{{.Session.CSRF}}">
+    <label for="name">User name</label>
+    <input id="name" name="name" value="{{.Name}}" required maxlength="32" pattern="[a-z_][a-z0-9_-]*" autocomplete="off" aria-describedby="name-hint">
+    <p id="name-hint" class="muted small">Lowercase letters, digits, '_' or '-'. This is the login for Samba.</p>
+    <label for="full_name">Full name</label>
+    <input id="full_name" name="full_name" value="{{.FullName}}" maxlength="64" autocomplete="off">
+    <label for="uid">uid (optional)</label>
+    <input id="uid" name="uid" value="{{.UID}}" inputmode="numeric" autocomplete="off" aria-describedby="uid-hint">
+    <p id="uid-hint" class="muted small">Leave empty for the next free one. Set it to match files from an old system, e.g. 3000 for a TrueNAS user.</p>
+    {{template "passwords"}}
+    <div class="buttons"><button type="submit">Create</button> <a href="/users">Cancel</a></div>
+  </form>
+</section>
+{{end}}
+{{define "passwords"}}
+    <label for="password">Samba password</label>
+    <input id="password" name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password" aria-describedby="pw-hint">
+    <p id="pw-hint" class="muted small">At least 12 characters.</p>
+    <label for="confirm">Repeat the password</label>
+    <input id="confirm" name="confirm" type="password" required minlength="12" maxlength="128" autocomplete="new-password">
+{{end}}

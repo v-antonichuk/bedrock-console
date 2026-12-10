@@ -31,6 +31,7 @@ type Response struct {
 type Server struct {
 	Policy   *Policy
 	Datasets *Datasets
+	Users    *Users
 	Log      *slog.Logger
 	// PeerUID returns the connecting process's uid (SO_PEERCRED on Linux).
 	PeerUID func(net.Conn) (int, error)
@@ -92,55 +93,13 @@ func (s *Server) handle(ctx context.Context, c net.Conn) {
 	if err != nil {
 		resp.Error = err.Error()
 	}
-	if req.Op != "policy" && req.Op != "dataset.usage" {
-		s.Log.Info("operation", "op", req.Op, "args", string(req.Args), "ok", err == nil, "err", resp.Error)
+	if !readOnly[req.Op] {
+		s.Log.Info("operation", "op", req.Op, "args", redact(req.Args), "ok", err == nil, "err", resp.Error)
 	}
 	writeResp(c, resp)
 }
 
 func writeResp(c net.Conn, r Response) { _ = json.NewEncoder(c).Encode(r) }
-
-func (s *Server) dispatch(ctx context.Context, req Request) (json.RawMessage, error) {
-	ctx, cancel := context.WithTimeout(ctx, 90*time.Second)
-	defer cancel()
-	switch req.Op {
-	case "policy":
-		return json.Marshal(s.Policy.Public())
-	case "dataset.create":
-		var a CreateArgs
-		if err := strictDecode(req.Args, &a); err != nil {
-			return nil, err
-		}
-		name, err := s.Datasets.Create(ctx, a)
-		if err != nil {
-			return nil, err
-		}
-		return json.Marshal(name)
-	case "dataset.update":
-		var a UpdateArgs
-		if err := strictDecode(req.Args, &a); err != nil {
-			return nil, err
-		}
-		return nil, s.Datasets.Update(ctx, a)
-	case "dataset.usage":
-		var name string
-		if err := json.Unmarshal(req.Args, &name); err != nil {
-			return nil, err
-		}
-		u, err := s.Datasets.Usage(ctx, name)
-		if err != nil {
-			return nil, err
-		}
-		return json.Marshal(u)
-	case "dataset.destroy":
-		var a DestroyArgs
-		if err := strictDecode(req.Args, &a); err != nil {
-			return nil, err
-		}
-		return nil, s.Datasets.Destroy(ctx, a)
-	}
-	return nil, fmt.Errorf("unknown operation %q", req.Op)
-}
 
 func strictDecode(raw json.RawMessage, v any) error {
 	dec := json.NewDecoder(bytes.NewReader(raw))

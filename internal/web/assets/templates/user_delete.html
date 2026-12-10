@@ -1,0 +1,15 @@
+{{define "title"}}Delete {{.Name}}{{end}}
+{{define "content"}}
+<h1>Delete <code>{{.Name}}</code></h1>
+<section class="card form">
+  {{with .Error}}<p class="alert" role="alert">{{.}}</p>{{end}}
+  <p>The account and its Samba password are removed. Files it owns stay, shown with its numeric uid; a new user with the same uid owns them again.</p>
+  <form method="post" action="/users/delete">
+    <input type="hidden" name="csrf" value="{{.Session.CSRF}}">
+    <input type="hidden" name="name" value="{{.Name}}">
+    <label for="confirm">Type <code>{{.Name}}</code> to confirm</label>
+    <input id="confirm" name="confirm" required autocomplete="off">
+    <div class="buttons"><button type="submit" class="danger">Delete user</button> <a href="/users">Cancel</a></div>
+  </form>
+</section>
+{{end}}

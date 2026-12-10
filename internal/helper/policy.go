@@ -30,6 +30,10 @@ type Policy struct {
 	Reserved  []string          `json:"reserved"`
 	Presets   map[string]Preset `json:"presets"`
 	EtabPath  string            `json:"etab_path"`
+	// NAS users: the helper manages only accounts with a uid in [UserUIDMin, UserUIDMax], primary group UserGroup.
+	UserGroup  string `json:"user_group"`
+	UserUIDMin int    `json:"user_uid_min"`
+	UserUIDMax int    `json:"user_uid_max"`
 }
 
 // LoadPolicy reads and validates the policy file.
@@ -46,6 +50,9 @@ func LoadPolicy(path string) (*Policy, error) {
 	}
 	if p.Socket == "" || len(p.Pools) == 0 || p.ClientUID <= 0 {
 		return nil, errors.New("policy: socket, pools and client_uid are required")
+	}
+	if p.UserGroup != "" && (p.UserUIDMin < 1000 || p.UserUIDMax < p.UserUIDMin) {
+		return nil, errors.New("policy: user_uid_min must be at least 1000 and not above user_uid_max")
 	}
 	for name, pr := range p.Presets {
 		if _, err := parseMode(pr.Mode); err != nil || pr.User == "" || pr.Group == "" {
@@ -115,6 +122,9 @@ type Public struct {
 	Protected []string `json:"protected"`
 	Reserved  []string `json:"reserved"`
 	Presets   []string `json:"presets"`
+	UserGroup string   `json:"user_group"`
+	UIDMin    int      `json:"user_uid_min"`
+	UIDMax    int      `json:"user_uid_max"`
 }
 
 // Public returns the policy without socket or identity details.
@@ -124,7 +134,8 @@ func (p *Policy) Public() Public {
 		names = append(names, n)
 	}
 	slices.Sort(names)
-	return Public{Pools: p.Pools, Protected: p.Protected, Reserved: p.Reserved, Presets: names}
+	return Public{Pools: p.Pools, Protected: p.Protected, Reserved: p.Reserved, Presets: names,
+		UserGroup: p.UserGroup, UIDMin: p.UserUIDMin, UIDMax: p.UserUIDMax}
 }
 
 // CanCreateUnder mirrors Policy.CanCreateUnder for the web (display only; the helper decides).

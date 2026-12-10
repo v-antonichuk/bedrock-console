@@ -75,6 +75,13 @@ func (s *Server) Handler() (http.Handler, error) {
 	mux.Handle("GET /storage/delete", s.requireAuth(http.HandlerFunc(s.datasetDeletePage)))
 	mux.Handle("POST /storage/delete", s.requireAuth(http.HandlerFunc(s.datasetDestroy)))
 	mux.Handle("GET /shares", s.requireAuth(http.HandlerFunc(s.shares)))
+	for path, h := range map[string]http.HandlerFunc{
+		"GET /users": s.users, "GET /users/new": s.userNewPage, "POST /users/new": s.userCreate,
+		"GET /users/password": s.userPasswordPage, "POST /users/password": s.userPassword,
+		"POST /users/enable": s.userEnable, "GET /users/delete": s.userDeletePage, "POST /users/delete": s.userDelete,
+	} {
+		mux.Handle(path, s.requireAuth(h))
+	}
 	mux.Handle("GET /cluster", s.requireAuth(http.HandlerFunc(s.cluster)))
 	return securityHeaders(http.NewCrossOriginProtection().Handler(mux)), nil
 }

@@ -16,6 +16,7 @@
     <a href="/" {{if eq .Page "overview"}}aria-current="page"{{end}}>Overview</a>
     <a href="/storage" {{if eq .Page "storage"}}aria-current="page"{{end}}>Storage</a>
     <a href="/shares" {{if eq .Page "shares"}}aria-current="page"{{end}}>Shares</a>
+    <a href="/users" {{if eq .Page "users"}}aria-current="page"{{end}}>Users</a>
     <a href="/cluster" {{if eq .Page "cluster"}}aria-current="page"{{end}}>Cluster</a>
   </nav>
   <form method="post" action="/logout" class="logout">

@@ -1,0 +1,33 @@
+{{define "title"}}Users{{end}}
+{{define "content"}}
+<h1>NAS users</h1>
+{{with .Done}}<p class="notice" role="status">User <code>{{$.DoneName}}</code> {{if eq . "password"}}has a new password{{else}}{{.}}{{end}}.</p>{{end}}
+{{with .Policy}}
+<section class="card">
+  <div class="heading"><h2>Accounts</h2><a class="button" href="/users/new">New user</a></div>
+  <p class="muted small">Samba logins for the shares. No shell, no home folder; primary group <code>{{.UserGroup}}</code>; uid {{.UIDMin}} to {{.UIDMax}}.</p>
+  {{if $.Users}}
+  <table>
+    <thead><tr><th scope="col">User</th><th scope="col">Full name</th><th scope="col">uid</th><th scope="col">Samba</th><th scope="col">Actions</th></tr></thead>
+    <tbody>
+    {{range $.Users}}
+      <tr><th scope="row">{{.Name}}</th><td>{{.FullName}}</td><td>{{.UID}}</td>
+        <td>{{if not .Samba}}<span class="warn">no password</span>{{else if .Disabled}}<span class="bad">disabled</span>{{else}}<span class="ok">enabled</span>{{end}}</td>
+        <td class="actions">
+          <a href="/users/password?name={{.Name}}">{{if .Samba}}Password{{else}}Set password{{end}}</a>
+          {{if .Samba}}<form method="post" action="/users/enable" class="inline">
+            <input type="hidden" name="csrf" value="{{$.Session.CSRF}}"><input type="hidden" name="name" value="{{.Name}}">
+            <input type="hidden" name="enabled" value="{{if .Disabled}}true{{else}}false{{end}}">
+            <button type="submit" class="link">{{if .Disabled}}Enable{{else}}Disable{{end}}</button>
+          </form>{{end}}
+          <a class="danger" href="/users/delete?name={{.Name}}">Delete</a>
+        </td></tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{else}}
+  <p class="warn">No NAS users yet, so nobody can log in to the shares. Add one.</p>
+  {{end}}
+</section>
+{{end}}
+{{end}}

@@ -1,5 +1,13 @@
 # Changelog
 
+## [v0.3.0] - 10 Dec 2026
+
+### Added
+- Users page: NAS users (Samba logins) with create, password, enable/disable and delete
+- Helper operations `user.list`, `user.create`, `user.password`, `user.enable`, `user.delete`; only uids in the policy range (`user_uid_min`..`user_uid_max`), primary group `user_group`, no shell or home
+- Samba passwords go to `smbpasswd` on stdin only; helper logs redact password fields
+- Optional uid on create, to reclaim files from an old system (e.g. TrueNAS uid 3000)
+
 ## [v0.2.0] - 10 Dec 2026
 
 ### Added

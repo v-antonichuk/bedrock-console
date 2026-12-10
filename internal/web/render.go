@@ -13,7 +13,7 @@ import (
 )
 
 var pageNames = []string{"login", "overview", "storage", "shares", "cluster",
-	"dataset_new", "dataset_edit", "dataset_delete"}
+	"dataset_new", "dataset_edit", "dataset_delete", "users", "user_new", "user_password", "user_delete"}
 
 func parsePages() (map[string]*template.Template, error) {
 	pages := map[string]*template.Template{}
@@ -34,7 +34,8 @@ func (s *Server) render(w http.ResponseWriter, r *http.Request, page string, sta
 	data["Version"] = s.Version
 	data["Session"] = session(r)
 	data["Writable"] = s.Helper != nil
-	data["NoRefresh"] = strings.HasPrefix(page, "dataset_") // forms must not be replaced while typing
+	// Forms must not be replaced while typing.
+	data["NoRefresh"] = strings.HasPrefix(page, "dataset_") || strings.HasPrefix(page, "user_")
 	var buf bytes.Buffer
 	if err := s.pages[page].Execute(&buf, data); err != nil {
 		s.Log.Error("render", "page", page, "err", err)

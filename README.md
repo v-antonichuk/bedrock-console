@@ -2,7 +2,7 @@
 
 A small web UI for a [Bedrock](https://github.com/v-antonichuk/berock) homelab node: ZFS pools and datasets, SMB and NFS shares, disk health, server statistics and the k3s cluster, on one page per topic. It is a single Go binary with no JavaScript framework and no database.
 
-**v0.2 creates, edits and deletes datasets.** Everything else is still read-only and changes through Ansible in the bedrock repo. Shares, NAS users and snapshot policies come next, following bedrock ADR 0005: the Console owns those objects, Ansible keeps the platform.
+**v0.3 manages datasets and NAS users.** Everything else is still read-only and changes through Ansible in the bedrock repo. Shares and snapshot policies come next, following bedrock ADR 0005: the Console owns those objects, Ansible keeps the platform.
 
 ## What it shows
 
@@ -11,6 +11,7 @@ A small web UI for a [Bedrock](https://github.com/v-antonichuk/berock) homelab n
 | Overview | Uptime, CPU, load, memory, ZFS ARC, 24-hour charts, pool health and scrub age, SMART status, temperature and NVMe wear, Docker container states, cluster and Argo CD summary, Prometheus targets that are down | Prometheus on `127.0.0.1:9090`, `zpool`, Kubernetes API |
 | Storage | Pools and all datasets with usage, compression, quotas, snapshot counts and mountpoints. Docker layer datasets are hidden. New dataset, edit (compression, record size, atime, quota) and delete, where the helper's policy allows | `zpool`, `zfs`, the helper |
 | Shares | Effective Samba shares and active NFS exports | `testparm -s`, `/var/lib/nfs/etab` |
+| Users | NAS users (Samba logins, uid range from the policy): create, set password, enable/disable, delete. No shell or home folder; the password goes to `smbpasswd` on stdin and never into logs | the helper (`/etc/passwd`, `pdbedit`) |
 | Cluster | Nodes, Argo CD applications, pods with readiness and restarts, links to Argo CD and Headlamp | Kubernetes API with a read-only token |
 
 When a source cannot be read, the page says so in a red box instead of showing blanks.
