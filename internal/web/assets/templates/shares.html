@@ -1,0 +1,35 @@
+{{define "title"}}Shares{{end}}
+{{define "content"}}
+<h1>Shares</h1>
+<section class="card">
+  <h2>SMB (Samba)</h2>
+  {{if .SMB}}
+  <table>
+    <thead><tr><th scope="col">Share</th><th scope="col">Path</th><th scope="col">Access</th><th scope="col">Users</th><th scope="col">Comment</th></tr></thead>
+    <tbody>
+    {{range .SMB}}
+      <tr><th scope="row">{{.Name}}</th><td><code>{{.Path}}</code></td>
+        <td>{{if .ReadOnly}}read-only{{else}}read-write{{end}}</td>
+        <td>{{if .ValidUsers}}{{.ValidUsers}}{{else}}<span class="warn">anyone with an account</span>{{end}}</td>
+        <td>{{.Comment}}</td></tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{else}}<p class="warn">No SMB shares are configured.</p>{{end}}
+</section>
+<section class="card">
+  <h2>NFS</h2>
+  {{if .NFS}}
+  <table>
+    <thead><tr><th scope="col">Path</th><th scope="col">Clients</th><th scope="col">Access</th><th scope="col">Options</th></tr></thead>
+    <tbody>
+    {{range .NFS}}
+      <tr><th scope="row"><code>{{.Path}}</code></th><td>{{.Client}}</td>
+        <td>{{if .ReadOnly}}read-only{{else}}read-write{{end}}</td>
+        <td class="small">{{range $i, $o := .Options}}{{if $i}}, {{end}}{{$o}}{{end}}</td></tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{else}}<p class="warn">No NFS exports are active.</p>{{end}}
+</section>
+{{end}}

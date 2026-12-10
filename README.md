@@ -1,0 +1,49 @@
+# Bedrock Console
+
+A small web UI for a [Bedrock](https://github.com/v-antonichuk/berock) homelab node: ZFS pools and datasets, SMB and NFS shares, disk health, server statistics and the k3s cluster, on one page per topic. It is a single Go binary with no JavaScript framework and no database.
+
+**v0.1 is read-only.** Every change still goes through Ansible in the bedrock repo. Write features (datasets, shares, NAS users, snapshot policies) come later, following bedrock ADR 0005: the Console will own those objects, Ansible keeps the platform.
+
+## What it shows
+
+| Page | Contents | Source |
+|---|---|---|
+| Overview | Uptime, CPU, load, memory, ZFS ARC, 24-hour charts, pool health and scrub age, SMART status, temperature and NVMe wear, Docker container states, cluster and Argo CD summary, Prometheus targets that are down | Prometheus on `127.0.0.1:9090`, `zpool`, Kubernetes API |
+| Storage | Pools and all datasets with usage, compression, quotas, snapshot counts and mountpoints. Docker layer datasets are hidden | `zpool`, `zfs` |
+| Shares | Effective Samba shares and active NFS exports | `testparm -s`, `/var/lib/nfs/etab` |
+| Cluster | Nodes, Argo CD applications, pods with readiness and restarts, links to Argo CD and Headlamp | Kubernetes API with a read-only token |
+
+When a source cannot be read, the page says so in a red box instead of showing blanks.
+
+## How it runs
+
+The bedrock `console` Ansible role installs a pinned release (SHA256-checked), creates the unprivileged `console` user, writes `/etc/bedrock-console/config.json`, generates the admin password into `/root/.bedrock-secrets/console-admin` and opens port 8443 to the LAN only. The Console:
+
+- runs as a normal user: reading ZFS works through `/dev/zfs`, nothing needs root in v0.1
+- serves HTTPS itself on the LAN address, so it keeps working when k3s is down; the certificate file is reloaded when Ansible renews it
+- uses one admin account (argon2id hash), 12-hour sessions in memory, `Secure`/`HttpOnly`/`SameSite=Strict` cookies, CSRF tokens, an Origin check on every POST and a 15-minute lockout after 5 failed logins
+- sends a strict Content-Security-Policy (no inline scripts or styles), HSTS and `frame-ancestors 'none'`
+- draws charts as server-side SVG; the only script refreshes the page content every 30 seconds while the tab is visible
+
+## Commands
+
+```
+bedrock-console serve -config /etc/bedrock-console/config.json
+bedrock-console hash-password < password-file   # prints an argon2id hash; the password is read from stdin
+bedrock-console version
+```
+
+## Development
+
+Needs Go (version in `go.mod`).
+
+```
+make lint test build    # gofmt, go vet, tests with the race detector, local binary
+make release-dist       # linux-amd64 tarball and sha256sums.txt in dist/
+```
+
+Tests replay real output captured on a Bedrock node (`internal/source/testdata`, `internal/web/testdata`), with LAN addresses replaced by documentation ranges. The web tests log in and click through every page over real HTTPS with the full middleware chain.
+
+Releases: push a `vX.Y.Z` tag. The release workflow runs the tests, builds the tarball and publishes it with `sha256sums.txt`; then pin the version and SHA256 in bedrock's `inventory/group_vars/all/versions.yml`.
+
+See [CHANGELOG.md](CHANGELOG.md), [TROUBLESHOOTING.md](TROUBLESHOOTING.md) and [docs/adr](docs/adr).

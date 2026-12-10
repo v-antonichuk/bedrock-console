@@ -1,0 +1,20 @@
+  pool: apps
+ state: ONLINE
+config:
+
+	NAME                                          STATE     READ WRITE CKSUM
+	apps                                          ONLINE       0     0     0
+	  nvme-SPCC_M.2_PCIe_SSD_SERIAL0000000001  ONLINE       0     0     0
+
+errors: No known data errors
+
+  pool: data
+ state: ONLINE
+  scan: scrub repaired 0B in 00:00:11 with 0 errors on Mon Sep 28 22:06:01 2026
+config:
+
+	NAME                                    STATE     READ WRITE CKSUM
+	data                                    ONLINE       0     0     0
+	  00000000-0000-4000-8000-000000000001  ONLINE       0     0     0
+
+errors: No known data errors

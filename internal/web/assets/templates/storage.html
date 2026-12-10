@@ -1,0 +1,37 @@
+{{define "title"}}Storage{{end}}
+{{define "content"}}
+<h1>Storage</h1>
+<section class="card">
+  <h2>Pools</h2>
+  <table>
+    <thead><tr><th scope="col">Pool</th><th scope="col">Health</th><th scope="col">Allocated</th><th scope="col">Free</th><th scope="col">Size</th><th scope="col">Scan</th></tr></thead>
+    <tbody>
+    {{range .Pools}}
+      <tr><th scope="row">{{.Name}}</th>
+        <td>{{if eq .Health "ONLINE"}}<span class="ok">ONLINE</span>{{else}}<span class="bad">{{.Health}}</span>{{end}}</td>
+        <td>{{bytes .Alloc}}</td><td>{{bytes .Free}}</td><td>{{bytes .Size}}</td>
+        <td>{{if .Scan}}{{.Scan}}{{else}}<span class="warn">never scrubbed</span>{{end}}</td></tr>
+    {{end}}
+    </tbody>
+  </table>
+</section>
+<section class="card">
+  <h2>Datasets</h2>
+  {{with .Hidden}}<p class="muted">Hidden: {{range $i, $p := .}}{{if $i}}, {{end}}<code>{{$p}}*</code>{{end}} (engine internals).</p>{{end}}
+  <table>
+    <thead><tr><th scope="col">Dataset</th><th scope="col">Used</th><th scope="col">Available</th><th scope="col">Referenced</th><th scope="col">Compression</th><th scope="col">Quota</th><th scope="col">Snapshots</th><th scope="col">Mountpoint</th></tr></thead>
+    <tbody>
+    {{range .Datasets}}
+      <tr>
+        <th scope="row" class="depth-{{.Depth}}">{{.Name}}</th>
+        <td>{{bytes .Used}}</td><td>{{bytes .Avail}}</td><td>{{bytes .Refer}}</td>
+        <td>{{.Compression}} · {{.Ratio}}x</td>
+        <td>{{if .Quota}}{{bytes .Quota}}{{else}}<span class="muted">none</span>{{end}}</td>
+        <td>{{.Snapshots}}</td>
+        <td><code>{{.Mountpoint}}</code></td>
+      </tr>
+    {{end}}
+    </tbody>
+  </table>
+</section>
+{{end}}

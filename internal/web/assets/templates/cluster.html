@@ -1,0 +1,51 @@
+{{define "title"}}Cluster{{end}}
+{{define "content"}}
+<h1>Cluster</h1>
+{{with .Links}}<p>Deeper tools: {{range $name, $url := .}}<a class="button" href="{{$url}}" rel="noopener">{{$name}}</a> {{end}}</p>{{end}}
+{{with .Cluster}}
+<section class="card">
+  <h2>Nodes</h2>
+  <table>
+    <thead><tr><th scope="col">Node</th><th scope="col">Status</th><th scope="col">Roles</th><th scope="col">Kubelet</th><th scope="col">OS</th></tr></thead>
+    <tbody>
+    {{range .Nodes}}
+      <tr><th scope="row">{{.Name}}</th>
+        <td>{{if .Ready}}<span class="ok">Ready</span>{{else}}<span class="bad">NotReady</span>{{end}}</td>
+        <td>{{range $i, $r := .Roles}}{{if $i}}, {{end}}{{$r}}{{end}}</td><td>{{.Kubelet}}</td><td>{{.OS}}</td></tr>
+    {{end}}
+    </tbody>
+  </table>
+</section>
+<section class="card">
+  <h2>Argo CD applications</h2>
+  <table>
+    <thead><tr><th scope="col">Application</th><th scope="col">Sync</th><th scope="col">Health</th><th scope="col">Revision</th></tr></thead>
+    <tbody>
+    {{range .Apps}}
+      <tr><th scope="row">{{.Name}}</th>
+        <td>{{if eq .Sync "Synced"}}<span class="ok">Synced</span>{{else}}<span class="bad">{{.Sync}}</span>{{end}}</td>
+        <td>{{if eq .Health "Healthy"}}<span class="ok">Healthy</span>{{else}}<span class="bad">{{.Health}}</span>{{end}}</td>
+        <td><code>{{.Revision}}</code></td></tr>
+    {{end}}
+    </tbody>
+  </table>
+</section>
+{{end}}
+{{with .Pods}}
+<section class="card">
+  <h2>Pods</h2>
+  <table>
+    <thead><tr><th scope="col">Namespace</th><th scope="col">Pod</th><th scope="col">Phase</th><th scope="col">Ready</th><th scope="col">Restarts</th><th scope="col">Started</th></tr></thead>
+    <tbody>
+    {{range .}}
+      <tr><td>{{.Namespace}}</td><th scope="row">{{.Name}}</th>
+        <td>{{if eq .Phase "Running"}}{{.Phase}}{{else if eq .Phase "Succeeded"}}<span class="muted">{{.Phase}}</span>{{else}}<span class="bad">{{.Phase}}</span>{{end}}</td>
+        <td>{{if eq .Ready .Containers}}{{.Ready}}/{{.Containers}}{{else}}<span class="bad">{{.Ready}}/{{.Containers}}</span>{{end}}</td>
+        <td>{{if gt .Restarts 5}}<span class="warn">{{.Restarts}}</span>{{else}}{{.Restarts}}{{end}}</td>
+        <td>{{ago .Started}}</td></tr>
+    {{end}}
+    </tbody>
+  </table>
+</section>
+{{end}}
+{{end}}

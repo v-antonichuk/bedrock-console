@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{block "title" .}}{{end}} · {{.Node}} · Bedrock Console</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <span class="brand">Bedrock <span class="muted">{{.Node}}</span></span>
+  {{if .Session.User}}
+  <nav aria-label="Main">
+    <a href="/" {{if eq .Page "overview"}}aria-current="page"{{end}}>Overview</a>
+    <a href="/storage" {{if eq .Page "storage"}}aria-current="page"{{end}}>Storage</a>
+    <a href="/shares" {{if eq .Page "shares"}}aria-current="page"{{end}}>Shares</a>
+    <a href="/cluster" {{if eq .Page "cluster"}}aria-current="page"{{end}}>Cluster</a>
+  </nav>
+  <form method="post" action="/logout" class="logout">
+    <input type="hidden" name="csrf" value="{{.Session.CSRF}}">
+    <button type="submit">Log out {{.Session.User}}</button>
+  </form>
+  {{end}}
+</header>
+<main id="main" {{if .Session.User}}data-refresh="30"{{end}}>
+{{with .Errors}}
+  <section class="alert" role="alert">
+    <h2>Some data could not be read</h2>
+    <ul>{{range .}}<li>{{.}}</li>{{end}}</ul>
+  </section>
+{{end}}
+{{block "content" .}}{{end}}
+</main>
+<footer class="muted">Bedrock Console {{.Version}} · read-only · changes go through Ansible (ADR 0005)</footer>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"zfs_pool_health","instance":"127.0.0.1:9134","job":"zfs","node":"bedrock-01","pool":"apps"},"value":[1796907907.130,"0"]},{"metric":{"__name__":"zfs_pool_health","instance":"127.0.0.1:9134","job":"zfs","node":"bedrock-01","pool":"data"},"value":[1796907907.130,"0"]}]}}

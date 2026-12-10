@@ -1,0 +1,347 @@
+{
+ "apiVersion": "v1",
+ "items": [
+  {
+   "apiVersion": "v1",
+   "kind": "Node",
+   "metadata": {
+    "annotations": {
+     "alpha.kubernetes.io/provided-node-ip": "192.0.2.190",
+     "csi.volume.kubernetes.io/nodeid": "{\"zfs.csi.openebs.io\":\"bedrock-01\"}",
+     "etcd.k3s.cattle.io/local-snapshots-timestamp": "2026-12-10T08:03:20-05:00",
+     "etcd.k3s.cattle.io/node-address": "192.0.2.190",
+     "etcd.k3s.cattle.io/node-name": "bedrock-01-caf38b0b",
+     "flannel.alpha.coreos.com/backend-data": "{\"VNI\":1,\"VtepMAC\":\"be:79:03:86:13:25\"}",
+     "flannel.alpha.coreos.com/backend-type": "vxlan",
+     "flannel.alpha.coreos.com/kube-subnet-manager": "true",
+     "flannel.alpha.coreos.com/public-ip": "192.0.2.190",
+     "k3s.io/hostname": "bedrock-01",
+     "k3s.io/internal-ip": "192.0.2.190",
+     "k3s.io/node-args": "[\"server\",\"--cluster-init\",\"true\",\"--write-kubeconfig-mode\",\"0600\",\"--data-dir\",\"/mnt/apps/.engine/k3s\",\"--node-name\",\"bedrock-01\",\"--node-ip\",\"192.0.2.190\",\"--advertise-address\",\"192.0.2.190\",\"--flannel-iface\",\"eth0\",\"--tls-san\",\"192.0.2.190\",\"--tls-san\",\"bedrock-01\",\"--disable\",\"traefik\",\"--disable\",\"local-storage\",\"--kubelet-arg\",\"root-dir=/mnt/apps/.engine/k3s/kubelet\",\"--kubelet-arg\",\"container-log-max-size=10Mi\",\"--kubelet-arg\",\"container-log-max-files=3\"]",
+     "k3s.io/node-config-hash": "IZ7YDP3G53ZM7QOJQCNIFOBF527ULPTVE34Y3BFVGB3NRDC6UWTA====",
+     "k3s.io/node-env": "{\"K3S_FLANNEL_VXLAN_PORT\":\"8472\",\"K3S_FLANNEL_VXLAN_VNI\":\"1\"}",
+     "node.alpha.kubernetes.io/ttl": "0",
+     "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+    },
+    "creationTimestamp": "2026-12-10T04:36:29Z",
+    "finalizers": [
+     "wrangler.cattle.io/managed-etcd-controller",
+     "wrangler.cattle.io/node"
+    ],
+    "labels": {
+     "beta.kubernetes.io/arch": "amd64",
+     "beta.kubernetes.io/instance-type": "k3s",
+     "beta.kubernetes.io/os": "linux",
+     "kubernetes.io/arch": "amd64",
+     "kubernetes.io/hostname": "bedrock-01",
+     "kubernetes.io/os": "linux",
+     "node-role.kubernetes.io/control-plane": "true",
+     "node-role.kubernetes.io/etcd": "true",
+     "node.kubernetes.io/instance-type": "k3s",
+     "openebs.io/nodeid": "bedrock-01",
+     "openebs.io/nodename": "bedrock-01"
+    },
+    "name": "bedrock-01",
+    "resourceVersion": "96480",
+    "uid": "43383ee1-f73d-41f7-81db-a1623e442462"
+   },
+   "spec": {
+    "podCIDR": "10.42.0.0/24",
+    "podCIDRs": [
+     "10.42.0.0/24"
+    ],
+    "providerID": "k3s://bedrock-01"
+   },
+   "status": {
+    "addresses": [
+     {
+      "address": "192.0.2.190",
+      "type": "InternalIP"
+     },
+     {
+      "address": "bedrock-01",
+      "type": "Hostname"
+     }
+    ],
+    "allocatable": {
+     "cpu": "8",
+     "ephemeral-storage": "472681328884",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "32616876Ki",
+     "pods": "110"
+    },
+    "capacity": {
+     "cpu": "8",
+     "ephemeral-storage": "497559293952",
+     "hugepages-1Gi": "0",
+     "hugepages-2Mi": "0",
+     "memory": "32616876Ki",
+     "pods": "110"
+    },
+    "conditions": [
+     {
+      "lastHeartbeatTime": "2026-12-10T13:03:25Z",
+      "lastTransitionTime": "2026-12-10T04:36:50Z",
+      "message": "Node is a voting member of the etcd cluster",
+      "reason": "MemberNotLearner",
+      "status": "True",
+      "type": "EtcdIsVoter"
+     },
+     {
+      "lastHeartbeatTime": "2026-12-10T13:03:19Z",
+      "lastTransitionTime": "2026-12-10T04:36:29Z",
+      "message": "kubelet has sufficient memory available",
+      "reason": "KubeletHasSufficientMemory",
+      "status": "False",
+      "type": "MemoryPressure"
+     },
+     {
+      "lastHeartbeatTime": "2026-12-10T13:03:19Z",
+      "lastTransitionTime": "2026-12-10T04:36:29Z",
+      "message": "kubelet has no disk pressure",
+      "reason": "KubeletHasNoDiskPressure",
+      "status": "False",
+      "type": "DiskPressure"
+     },
+     {
+      "lastHeartbeatTime": "2026-12-10T13:03:19Z",
+      "lastTransitionTime": "2026-12-10T04:36:29Z",
+      "message": "kubelet has sufficient PID available",
+      "reason": "KubeletHasSufficientPID",
+      "status": "False",
+      "type": "PIDPressure"
+     },
+     {
+      "lastHeartbeatTime": "2026-12-10T13:03:19Z",
+      "lastTransitionTime": "2026-12-10T04:36:29Z",
+      "message": "kubelet is posting ready status",
+      "reason": "KubeletReady",
+      "status": "True",
+      "type": "Ready"
+     }
+    ],
+    "daemonEndpoints": {
+     "kubeletEndpoint": {
+      "Port": 10250
+     }
+    },
+    "declaredFeatures": [
+     "ExtendWebSocketsToKubelet",
+     "InPlacePodLevelResourcesVerticalScaling",
+     "InPlacePodVerticalScalingInitContainers",
+     "RestartAllContainersOnContainerExits"
+    ],
+    "features": {
+     "supplementalGroupsPolicy": true
+    },
+    "images": [
+     {
+      "names": [
+       "quay.io/argoproj/argocd@sha256:49f36ec5292e8009ef43e6404bdc123d59c0d52f992f9a6c9ec85e011a735121",
+       "quay.io/argoproj/argocd:v3.6.4"
+      ],
+      "sizeBytes": 213662771
+     },
+     {
+      "names": [
+       "ghcr.io/headlamp-k8s/headlamp@sha256:8a0ef97527544baa2b35825940ddf4db6e2d09c30cd5aa31fd269ff604cc8b75",
+       "ghcr.io/headlamp-k8s/headlamp:v0.46.0"
+      ],
+      "sizeBytes": 108662466
+     },
+     {
+      "names": [
+       "docker.io/library/traefik@sha256:00c9734983e74ae35a1fc18eaee9e9da13f3dde95c4e45b3b8c3b60e0dbd2d17",
+       "docker.io/library/traefik:v3.8.0"
+      ],
+      "sizeBytes": 64244042
+     },
+     {
+      "names": [
+       "docker.io/rancher/klipper-helm@sha256:e2289066485f0bd74730401d3fbd91f6918c5e5bd100943aa743b6f39dfc3019",
+       "docker.io/rancher/klipper-helm:v0.14.0-build20261106"
+      ],
+      "sizeBytes": 63855335
+     },
+     {
+      "names": [
+       "docker.io/openebs/zfs-driver@sha256:0234692bb4a48b3e70d0bc25f3327ca2b6f1c93d57a066eea755a5c0d94bfb2d",
+       "docker.io/openebs/zfs-driver:2.11.2"
+      ],
+      "sizeBytes": 61092041
+     },
+     {
+      "names": [
+       "ghcr.io/dexidp/dex@sha256:65b72ca0f4b0bf6d4ada84ec21da8851782563404ac7b8f926923d27ceced9ab",
+       "ghcr.io/dexidp/dex:v2.46.1"
+      ],
+      "sizeBytes": 50569589
+     },
+     {
+      "names": [
+       "ecr-public.aws.com/docker/library/redis@sha256:2cc044fc5a07c9b701f8f1255a309ae9ad7856e694ac03513bf3648c01e40763",
+       "ecr-public.aws.com/docker/library/redis:8.6.4-alpine"
+      ],
+      "sizeBytes": 34498212
+     },
+     {
+      "names": [
+       "registry.k8s.io/sig-storage/csi-provisioner@sha256:d5e46da8aff7d73d6f00c761dae94472bcda6e78f4f17b3802dc89d44de0111b",
+       "registry.k8s.io/sig-storage/csi-provisioner:v5.2.0"
+      ],
+      "sizeBytes": 34139327
+     },
+     {
+      "names": [
+       "registry.k8s.io/sig-storage/csi-resizer@sha256:8ddd178ba5d08973f1607f9b84619b58320948de494b31c9d7cd5375b316d6d4",
+       "registry.k8s.io/sig-storage/csi-resizer:v1.13.2"
+      ],
+      "sizeBytes": 32421536
+     },
+     {
+      "names": [
+       "registry.k8s.io/sig-storage/csi-snapshotter@sha256:dd788d79cf4c1b8edee6d9b80b8a1ebfc51a38a365c5be656986b129be9ac784",
+       "registry.k8s.io/sig-storage/csi-snapshotter:v8.2.0"
+      ],
+      "sizeBytes": 31143055
+     },
+     {
+      "names": [
+       "registry.k8s.io/sig-storage/snapshot-controller@sha256:9dade8f2f3ab29e3919c41b343f8d77b12178ac51f25574d7ed2d45a3e3ef69d",
+       "registry.k8s.io/sig-storage/snapshot-controller:v8.2.0"
+      ],
+      "sizeBytes": 29130040
+     },
+     {
+      "names": [
+       "docker.io/library/nginx@sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849",
+       "docker.io/library/nginx:stable-alpine"
+      ],
+      "sizeBytes": 28529833
+     },
+     {
+      "names": [
+       "quay.io/jetstack/cert-manager-controller@sha256:9f4f96a33c7774cef24466fcd85031997531a03a8d117f151126baa8d1290dcc",
+       "quay.io/jetstack/cert-manager-controller:v1.21.3"
+      ],
+      "sizeBytes": 24987113
+     },
+     {
+      "names": [
+       "docker.io/rancher/mirrored-coredns-coredns@sha256:0a9d8c8ddf34347eb59aad9a8784f0710de88d6d112726d11d271f9bc6daca26",
+       "docker.io/rancher/mirrored-coredns-coredns:1.15.0"
+      ],
+      "sizeBytes": 24863824
+     },
+     {
+      "names": [
+       "docker.io/rancher/mirrored-metrics-server@sha256:9b0ba1926e1d3089673f45461c3c1416109dea33b3ba3434048defd380df329b",
+       "docker.io/rancher/mirrored-metrics-server:v0.9.1"
+      ],
+      "sizeBytes": 23577923
+     },
+     {
+      "names": [
+       "quay.io/jetstack/cert-manager-webhook@sha256:055ac8e9de6a0ba6763794838fe38944acc650f68ebe1b01dd8be079e580f458",
+       "quay.io/jetstack/cert-manager-webhook:v1.21.3"
+      ],
+      "sizeBytes": 19918209
+     },
+     {
+      "names": [
+       "registry.k8s.io/kube-state-metrics/kube-state-metrics@sha256:f087de8d12aa88c73469aaec9e72371c299bab95ee662144ba7a31ce848b0b47",
+       "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0"
+      ],
+      "sizeBytes": 19898464
+     },
+     {
+      "names": [
+       "registry.k8s.io/sig-storage/csi-node-driver-registrar@sha256:d7138bcc3aa5f267403d45ad4292c95397e421ea17a0035888850f424c7de25d",
+       "registry.k8s.io/sig-storage/csi-node-driver-registrar:v2.13.0"
+      ],
+      "sizeBytes": 14781503
+     },
+     {
+      "names": [
+       "quay.io/jetstack/cert-manager-cainjector@sha256:083d0e906f8eb44e255fe4ff817ae54e49f9ed82e22f1011bb4e9e4f4b8a641f",
+       "quay.io/jetstack/cert-manager-cainjector:v1.21.3"
+      ],
+      "sizeBytes": 12481729
+     },
+     {
+      "names": [
+       "quay.io/jetstack/cert-manager-startupapicheck@sha256:1c519d4afca1413d1e4ccd78bdc756184418ab55a34569a3b3de39d32f9974e1",
+       "quay.io/jetstack/cert-manager-startupapicheck:v1.21.3"
+      ],
+      "sizeBytes": 11600492
+     },
+     {
+      "names": [
+       "docker.io/rancher/klipper-lb@sha256:fb8981e8c235a6e276dc94033948e60f1a82219c579629b957dfa1d640b64a72",
+       "docker.io/rancher/klipper-lb:v0.4.18"
+      ],
+      "sizeBytes": 8334791
+     },
+     {
+      "names": [
+       "docker.io/library/busybox@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+       "docker.io/library/busybox:stable"
+      ],
+      "sizeBytes": 2217006
+     },
+     {
+      "names": [
+       "docker.io/rancher/mirrored-pause@sha256:f548e0e8e3dc1896ca956272154dde3314e8cc4fde0a57577ee9fa1c63f5baf4",
+       "docker.io/rancher/mirrored-pause:3.10.2"
+      ],
+      "sizeBytes": 320805
+     }
+    ],
+    "nodeInfo": {
+     "architecture": "amd64",
+     "bootID": "00000000-0000-4000-8000-00000000b007",
+     "containerRuntimeVersion": "containerd://2.3.7-k3s1",
+     "kernelVersion": "6.12.121+deb13-amd64",
+     "kubeProxyVersion": "",
+     "kubeletVersion": "v1.37.3+k3s1",
+     "machineID": "00000000000040008000000000000001",
+     "operatingSystem": "linux",
+     "osImage": "Debian GNU/Linux 13 (trixie)",
+     "runningInUserNamespace": false,
+     "swap": {
+      "capacity": 6469709824
+     },
+     "systemUUID": "00000000-0000-4000-8000-000000000002"
+    },
+    "runtimeHandlers": [
+     {
+      "features": {
+       "recursiveReadOnlyMounts": true,
+       "userNamespaces": true
+      },
+      "name": ""
+     },
+     {
+      "features": {
+       "recursiveReadOnlyMounts": true,
+       "userNamespaces": true
+      },
+      "name": "runc"
+     },
+     {
+      "features": {
+       "recursiveReadOnlyMounts": false,
+       "userNamespaces": false
+      },
+      "name": "runhcs-wcow-process"
+     }
+    ]
+   }
+  }
+ ],
+ "kind": "List",
+ "metadata": {
+  "resourceVersion": ""
+ }
+}

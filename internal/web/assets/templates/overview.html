@@ -1,0 +1,74 @@
+{{define "title"}}Overview{{end}}
+{{define "content"}}
+<h1>Overview</h1>
+{{with .TargetsDown}}<p class="alert" role="alert">Metrics targets down: {{range $i, $j := .}}{{if $i}}, {{end}}{{$j}}{{end}}</p>{{end}}
+
+<section class="grid">
+  <article class="card">
+    <h2>Host</h2>
+    <dl class="kv">
+      <dt>Uptime</dt><dd>{{duration (index .Host "uptime")}}</dd>
+      <dt>CPU</dt><dd>{{pct (index .Host "cpu")}} of {{index .Host "cores"}} cores</dd>
+      <dt>Load</dt><dd>{{num (index .Host "load1")}} · {{num (index .Host "load5")}} · {{num (index .Host "load15")}}</dd>
+      <dt>Memory</dt><dd>{{bytes (index .Host "memAvail")}} free of {{bytes (index .Host "memTotal")}}</dd>
+      <dt>ZFS ARC</dt><dd>{{bytes (index .Host "arc")}}</dd>
+    </dl>
+  </article>
+  {{with .Cluster}}
+  <article class="card">
+    <h2>Cluster</h2>
+    <dl class="kv">
+      {{range .Nodes}}<dt>{{.Name}}</dt><dd>{{if .Ready}}<span class="ok">Ready</span>{{else}}<span class="bad">NotReady</span>{{end}} · {{.Kubelet}}</dd>{{end}}
+      <dt>Pods</dt><dd>{{.PodsRunning}} running of {{.PodsTotal}}{{with .Problem}} · <span class="bad">{{len .}} need attention</span>{{end}}</dd>
+      <dt>Argo CD</dt><dd>{{if .AppsUnhealthy}}<span class="bad">{{len .AppsUnhealthy}} of {{len .Apps}} not Synced/Healthy</span>{{else}}<span class="ok">{{len .Apps}} Synced/Healthy</span>{{end}}</dd>
+    </dl>
+  </article>
+  {{end}}
+  {{with .Docker}}
+  <article class="card">
+    <h2>Docker</h2>
+    <dl class="kv">{{range $state, $n := .}}<dt>{{$state}}</dt><dd>{{$n}}</dd>{{end}}</dl>
+  </article>
+  {{end}}
+</section>
+
+<section class="grid charts" aria-label="Last 24 hours">
+  {{range .Charts}}<div class="card">{{.}}</div>{{end}}
+</section>
+
+<section class="card">
+  <h2>Pools</h2>
+  <table>
+    <thead><tr><th scope="col">Pool</th><th scope="col">Health</th><th scope="col">Used</th><th scope="col">Size</th><th scope="col">Fragmentation</th><th scope="col">Last scrub</th></tr></thead>
+    <tbody>
+    {{range .Pools}}
+      <tr>
+        <th scope="row">{{.Name}}</th>
+        <td>{{if eq .Health "ONLINE"}}<span class="ok">ONLINE</span>{{else}}<span class="bad">{{.Health}}</span>{{end}}</td>
+        <td><meter min="0" max="100" low="70" high="80" optimum="0" value="{{.CapPct}}">{{.CapPct}}%</meter> {{.CapPct}}% · {{bytes .Alloc}}</td>
+        <td>{{bytes .Size}}</td>
+        <td>{{.FragPct}}%</td>
+        <td>{{ago .LastScrub}}{{with .ScrubErrors}} · {{.}} errors{{end}}{{with .ScrubWarn}} · <span class="warn">{{.}}</span>{{end}}</td>
+      </tr>
+    {{end}}
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>Disks</h2>
+  <table>
+    <thead><tr><th scope="col">Device</th><th scope="col">Model</th><th scope="col">SMART</th><th scope="col">Temperature</th><th scope="col">Wear</th></tr></thead>
+    <tbody>
+    {{range .Disks}}
+      <tr>
+        <th scope="row">{{.Device}}</th><td>{{.Model}}</td>
+        <td>{{if .Healthy}}<span class="ok">PASSED</span>{{else}}<span class="bad">FAILED</span>{{end}}</td>
+        <td>{{.Temp}} °C</td>
+        <td>{{if ge .Wear 0.0}}{{.Wear}}% used{{else}}<span class="muted">n/a</span>{{end}}</td>
+      </tr>
+    {{end}}
+    </tbody>
+  </table>
+</section>
+{{end}}

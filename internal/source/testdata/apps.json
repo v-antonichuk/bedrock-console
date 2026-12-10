@@ -1,0 +1,1329 @@
+{
+ "apiVersion": "v1",
+ "items": [
+  {
+   "apiVersion": "argoproj.io/v1alpha1",
+   "kind": "Application",
+   "metadata": {
+    "annotations": {
+     "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"argoproj.io/v1alpha1\",\"kind\":\"Application\",\"metadata\":{\"annotations\":{},\"name\":\"bedrock-root\",\"namespace\":\"bedrock-system\"},\"spec\":{\"destination\":{\"namespace\":\"bedrock-system\",\"server\":\"https://kubernetes.default.svc\"},\"project\":\"default\",\"source\":{\"path\":\"k8s/apps\",\"repoURL\":\"https://github.com/v-antonichuk/berock.git\",\"targetRevision\":\"main\"},\"syncPolicy\":{\"automated\":{\"prune\":false,\"selfHeal\":true}}}}\n"
+    },
+    "creationTimestamp": "2026-12-10T04:37:33Z",
+    "generation": 177,
+    "name": "bedrock-root",
+    "namespace": "bedrock-system",
+    "resourceVersion": "95620",
+    "uid": "15d29290-b991-414b-80e3-5752d5f82d70"
+   },
+   "spec": {
+    "destination": {
+     "namespace": "bedrock-system",
+     "server": "https://kubernetes.default.svc"
+    },
+    "project": "default",
+    "source": {
+     "path": "k8s/apps",
+     "repoURL": "https://github.com/v-antonichuk/berock.git",
+     "targetRevision": "main"
+    },
+    "syncPolicy": {
+     "automated": {
+      "prune": false,
+      "selfHeal": true
+     }
+    }
+   },
+   "status": {
+    "controllerNamespace": "bedrock-system",
+    "health": {
+     "lastTransitionTime": "2026-12-10T04:37:35Z",
+     "status": "Healthy"
+    },
+    "history": [
+     {
+      "deployStartedAt": "2026-12-10T04:37:35Z",
+      "deployedAt": "2026-12-10T04:37:39Z",
+      "id": 0,
+      "initiatedBy": {
+       "automated": true
+      },
+      "revision": "b7f4e1b049bd03bf7a7aa66d10634c02772dea1a",
+      "source": {
+       "path": "k8s/apps",
+       "repoURL": "https://github.com/v-antonichuk/berock.git",
+       "targetRevision": "main"
+      }
+     },
+     {
+      "deployStartedAt": "2026-12-10T12:30:48Z",
+      "deployedAt": "2026-12-10T12:30:53Z",
+      "id": 1,
+      "initiatedBy": {
+       "automated": true
+      },
+      "revision": "9eab38ec2474f957d18d56158f3904baf5a33173",
+      "source": {
+       "path": "k8s/apps",
+       "repoURL": "https://github.com/v-antonichuk/berock.git",
+       "targetRevision": "main"
+      }
+     }
+    ],
+    "operationState": {
+     "finishedAt": "2026-12-10T12:30:53Z",
+     "message": "successfully synced (all tasks run)",
+     "operation": {
+      "initiatedBy": {
+       "automated": true
+      },
+      "retry": {
+       "limit": 5
+      },
+      "sync": {
+       "revision": "9eab38ec2474f957d18d56158f3904baf5a33173",
+       "source": {
+        "path": "k8s/apps",
+        "repoURL": "https://github.com/v-antonichuk/berock.git",
+        "targetRevision": "main"
+       }
+      }
+     },
+     "phase": "Succeeded",
+     "startedAt": "2026-12-10T12:30:48Z",
+     "syncResult": {
+      "resources": [
+       {
+        "group": "argoproj.io",
+        "hookPhase": "Succeeded",
+        "kind": "Application",
+        "message": "application.argoproj.io/traefik unchanged",
+        "name": "traefik",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1alpha1"
+       },
+       {
+        "group": "argoproj.io",
+        "hookPhase": "Succeeded",
+        "kind": "Application",
+        "message": "application.argoproj.io/openebs-zfs-localpv unchanged",
+        "name": "openebs-zfs-localpv",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1alpha1"
+       },
+       {
+        "group": "argoproj.io",
+        "hookPhase": "Succeeded",
+        "kind": "Application",
+        "message": "application.argoproj.io/cert-manager unchanged",
+        "name": "cert-manager",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1alpha1"
+       },
+       {
+        "group": "argoproj.io",
+        "hookPhase": "Succeeded",
+        "kind": "Application",
+        "message": "application.argoproj.io/platform unchanged",
+        "name": "platform",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1alpha1"
+       },
+       {
+        "group": "argoproj.io",
+        "hookPhase": "Running",
+        "kind": "Application",
+        "message": "application.argoproj.io/kube-state-metrics created",
+        "name": "kube-state-metrics",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1alpha1"
+       },
+       {
+        "group": "argoproj.io",
+        "hookPhase": "Running",
+        "kind": "Application",
+        "message": "application.argoproj.io/headlamp unchanged",
+        "name": "headlamp",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1alpha1"
+       }
+      ],
+      "revision": "9eab38ec2474f957d18d56158f3904baf5a33173",
+      "source": {
+       "path": "k8s/apps",
+       "repoURL": "https://github.com/v-antonichuk/berock.git",
+       "targetRevision": "main"
+      }
+     }
+    },
+    "reconciledAt": "2026-12-10T12:58:24Z",
+    "resourceHealthSource": "appTree",
+    "resources": [
+     {
+      "group": "argoproj.io",
+      "kind": "Application",
+      "name": "cert-manager",
+      "namespace": "bedrock-system",
+      "status": "Synced",
+      "syncWave": 1,
+      "version": "v1alpha1"
+     },
+     {
+      "group": "argoproj.io",
+      "kind": "Application",
+      "name": "headlamp",
+      "namespace": "bedrock-system",
+      "status": "Synced",
+      "syncWave": 3,
+      "version": "v1alpha1"
+     },
+     {
+      "group": "argoproj.io",
+      "kind": "Application",
+      "name": "kube-state-metrics",
+      "namespace": "bedrock-system",
+      "status": "Synced",
+      "syncWave": 3,
+      "version": "v1alpha1"
+     },
+     {
+      "group": "argoproj.io",
+      "kind": "Application",
+      "name": "openebs-zfs-localpv",
+      "namespace": "bedrock-system",
+      "status": "Synced",
+      "syncWave": 1,
+      "version": "v1alpha1"
+     },
+     {
+      "group": "argoproj.io",
+      "kind": "Application",
+      "name": "platform",
+      "namespace": "bedrock-system",
+      "status": "Synced",
+      "syncWave": 2,
+      "version": "v1alpha1"
+     },
+     {
+      "group": "argoproj.io",
+      "kind": "Application",
+      "name": "traefik",
+      "namespace": "bedrock-system",
+      "status": "Synced",
+      "syncWave": 1,
+      "version": "v1alpha1"
+     }
+    ],
+    "sourceHydrator": {},
+    "sourceType": "Directory",
+    "summary": {
+     "isAppOfApps": true
+    },
+    "sync": {
+     "comparedTo": {
+      "destination": {
+       "namespace": "bedrock-system",
+       "server": "https://kubernetes.default.svc"
+      },
+      "source": {
+       "path": "k8s/apps",
+       "repoURL": "https://github.com/v-antonichuk/berock.git",
+       "targetRevision": "main"
+      }
+     },
+     "revision": "9eab38ec2474f957d18d56158f3904baf5a33173",
+     "status": "Synced"
+    }
+   }
+  },
+  {
+   "apiVersion": "argoproj.io/v1alpha1",
+   "kind": "Application",
+   "metadata": {
+    "annotations": {
+     "argocd.argoproj.io/sync-wave": "1",
+     "argocd.argoproj.io/tracking-id": "bedrock-root:argoproj.io/Application:bedrock-system/cert-manager",
+     "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"argoproj.io/v1alpha1\",\"kind\":\"Application\",\"metadata\":{\"annotations\":{\"argocd.argoproj.io/sync-wave\":\"1\",\"argocd.argoproj.io/tracking-id\":\"bedrock-root:argoproj.io/Application:bedrock-system/cert-manager\"},\"name\":\"cert-manager\",\"namespace\":\"bedrock-system\"},\"spec\":{\"destination\":{\"namespace\":\"bedrock-system\",\"server\":\"https://kubernetes.default.svc\"},\"project\":\"default\",\"sources\":[{\"chart\":\"cert-manager\",\"helm\":{\"valueFiles\":[\"$values/k8s/values/cert-manager.yaml\"]},\"repoURL\":\"https://charts.jetstack.io\",\"targetRevision\":\"v1.21.3\"},{\"ref\":\"values\",\"repoURL\":\"https://github.com/v-antonichuk/berock.git\",\"targetRevision\":\"main\"}],\"syncPolicy\":{\"syncOptions\":[\"CreateNamespace=true\"]}}}\n"
+    },
+    "creationTimestamp": "2026-12-10T04:37:35Z",
+    "generation": 189,
+    "name": "cert-manager",
+    "namespace": "bedrock-system",
+    "resourceVersion": "96651",
+    "uid": "0c2fa5be-7a46-45e9-9a77-4ed5fd5081f3"
+   },
+   "spec": {
+    "destination": {
+     "namespace": "bedrock-system",
+     "server": "https://kubernetes.default.svc"
+    },
+    "project": "default",
+    "sources": [
+     {
+      "chart": "cert-manager",
+      "helm": {
+       "valueFiles": [
+        "$values/k8s/values/cert-manager.yaml"
+       ]
+      },
+      "repoURL": "https://charts.jetstack.io",
+      "targetRevision": "v1.21.3"
+     },
+     {
+      "ref": "values",
+      "repoURL": "https://github.com/v-antonichuk/berock.git",
+      "targetRevision": "main"
+     }
+    ],
+    "syncPolicy": {
+     "syncOptions": [
+      "CreateNamespace=true"
+     ]
+    }
+   },
+   "status": {
+    "controllerNamespace": "bedrock-system",
+    "health": {
+     "lastTransitionTime": "2026-12-10T04:40:00Z",
+     "status": "Healthy"
+    },
+    "history": [
+     {
+      "deployStartedAt": "2026-12-10T04:39:35Z",
+      "deployedAt": "2026-12-10T04:40:12Z",
+      "id": 0,
+      "initiatedBy": {},
+      "revisions": [
+       "v1.21.3",
+       "b7f4e1b049bd03bf7a7aa66d10634c02772dea1a"
+      ],
+      "source": {
+       "repoURL": ""
+      },
+      "sources": [
+       {
+        "chart": "cert-manager",
+        "helm": {
+         "valueFiles": [
+          "$values/k8s/values/cert-manager.yaml"
+         ]
+        },
+        "repoURL": "https://charts.jetstack.io",
+        "targetRevision": "v1.21.3"
+       },
+       {
+        "ref": "values",
+        "repoURL": "https://github.com/v-antonichuk/berock.git",
+        "targetRevision": "main"
+       }
+      ]
+     }
+    ],
+    "operationState": {
+     "finishedAt": "2026-12-10T04:40:12Z",
+     "message": "successfully synced (no more tasks)",
+     "operation": {
+      "initiatedBy": {},
+      "retry": {},
+      "sync": {}
+     },
+     "phase": "Succeeded",
+     "startedAt": "2026-12-10T04:39:35Z",
+     "syncResult": {
+      "resources": [
+       {
+        "group": "",
+        "hookPhase": "Succeeded",
+        "kind": "ServiceAccount",
+        "message": "serviceaccount/cert-manager-cainjector created",
+        "name": "cert-manager-cainjector",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "",
+        "hookPhase": "Succeeded",
+        "kind": "ServiceAccount",
+        "message": "serviceaccount/cert-manager created",
+        "name": "cert-manager",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "",
+        "hookPhase": "Succeeded",
+        "kind": "ServiceAccount",
+        "message": "serviceaccount/cert-manager-webhook created",
+        "name": "cert-manager-webhook",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "apiextensions.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "CustomResourceDefinition",
+        "message": "CRD is healthy",
+        "name": "certificaterequests.cert-manager.io",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "apiextensions.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "CustomResourceDefinition",
+        "message": "CRD is healthy",
+        "name": "orders.acme.cert-manager.io",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "apiextensions.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "CustomResourceDefinition",
+        "message": "CRD is healthy",
+        "name": "certificates.cert-manager.io",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "apiextensions.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "CustomResourceDefinition",
+        "message": "CRD is healthy",
+        "name": "challenges.acme.cert-manager.io",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "apiextensions.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "CustomResourceDefinition",
+        "message": "CRD is healthy",
+        "name": "clusterissuers.cert-manager.io",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "apiextensions.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "CustomResourceDefinition",
+        "message": "CRD is healthy",
+        "name": "issuers.cert-manager.io",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRole",
+        "message": "clusterrole.rbac.authorization.k8s.io/cert-manager-controller-clusterissuers reconciled. reconciliation required create\n\tmissing rules added:\n\t\t{Verbs:[update patch] APIGroups:[cert-manager.io] Resources:[clusterissuers clusterissuers/status] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch] APIGroups:[cert-manager.io] Resources:[clusterissuers] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch create update delete] APIGroups:[] Resources:[secrets] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[create patch] APIGroups:[] Resources:[events] ResourceNames:[] NonResourceURLs:[]}clusterrole.rbac.authorization.k8s.io/cert-manager-controller-clusterissuers configured. Warning: resource clusterroles/cert-manager-controller-clusterissuers is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-controller-clusterissuers",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRole",
+        "message": "clusterrole.rbac.authorization.k8s.io/cert-manager-controller-approve:cert-manager-io reconciled. reconciliation required create\n\tmissing rules added:\n\t\t{Verbs:[approve] APIGroups:[cert-manager.io] Resources:[signers] ResourceNames:[issuers.cert-manager.io/* clusterissuers.cert-manager.io/*] NonResourceURLs:[]}clusterrole.rbac.authorization.k8s.io/cert-manager-controller-approve:cert-manager-io configured. Warning: resource clusterroles/cert-manager-controller-approve:cert-manager-io is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-controller-approve:cert-manager-io",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRole",
+        "message": "clusterrole.rbac.authorization.k8s.io/cert-manager-controller-certificates reconciled. reconciliation required create\n\tmissing rules added:\n\t\t{Verbs:[update patch] APIGroups:[cert-manager.io] Resources:[certificates certificates/status certificaterequests certificaterequests/status] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch] APIGroups:[cert-manager.io] Resources:[certificates certificaterequests clusterissuers issuers] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[update] APIGroups:[cert-manager.io] Resources:[certificates/finalizers certificaterequests/finalizers] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[create delete get list watch] APIGroups:[acme.cert-manager.io] Resources:[orders] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch create update delete patch] APIGroups:[] Resources:[secrets] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[create patch] APIGroups:[] Resources:[events] ResourceNames:[] NonResourceURLs:[]}clusterrole.rbac.authorization.k8s.io/cert-manager-controller-certificates configured. Warning: resource clusterroles/cert-manager-controller-certificates is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-controller-certificates",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRole",
+        "message": "clusterrole.rbac.authorization.k8s.io/cert-manager-cainjector reconciled. reconciliation required create\n\tmissing rules added:\n\t\t{Verbs:[get list watch] APIGroups:[cert-manager.io] Resources:[certificates] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch] APIGroups:[] Resources:[secrets] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get create update patch] APIGroups:[] Resources:[events] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch update patch] APIGroups:[admissionregistration.k8s.io] Resources:[validatingwebhookconfigurations mutatingwebhookconfigurations] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch update patch] APIGroups:[apiregistration.k8s.io] Resources:[apiservices] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch update patch] APIGroups:[apiextensions.k8s.io] Resources:[customresourcedefinitions] ResourceNames:[] NonResourceURLs:[]}clusterrole.rbac.authorization.k8s.io/cert-manager-cainjector configured. Warning: resource clusterroles/cert-manager-cainjector is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-cainjector",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRole",
+        "message": "clusterrole.rbac.authorization.k8s.io/cert-manager-cluster-view reconciled. reconciliation required create\n\tmissing rules added:\n\t\t{Verbs:[get list watch] APIGroups:[cert-manager.io] Resources:[clusterissuers] ResourceNames:[] NonResourceURLs:[]}clusterrole.rbac.authorization.k8s.io/cert-manager-cluster-view configured. Warning: resource clusterroles/cert-manager-cluster-view is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-cluster-view",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRole",
+        "message": "clusterrole.rbac.authorization.k8s.io/cert-manager-controller-challenges reconciled. reconciliation required create\n\tmissing rules added:\n\t\t{Verbs:[update patch] APIGroups:[acme.cert-manager.io] Resources:[challenges challenges/status] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch] APIGroups:[acme.cert-manager.io] Resources:[challenges] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch] APIGroups:[cert-manager.io] Resources:[issuers clusterissuers] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch] APIGroups:[] Resources:[secrets] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[create patch] APIGroups:[] Resources:[events] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch create delete] APIGroups:[] Resources:[pods services] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch create delete update] APIGroups:[networking.k8s.io] Resources:[ingresses] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch create delete update] APIGroups:[gateway.networking.k8s.io] Resources:[httproutes] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[create] APIGroups:[route.openshift.io] Resources:[routes/custom-host] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[update] APIGroups:[acme.cert-manager.io] Resources:[challenges/finalizers] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch] APIGroups:[] Resources:[secrets] ResourceNames:[] NonResourceURLs:[]}clusterrole.rbac.authorization.k8s.io/cert-manager-controller-challenges configured. Warning: resource clusterroles/cert-manager-controller-challenges is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-controller-challenges",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRole",
+        "message": "clusterrole.rbac.authorization.k8s.io/cert-manager-controller-certificatesigningrequests reconciled. reconciliation required create\n\tmissing rules added:\n\t\t{Verbs:[get list watch update] APIGroups:[certificates.k8s.io] Resources:[certificatesigningrequests] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[update patch] APIGroups:[certificates.k8s.io] Resources:[certificatesigningrequests/status] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[sign] APIGroups:[certificates.k8s.io] Resources:[signers] ResourceNames:[issuers.cert-manager.io/* clusterissuers.cert-manager.io/*] NonResourceURLs:[]}\n\t\t{Verbs:[create] APIGroups:[authorization.k8s.io] Resources:[subjectaccessreviews] ResourceNames:[] NonResourceURLs:[]}clusterrole.rbac.authorization.k8s.io/cert-manager-controller-certificatesigningrequests configured. Warning: resource clusterroles/cert-manager-controller-certificatesigningrequests is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-controller-certificatesigningrequests",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRole",
+        "message": "clusterrole.rbac.authorization.k8s.io/cert-manager-controller-ingress-shim reconciled. reconciliation required create\n\tmissing rules added:\n\t\t{Verbs:[create update delete] APIGroups:[cert-manager.io] Resources:[certificates certificaterequests] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch] APIGroups:[cert-manager.io] Resources:[certificates certificaterequests issuers clusterissuers] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch] APIGroups:[networking.k8s.io] Resources:[ingresses] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[update] APIGroups:[networking.k8s.io] Resources:[ingresses/finalizers] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch] APIGroups:[gateway.networking.k8s.io] Resources:[gateways httproutes listenersets] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[update] APIGroups:[gateway.networking.k8s.io] Resources:[gateways/finalizers httproutes/finalizers listenersets/finalizers] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[create patch] APIGroups:[] Resources:[events] ResourceNames:[] NonResourceURLs:[]}clusterrole.rbac.authorization.k8s.io/cert-manager-controller-ingress-shim configured. Warning: resource clusterroles/cert-manager-controller-ingress-shim is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-controller-ingress-shim",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRole",
+        "message": "clusterrole.rbac.authorization.k8s.io/cert-manager-webhook:subjectaccessreviews reconciled. reconciliation required create\n\tmissing rules added:\n\t\t{Verbs:[create] APIGroups:[authorization.k8s.io] Resources:[subjectaccessreviews] ResourceNames:[] NonResourceURLs:[]}clusterrole.rbac.authorization.k8s.io/cert-manager-webhook:subjectaccessreviews configured. Warning: resource clusterroles/cert-manager-webhook:subjectaccessreviews is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-webhook:subjectaccessreviews",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRole",
+        "message": "clusterrole.rbac.authorization.k8s.io/cert-manager-view reconciled. reconciliation required create\n\tmissing rules added:\n\t\t{Verbs:[get list watch] APIGroups:[cert-manager.io] Resources:[certificates certificaterequests issuers] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch] APIGroups:[acme.cert-manager.io] Resources:[challenges orders] ResourceNames:[] NonResourceURLs:[]}clusterrole.rbac.authorization.k8s.io/cert-manager-view configured. Warning: resource clusterroles/cert-manager-view is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-view",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRole",
+        "message": "clusterrole.rbac.authorization.k8s.io/cert-manager-controller-orders reconciled. reconciliation required create\n\tmissing rules added:\n\t\t{Verbs:[update patch] APIGroups:[acme.cert-manager.io] Resources:[orders orders/status] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch] APIGroups:[acme.cert-manager.io] Resources:[orders challenges] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch] APIGroups:[cert-manager.io] Resources:[clusterissuers issuers] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[create delete] APIGroups:[acme.cert-manager.io] Resources:[challenges] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[update] APIGroups:[acme.cert-manager.io] Resources:[orders/finalizers] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[update] APIGroups:[cert-manager.io] Resources:[clusterissuers/finalizers issuers/finalizers] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch] APIGroups:[] Resources:[secrets] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[create patch] APIGroups:[] Resources:[events] ResourceNames:[] NonResourceURLs:[]}clusterrole.rbac.authorization.k8s.io/cert-manager-controller-orders configured. Warning: resource clusterroles/cert-manager-controller-orders is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-controller-orders",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRole",
+        "message": "clusterrole.rbac.authorization.k8s.io/cert-manager-controller-issuers reconciled. reconciliation required create\n\tmissing rules added:\n\t\t{Verbs:[update patch] APIGroups:[cert-manager.io] Resources:[issuers issuers/status] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch] APIGroups:[cert-manager.io] Resources:[issuers] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[get list watch create update delete] APIGroups:[] Resources:[secrets] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[create patch] APIGroups:[] Resources:[events] ResourceNames:[] NonResourceURLs:[]}clusterrole.rbac.authorization.k8s.io/cert-manager-controller-issuers configured. Warning: resource clusterroles/cert-manager-controller-issuers is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-controller-issuers",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRole",
+        "message": "clusterrole.rbac.authorization.k8s.io/cert-manager-edit reconciled. reconciliation required create\n\tmissing rules added:\n\t\t{Verbs:[create delete deletecollection patch update] APIGroups:[cert-manager.io] Resources:[certificates certificaterequests issuers] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[update] APIGroups:[cert-manager.io] Resources:[certificates/status] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[delete deletecollection patch update] APIGroups:[acme.cert-manager.io] Resources:[challenges] ResourceNames:[] NonResourceURLs:[]}\n\t\t{Verbs:[delete deletecollection] APIGroups:[acme.cert-manager.io] Resources:[orders] ResourceNames:[] NonResourceURLs:[]}clusterrole.rbac.authorization.k8s.io/cert-manager-edit configured. Warning: resource clusterroles/cert-manager-edit is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-edit",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRoleBinding",
+        "message": "clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-challenges reconciled. reconciliation required create\n\tmissing subjects added:\n\t\t{Kind:ServiceAccount APIGroup: Name:cert-manager Namespace:bedrock-system}clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-challenges configured. Warning: resource clusterrolebindings/cert-manager-controller-challenges is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-controller-challenges",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRoleBinding",
+        "message": "clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-certificates reconciled. reconciliation required create\n\tmissing subjects added:\n\t\t{Kind:ServiceAccount APIGroup: Name:cert-manager Namespace:bedrock-system}clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-certificates configured. Warning: resource clusterrolebindings/cert-manager-controller-certificates is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-controller-certificates",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRoleBinding",
+        "message": "clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-approve:cert-manager-io reconciled. reconciliation required create\n\tmissing subjects added:\n\t\t{Kind:ServiceAccount APIGroup: Name:cert-manager Namespace:bedrock-system}clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-approve:cert-manager-io configured. Warning: resource clusterrolebindings/cert-manager-controller-approve:cert-manager-io is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-controller-approve:cert-manager-io",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRoleBinding",
+        "message": "clusterrolebinding.rbac.authorization.k8s.io/cert-manager-cainjector reconciled. reconciliation required create\n\tmissing subjects added:\n\t\t{Kind:ServiceAccount APIGroup: Name:cert-manager-cainjector Namespace:bedrock-system}clusterrolebinding.rbac.authorization.k8s.io/cert-manager-cainjector configured. Warning: resource clusterrolebindings/cert-manager-cainjector is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-cainjector",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRoleBinding",
+        "message": "clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-issuers reconciled. reconciliation required create\n\tmissing subjects added:\n\t\t{Kind:ServiceAccount APIGroup: Name:cert-manager Namespace:bedrock-system}clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-issuers configured. Warning: resource clusterrolebindings/cert-manager-controller-issuers is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-controller-issuers",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRoleBinding",
+        "message": "clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-certificatesigningrequests reconciled. reconciliation required create\n\tmissing subjects added:\n\t\t{Kind:ServiceAccount APIGroup: Name:cert-manager Namespace:bedrock-system}clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-certificatesigningrequests configured. Warning: resource clusterrolebindings/cert-manager-controller-certificatesigningrequests is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-controller-certificatesigningrequests",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRoleBinding",
+        "message": "clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-orders reconciled. reconciliation required create\n\tmissing subjects added:\n\t\t{Kind:ServiceAccount APIGroup: Name:cert-manager Namespace:bedrock-system}clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-orders configured. Warning: resource clusterrolebindings/cert-manager-controller-orders is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-controller-orders",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRoleBinding",
+        "message": "clusterrolebinding.rbac.authorization.k8s.io/cert-manager-webhook:subjectaccessreviews reconciled. reconciliation required create\n\tmissing subjects added:\n\t\t{Kind:ServiceAccount APIGroup: Name:cert-manager-webhook Namespace:bedrock-system}clusterrolebinding.rbac.authorization.k8s.io/cert-manager-webhook:subjectaccessreviews configured. Warning: resource clusterrolebindings/cert-manager-webhook:subjectaccessreviews is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-webhook:subjectaccessreviews",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRoleBinding",
+        "message": "clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-ingress-shim reconciled. reconciliation required create\n\tmissing subjects added:\n\t\t{Kind:ServiceAccount APIGroup: Name:cert-manager Namespace:bedrock-system}clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-ingress-shim configured. Warning: resource clusterrolebindings/cert-manager-controller-ingress-shim is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-controller-ingress-shim",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ClusterRoleBinding",
+        "message": "clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-clusterissuers reconciled. reconciliation required create\n\tmissing subjects added:\n\t\t{Kind:ServiceAccount APIGroup: Name:cert-manager Namespace:bedrock-system}clusterrolebinding.rbac.authorization.k8s.io/cert-manager-controller-clusterissuers configured. Warning: resource clusterrolebindings/cert-manager-controller-clusterissuers is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-controller-clusterissuers",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "Role",
+        "message": "role.rbac.authorization.k8s.io/cert-manager-cainjector:leaderelection reconciled. reconciliation required create\n\tmissing rules added:\n\t\t{Verbs:[get update patch] APIGroups:[coordination.k8s.io] Resources:[leases] ResourceNames:[cert-manager-cainjector-leader-election cert-manager-cainjector-leader-election-core] NonResourceURLs:[]}\n\t\t{Verbs:[create] APIGroups:[coordination.k8s.io] Resources:[leases] ResourceNames:[] NonResourceURLs:[]}role.rbac.authorization.k8s.io/cert-manager-cainjector:leaderelection configured. Warning: resource roles/cert-manager-cainjector:leaderelection is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-cainjector:leaderelection",
+        "namespace": "kube-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "Role",
+        "message": "role.rbac.authorization.k8s.io/cert-manager:leaderelection reconciled. reconciliation required create\n\tmissing rules added:\n\t\t{Verbs:[get update patch] APIGroups:[coordination.k8s.io] Resources:[leases] ResourceNames:[cert-manager-controller] NonResourceURLs:[]}\n\t\t{Verbs:[create] APIGroups:[coordination.k8s.io] Resources:[leases] ResourceNames:[] NonResourceURLs:[]}role.rbac.authorization.k8s.io/cert-manager:leaderelection configured. Warning: resource roles/cert-manager:leaderelection is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager:leaderelection",
+        "namespace": "kube-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "Role",
+        "message": "role.rbac.authorization.k8s.io/cert-manager-webhook:dynamic-serving reconciled. reconciliation required create\n\tmissing rules added:\n\t\t{Verbs:[get list watch update] APIGroups:[] Resources:[secrets] ResourceNames:[cert-manager-webhook-ca] NonResourceURLs:[]}\n\t\t{Verbs:[create] APIGroups:[] Resources:[secrets] ResourceNames:[] NonResourceURLs:[]}role.rbac.authorization.k8s.io/cert-manager-webhook:dynamic-serving configured. Warning: resource roles/cert-manager-webhook:dynamic-serving is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-webhook:dynamic-serving",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "RoleBinding",
+        "message": "rolebinding.rbac.authorization.k8s.io/cert-manager:leaderelection reconciled. reconciliation required create\n\tmissing subjects added:\n\t\t{Kind:ServiceAccount APIGroup: Name:cert-manager Namespace:bedrock-system}rolebinding.rbac.authorization.k8s.io/cert-manager:leaderelection configured. Warning: resource rolebindings/cert-manager:leaderelection is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager:leaderelection",
+        "namespace": "kube-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "RoleBinding",
+        "message": "rolebinding.rbac.authorization.k8s.io/cert-manager-cainjector:leaderelection reconciled. reconciliation required create\n\tmissing subjects added:\n\t\t{Kind:ServiceAccount APIGroup: Name:cert-manager-cainjector Namespace:bedrock-system}rolebinding.rbac.authorization.k8s.io/cert-manager-cainjector:leaderelection configured. Warning: resource rolebindings/cert-manager-cainjector:leaderelection is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-cainjector:leaderelection",
+        "namespace": "kube-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "RoleBinding",
+        "message": "rolebinding.rbac.authorization.k8s.io/cert-manager-webhook:dynamic-serving reconciled. reconciliation required create\n\tmissing subjects added:\n\t\t{Kind:ServiceAccount APIGroup: Name:cert-manager-webhook Namespace:bedrock-system}rolebinding.rbac.authorization.k8s.io/cert-manager-webhook:dynamic-serving configured. Warning: resource rolebindings/cert-manager-webhook:dynamic-serving is missing the kubectl.kubernetes.io/last-applied-configuration annotation which is required by  apply.  apply should only be used on resources created declaratively by either  create --save-config or  apply. The missing annotation will be patched automatically.",
+        "name": "cert-manager-webhook:dynamic-serving",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "",
+        "hookPhase": "Succeeded",
+        "kind": "Service",
+        "message": "service/cert-manager-webhook created",
+        "name": "cert-manager-webhook",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "",
+        "hookPhase": "Succeeded",
+        "kind": "Service",
+        "message": "service/cert-manager created",
+        "name": "cert-manager",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "",
+        "hookPhase": "Succeeded",
+        "kind": "Service",
+        "message": "service/cert-manager-cainjector created",
+        "name": "cert-manager-cainjector",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "apps",
+        "hookPhase": "Succeeded",
+        "images": [
+         "quay.io/jetstack/cert-manager-controller:v1.21.3"
+        ],
+        "kind": "Deployment",
+        "message": "deployment.apps/cert-manager created",
+        "name": "cert-manager",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "apps",
+        "hookPhase": "Succeeded",
+        "images": [
+         "quay.io/jetstack/cert-manager-webhook:v1.21.3"
+        ],
+        "kind": "Deployment",
+        "message": "deployment.apps/cert-manager-webhook created",
+        "name": "cert-manager-webhook",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "apps",
+        "hookPhase": "Succeeded",
+        "images": [
+         "quay.io/jetstack/cert-manager-cainjector:v1.21.3"
+        ],
+        "kind": "Deployment",
+        "message": "deployment.apps/cert-manager-cainjector created",
+        "name": "cert-manager-cainjector",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "admissionregistration.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "MutatingWebhookConfiguration",
+        "message": "mutatingwebhookconfiguration.admissionregistration.k8s.io/cert-manager-webhook created",
+        "name": "cert-manager-webhook",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "admissionregistration.k8s.io",
+        "hookPhase": "Succeeded",
+        "kind": "ValidatingWebhookConfiguration",
+        "message": "validatingwebhookconfiguration.admissionregistration.k8s.io/cert-manager-webhook created",
+        "name": "cert-manager-webhook",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "Sync",
+        "version": "v1"
+       },
+       {
+        "group": "",
+        "hookPhase": "Succeeded",
+        "hookType": "PostSync",
+        "kind": "ServiceAccount",
+        "message": "cert-manager-startupapicheck created",
+        "name": "cert-manager-startupapicheck",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "PostSync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "hookType": "PostSync",
+        "kind": "Role",
+        "message": "cert-manager-startupapicheck:create-cert created",
+        "name": "cert-manager-startupapicheck:create-cert",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "PostSync",
+        "version": "v1"
+       },
+       {
+        "group": "rbac.authorization.k8s.io",
+        "hookPhase": "Succeeded",
+        "hookType": "PostSync",
+        "kind": "RoleBinding",
+        "message": "cert-manager-startupapicheck:create-cert created",
+        "name": "cert-manager-startupapicheck:create-cert",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "PostSync",
+        "version": "v1"
+       },
+       {
+        "group": "batch",
+        "hookPhase": "Succeeded",
+        "hookType": "PostSync",
+        "images": [
+         "quay.io/jetstack/cert-manager-startupapicheck:v1.21.3"
+        ],
+        "kind": "Job",
+        "message": "Reached expected number of succeeded pods",
+        "name": "cert-manager-startupapicheck",
+        "namespace": "bedrock-system",
+        "status": "Synced",
+        "syncPhase": "PostSync",
+        "version": "v1"
+       }
+      ],
+      "revision": "",
+      "revisions": [
+       "v1.21.3",
+       "b7f4e1b049bd03bf7a7aa66d10634c02772dea1a"
+      ],
+      "source": {
+       "chart": "cert-manager",
+       "helm": {
+        "valueFiles": [
+         "$values/k8s/values/cert-manager.yaml"
+        ]
+       },
+       "repoURL": "https://charts.jetstack.io",
+       "targetRevision": "v1.21.3"
+      },
+      "sources": [
+       {
+        "chart": "cert-manager",
+        "helm": {
+         "valueFiles": [
+          "$values/k8s/values/cert-manager.yaml"
+         ]
+        },
+        "repoURL": "https://charts.jetstack.io",
+        "targetRevision": "v1.21.3"
+       },
+       {
+        "ref": "values",
+        "repoURL": "https://github.com/v-antonichuk/berock.git",
+        "targetRevision": "main"
+       }
+      ]
+     }
+    },
+    "reconciledAt": "2026-12-10T13:03:58Z",
+    "resourceHealthSource": "appTree",
+    "resources": [
+     {
+      "kind": "Service",
+      "name": "cert-manager",
+      "namespace": "bedrock-system",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "kind": "Service",
+      "name": "cert-manager-cainjector",
+      "namespace": "bedrock-system",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "kind": "Service",
+      "name": "cert-manager-webhook",
+      "namespace": "bedrock-system",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "kind": "ServiceAccount",
+      "name": "cert-manager",
+      "namespace": "bedrock-system",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "kind": "ServiceAccount",
+      "name": "cert-manager-cainjector",
+      "namespace": "bedrock-system",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "kind": "ServiceAccount",
+      "name": "cert-manager-webhook",
+      "namespace": "bedrock-system",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "admissionregistration.k8s.io",
+      "kind": "MutatingWebhookConfiguration",
+      "name": "cert-manager-webhook",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "admissionregistration.k8s.io",
+      "kind": "ValidatingWebhookConfiguration",
+      "name": "cert-manager-webhook",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "apiextensions.k8s.io",
+      "kind": "CustomResourceDefinition",
+      "name": "certificaterequests.cert-manager.io",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "apiextensions.k8s.io",
+      "kind": "CustomResourceDefinition",
+      "name": "certificates.cert-manager.io",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "apiextensions.k8s.io",
+      "kind": "CustomResourceDefinition",
+      "name": "challenges.acme.cert-manager.io",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "apiextensions.k8s.io",
+      "kind": "CustomResourceDefinition",
+      "name": "clusterissuers.cert-manager.io",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "apiextensions.k8s.io",
+      "kind": "CustomResourceDefinition",
+      "name": "issuers.cert-manager.io",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "apiextensions.k8s.io",
+      "kind": "CustomResourceDefinition",
+      "name": "orders.acme.cert-manager.io",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "apps",
+      "kind": "Deployment",
+      "name": "cert-manager",
+      "namespace": "bedrock-system",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "apps",
+      "kind": "Deployment",
+      "name": "cert-manager-cainjector",
+      "namespace": "bedrock-system",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "apps",
+      "kind": "Deployment",
+      "name": "cert-manager-webhook",
+      "namespace": "bedrock-system",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "cert-manager-cainjector",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "cert-manager-cluster-view",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "cert-manager-controller-approve:cert-manager-io",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "cert-manager-controller-certificates",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "cert-manager-controller-certificatesigningrequests",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "cert-manager-controller-challenges",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "cert-manager-controller-clusterissuers",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "cert-manager-controller-ingress-shim",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "cert-manager-controller-issuers",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "cert-manager-controller-orders",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "cert-manager-edit",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "cert-manager-view",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRole",
+      "name": "cert-manager-webhook:subjectaccessreviews",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRoleBinding",
+      "name": "cert-manager-cainjector",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRoleBinding",
+      "name": "cert-manager-controller-approve:cert-manager-io",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRoleBinding",
+      "name": "cert-manager-controller-certificates",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRoleBinding",
+      "name": "cert-manager-controller-certificatesigningrequests",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRoleBinding",
+      "name": "cert-manager-controller-challenges",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRoleBinding",
+      "name": "cert-manager-controller-clusterissuers",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRoleBinding",
+      "name": "cert-manager-controller-ingress-shim",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRoleBinding",
+      "name": "cert-manager-controller-issuers",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRoleBinding",
+      "name": "cert-manager-controller-orders",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "ClusterRoleBinding",
+      "name": "cert-manager-webhook:subjectaccessreviews",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "Role",
+      "name": "cert-manager-webhook:dynamic-serving",
+      "namespace": "bedrock-system",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "Role",
+      "name": "cert-manager-cainjector:leaderelection",
+      "namespace": "kube-system",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "Role",
+      "name": "cert-manager:leaderelection",
+      "namespace": "kube-system",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "RoleBinding",
+      "name": "cert-manager-webhook:dynamic-serving",
+      "namespace": "bedrock-system",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "RoleBinding",
+      "name": "cert-manager-cainjector:leaderelection",
+      "namespace": "kube-system",
+      "status": "Synced",
+      "version": "v1"
+     },
+     {
+      "group": "rbac.authorization.k8s.io",
+      "kind": "RoleBinding",
+      "name": "cert-manager:leaderelection",
+      "namespace": "kube-system",
+      "status": "Synced",
+      "version": "v1"
+     }
+    ],
+    "sourceTypes": [
+     "Helm",
+     ""
+    ],
+    "summary": {
+     "images": [
+      "quay.io/jetstack/cert-manager-cainjector:v1.21.3",
+      "quay.io/jetstack/cert-manager-controller:v1.21.3",
+      "quay.io/jetstack/cert-manager-webhook:v1.21.3"
+     ]
+    },
+    "sync": {
+     "comparedTo": {
+      "destination": {
+       "namespace": "bedrock-system",
+       "server": "https://kubernetes.default.svc"
+      },
+      "sources": [
+       {
+        "chart": "cert-manager",
+        "helm": {
+         "valueFiles": [
+          "$values/k8s/values/cert-manager.yaml"
+         ]
+        },
+        "repoURL": "https://charts.jetstack.io",
+        "targetRevision": "v1.21.3"
+       },
+       {
+        "ref": "values",
+        "repoURL": "https://github.com/v-antonichuk/berock.git",
+        "targetRevision": "main"
+       }
+      ]
+     },
+     "revisions": [
+      "v1.21.3",
+      "9eab38ec2474f957d18d56158f3904baf5a33173"
+     ],
+     "status": "Synced"
+    }
+   }
+  }
+ ],
+ "kind": "List",
+ "metadata": {
+  "resourceVersion": ""
+ }
+}

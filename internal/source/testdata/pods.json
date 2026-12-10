@@ -1,0 +1,2547 @@
+{
+ "apiVersion": "v1",
+ "items": [
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "annotations": {
+     "checksum/cm": "c1326695408f7234fe4efbf1a545f7b1a15c700e1d5fb4ef690e9ef13769dbd4",
+     "checksum/cmd-params": "7169a66dffe48e8cacc4d5fee2ffe558d692709d8ddaf19ef44fa89b031b0fe5"
+    },
+    "creationTimestamp": "2026-12-10T04:37:19Z",
+    "generateName": "argocd-application-controller-",
+    "generation": 1,
+    "labels": {
+     "app.kubernetes.io/component": "application-controller",
+     "app.kubernetes.io/instance": "argocd",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/name": "argocd-application-controller",
+     "app.kubernetes.io/part-of": "argocd",
+     "app.kubernetes.io/version": "v3.6.4",
+     "apps.kubernetes.io/pod-index": "0",
+     "controller-revision-hash": "argocd-application-controller-5569684b5b",
+     "statefulset.kubernetes.io/pod-name": "argocd-application-controller-0"
+    },
+    "name": "argocd-application-controller-0",
+    "namespace": "bedrock-system",
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "blockOwnerDeletion": true,
+      "controller": true,
+      "kind": "StatefulSet",
+      "name": "argocd-application-controller",
+      "uid": "f5fc5f14-42dd-4b6a-826a-ef4f756d6ea5"
+     }
+    ],
+    "resourceVersion": "96509",
+    "uid": "196b8250-f3fb-4010-953e-2e5aeac851fb"
+   },
+   "spec": {
+    "affinity": {
+     "podAntiAffinity": {
+      "preferredDuringSchedulingIgnoredDuringExecution": [
+       {
+        "podAffinityTerm": {
+         "labelSelector": {
+          "matchLabels": {
+           "app.kubernetes.io/name": "argocd-application-controller"
+          }
+         },
+         "topologyKey": "kubernetes.io/hostname"
+        },
+        "weight": 100
+       }
+      ]
+     }
+    },
+    "automountServiceAccountToken": true,
+    "containers": [
+     {
+      "args": [
+       "/usr/local/bin/argocd-application-controller",
+       "--metrics-port=8082"
+      ],
+      "env": [
+       {
+        "name": "GRPC_ENABLE_TXT_SERVICE_CONFIG",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.grpc.enable.txt.service.config",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_CONTROLLER_REPLICAS",
+        "value": "1"
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_NAME",
+        "value": "argocd-application-controller"
+       },
+       {
+        "name": "ARGOCD_RECONCILIATION_TIMEOUT",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "timeout.reconciliation",
+          "name": "argocd-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_HARD_RECONCILIATION_TIMEOUT",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "timeout.hard.reconciliation",
+          "name": "argocd-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_RECONCILIATION_JITTER",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "timeout.reconciliation.jitter",
+          "name": "argocd-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_REPO_ERROR_GRACE_PERIOD_SECONDS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.repo.error.grace.period.seconds",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_REPO_SERVER",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "repo.server",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_REPO_SERVER_TIMEOUT_SECONDS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.repo.server.timeout.seconds",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_STATUS_PROCESSORS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.status.processors",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_OPERATION_PROCESSORS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.operation.processors",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_LOGFORMAT",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.log.format",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_LOGLEVEL",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.log.level",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_LOG_FORMAT_TIMESTAMP",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "log.format.timestamp",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_METRICS_CACHE_EXPIRATION",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.metrics.cache.expiration",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_METRICS_APPLICATION_LABELS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.metrics.application.labels",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_METRICS_APPLICATION_CONDITIONS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.metrics.application.conditions",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_METRICS_CLUSTER_LABELS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.metrics.cluster.labels",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_SELF_HEAL_TIMEOUT_SECONDS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.self.heal.timeout.seconds",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_SELF_HEAL_BACKOFF_TIMEOUT_SECONDS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.self.heal.backoff.timeout.seconds",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_SELF_HEAL_BACKOFF_FACTOR",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.self.heal.backoff.factor",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_SELF_HEAL_BACKOFF_CAP_SECONDS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.self.heal.backoff.cap.seconds",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_SELF_HEAL_BACKOFF_COOLDOWN_SECONDS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.self.heal.backoff.cooldown.seconds",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_SYNC_WAVE_DELAY",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.sync.wave.delay.seconds",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_SYNC_TIMEOUT",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.sync.timeout.seconds",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_REPO_SERVER_PLAINTEXT",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.repo.server.plaintext",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_REPO_SERVER_STRICT_TLS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.repo.server.strict.tls",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_PERSIST_RESOURCE_HEALTH",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.resource.health.persist",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APP_STATE_CACHE_EXPIRATION",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.app.state.cache.expiration",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "REDIS_SERVER",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "redis.server",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "REDIS_SENTINEL_HOSTS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "redis.sentinel.hosts",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "REDIS_SENTINEL_MASTER",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "redis.sentinel.master",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "REDIS_COMPRESSION",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "redis.compression",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "REDISDB",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "redis.db",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_REDIS_KEY_PREFIX",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "redis.key.prefix",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "REDIS_USERNAME",
+        "valueFrom": {
+         "secretKeyRef": {
+          "key": "redis-username",
+          "name": "argocd-redis",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "REDIS_PASSWORD",
+        "valueFrom": {
+         "secretKeyRef": {
+          "key": "auth",
+          "name": "argocd-redis",
+          "optional": false
+         }
+        }
+       },
+       {
+        "name": "REDIS_SENTINEL_USERNAME",
+        "valueFrom": {
+         "secretKeyRef": {
+          "key": "redis-sentinel-username",
+          "name": "argocd-redis",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "REDIS_SENTINEL_PASSWORD",
+        "valueFrom": {
+         "secretKeyRef": {
+          "key": "redis-sentinel-password",
+          "name": "argocd-redis",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_DEFAULT_CACHE_EXPIRATION",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.default.cache.expiration",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_OTLP_ADDRESS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "otlp.address",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_OTLP_INSECURE",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "otlp.insecure",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_OTLP_HEADERS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "otlp.headers",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_OTLP_ATTRS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "otlp.attrs",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_OTLP_SAMPLE_RATIO",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "otlp.sample.ratio",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_NAMESPACES",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "application.namespaces",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_CONTROLLER_SHARDING_ALGORITHM",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.sharding.algorithm",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_KUBECTL_PARALLELISM_LIMIT",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.kubectl.parallelism.limit",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_K8SCLIENT_RETRY_MAX",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.k8sclient.retry.max",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_K8SCLIENT_RETRY_BASE_BACKOFF",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.k8sclient.retry.base.backoff",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_SERVER_SIDE_DIFF",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.diff.server.side",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_IGNORE_NORMALIZER_JQ_TIMEOUT",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.ignore.normalizer.jq.timeout",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_HYDRATOR_ENABLED",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "hydrator.enabled",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_CLUSTER_CACHE_BATCH_EVENTS_PROCESSING",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.cluster.cache.batch.events.processing",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_CLUSTER_CACHE_EVENTS_PROCESSING_INTERVAL",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "controller.cluster.cache.events.processing.interval",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_CONTROLLER_COMMIT_SERVER",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "commit.server",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "KUBECACHEDIR",
+        "value": "/tmp/kubecache"
+       }
+      ],
+      "image": "quay.io/argoproj/argocd:v3.6.4",
+      "imagePullPolicy": "IfNotPresent",
+      "name": "application-controller",
+      "ports": [
+       {
+        "containerPort": 8082,
+        "name": "metrics",
+        "protocol": "TCP"
+       }
+      ],
+      "readinessProbe": {
+       "failureThreshold": 3,
+       "httpGet": {
+        "path": "/healthz",
+        "port": "metrics",
+        "scheme": "HTTP"
+       },
+       "initialDelaySeconds": 10,
+       "periodSeconds": 10,
+       "successThreshold": 1,
+       "timeoutSeconds": 1
+      },
+      "resources": {},
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       },
+       "readOnlyRootFilesystem": true,
+       "runAsNonRoot": true,
+       "seccompProfile": {
+        "type": "RuntimeDefault"
+       }
+      },
+      "terminationMessagePath": "/dev/termination-log",
+      "terminationMessagePolicy": "File",
+      "volumeMounts": [
+       {
+        "mountPath": "/app/config/controller/tls",
+        "name": "argocd-repo-server-tls"
+       },
+       {
+        "mountPath": "/home/argocd",
+        "name": "argocd-home"
+       },
+       {
+        "mountPath": "/home/argocd/params",
+        "name": "argocd-cmd-params-cm"
+       },
+       {
+        "mountPath": "/tmp",
+        "name": "argocd-application-controller-tmp"
+       },
+       {
+        "mountPath": "/app/config/tls",
+        "name": "tls-certs"
+       },
+       {
+        "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+        "name": "kube-api-access-dw9l9",
+        "readOnly": true
+       }
+      ],
+      "workingDir": "/home/argocd"
+     }
+    ],
+    "dnsPolicy": "ClusterFirst",
+    "enableServiceLinks": true,
+    "hostname": "argocd-application-controller-0",
+    "nodeName": "bedrock-01",
+    "nodeSelector": {
+     "kubernetes.io/os": "linux"
+    },
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "restartPolicy": "Always",
+    "schedulerName": "default-scheduler",
+    "securityContext": {
+     "seccompProfile": {
+      "type": "RuntimeDefault"
+     }
+    },
+    "serviceAccount": "argocd-application-controller",
+    "serviceAccountName": "argocd-application-controller",
+    "subdomain": "argocd-application-controller",
+    "terminationGracePeriodSeconds": 30,
+    "tolerations": [
+     {
+      "effect": "NoExecute",
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "tolerationSeconds": 300
+     },
+     {
+      "effect": "NoExecute",
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "tolerationSeconds": 300
+     }
+    ],
+    "volumes": [
+     {
+      "emptyDir": {},
+      "name": "argocd-home"
+     },
+     {
+      "emptyDir": {},
+      "name": "argocd-application-controller-tmp"
+     },
+     {
+      "name": "argocd-repo-server-tls",
+      "secret": {
+       "defaultMode": 420,
+       "items": [
+        {
+         "key": "tls.crt",
+         "path": "tls.crt"
+        },
+        {
+         "key": "tls.key",
+         "path": "tls.key"
+        },
+        {
+         "key": "ca.crt",
+         "path": "ca.crt"
+        }
+       ],
+       "optional": true,
+       "secretName": "argocd-repo-server-tls"
+      }
+     },
+     {
+      "configMap": {
+       "defaultMode": 420,
+       "items": [
+        {
+         "key": "controller.profile.enabled",
+         "path": "profiler.enabled"
+        }
+       ],
+       "name": "argocd-cmd-params-cm",
+       "optional": true
+      },
+      "name": "argocd-cmd-params-cm"
+     },
+     {
+      "configMap": {
+       "defaultMode": 420,
+       "name": "argocd-tls-certs-cm",
+       "optional": true
+      },
+      "name": "tls-certs"
+     },
+     {
+      "name": "kube-api-access-dw9l9",
+      "projected": {
+       "defaultMode": 420,
+       "sources": [
+        {
+         "serviceAccountToken": {
+          "expirationSeconds": 3607,
+          "path": "token"
+         }
+        },
+        {
+         "configMap": {
+          "items": [
+           {
+            "key": "ca.crt",
+            "path": "ca.crt"
+           }
+          ],
+          "name": "kube-root-ca.crt"
+         }
+        },
+        {
+         "downwardAPI": {
+          "items": [
+           {
+            "fieldRef": {
+             "apiVersion": "v1",
+             "fieldPath": "metadata.namespace"
+            },
+            "path": "namespace"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "status": {
+    "conditions": [
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-10T13:03:20Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "PodReadyToStartContainers"
+     },
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-10T04:37:19Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "Initialized"
+     },
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-10T13:03:34Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "Ready"
+     },
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-10T13:03:34Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "ContainersReady"
+     },
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-10T04:37:19Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "PodScheduled"
+     }
+    ],
+    "containerStatuses": [
+     {
+      "containerID": "containerd://7f310700ed0160f18880dec5cf5b118febc695eaa81ef1084496213e2ea04b3a",
+      "image": "quay.io/argoproj/argocd:v3.6.4",
+      "imageID": "quay.io/argoproj/argocd@sha256:49f36ec5292e8009ef43e6404bdc123d59c0d52f992f9a6c9ec85e011a735121",
+      "lastState": {
+       "terminated": {
+        "containerID": "containerd://67e124f4a2e06ae2f0c24e2661d50c26c51b77be86d9f6b834baf14f42117a9b",
+        "exitCode": 255,
+        "finishedAt": "2026-12-10T13:03:06Z",
+        "reason": "Unknown",
+        "startedAt": "2026-12-10T12:00:16Z"
+       }
+      },
+      "name": "application-controller",
+      "ready": true,
+      "resources": {},
+      "restartCount": 3,
+      "started": true,
+      "state": {
+       "running": {
+        "startedAt": "2026-12-10T13:03:21Z"
+       }
+      },
+      "user": {
+       "linux": {
+        "gid": 999,
+        "supplementalGroups": [
+         999
+        ],
+        "uid": 999
+       }
+      },
+      "volumeMounts": [
+       {
+        "mountPath": "/app/config/controller/tls",
+        "name": "argocd-repo-server-tls"
+       },
+       {
+        "mountPath": "/home/argocd",
+        "name": "argocd-home"
+       },
+       {
+        "mountPath": "/home/argocd/params",
+        "name": "argocd-cmd-params-cm"
+       },
+       {
+        "mountPath": "/tmp",
+        "name": "argocd-application-controller-tmp"
+       },
+       {
+        "mountPath": "/app/config/tls",
+        "name": "tls-certs"
+       },
+       {
+        "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+        "name": "kube-api-access-dw9l9",
+        "readOnly": true,
+        "recursiveReadOnly": "Disabled"
+       }
+      ]
+     }
+    ],
+    "hostIP": "192.0.2.190",
+    "hostIPs": [
+     {
+      "ip": "192.0.2.190"
+     }
+    ],
+    "observedGeneration": 1,
+    "phase": "Running",
+    "podIP": "10.42.0.71",
+    "podIPs": [
+     {
+      "ip": "10.42.0.71"
+     }
+    ],
+    "qosClass": "BestEffort",
+    "resources": {},
+    "startTime": "2026-12-10T04:37:19Z"
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "annotations": {
+     "checksum/cmd-params": "7169a66dffe48e8cacc4d5fee2ffe558d692709d8ddaf19ef44fa89b031b0fe5"
+    },
+    "creationTimestamp": "2026-12-10T04:37:19Z",
+    "generateName": "argocd-applicationset-controller-857dcff8f9-",
+    "generation": 1,
+    "labels": {
+     "app.kubernetes.io/component": "applicationset-controller",
+     "app.kubernetes.io/instance": "argocd",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/name": "argocd-applicationset-controller",
+     "app.kubernetes.io/part-of": "argocd",
+     "app.kubernetes.io/version": "v3.6.4",
+     "pod-template-hash": "857dcff8f9"
+    },
+    "name": "argocd-applicationset-controller-857dcff8f9-x7t7g",
+    "namespace": "bedrock-system",
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "blockOwnerDeletion": true,
+      "controller": true,
+      "kind": "ReplicaSet",
+      "name": "argocd-applicationset-controller-857dcff8f9",
+      "uid": "f2438fe1-3791-495a-b630-2e84fac0dbae"
+     }
+    ],
+    "resourceVersion": "96422",
+    "uid": "cc56e8aa-ffbd-40bf-8692-eebc9df566ff"
+   },
+   "spec": {
+    "affinity": {
+     "podAntiAffinity": {
+      "preferredDuringSchedulingIgnoredDuringExecution": [
+       {
+        "podAffinityTerm": {
+         "labelSelector": {
+          "matchLabels": {
+           "app.kubernetes.io/name": "argocd-applicationset-controller"
+          }
+         },
+         "topologyKey": "kubernetes.io/hostname"
+        },
+        "weight": 100
+       }
+      ]
+     }
+    },
+    "automountServiceAccountToken": true,
+    "containers": [
+     {
+      "args": [
+       "/usr/local/bin/argocd-applicationset-controller",
+       "--metrics-addr=:8080",
+       "--probe-addr=:8081",
+       "--webhook-addr=:7000"
+      ],
+      "env": [
+       {
+        "name": "NAMESPACE",
+        "valueFrom": {
+         "fieldRef": {
+          "apiVersion": "v1",
+          "fieldPath": "metadata.namespace"
+         }
+        }
+       },
+       {
+        "name": "GRPC_ENABLE_TXT_SERVICE_CONFIG",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.grpc.enable.txt.service.config",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_GLOBAL_PRESERVED_ANNOTATIONS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.global.preserved.annotations",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_GLOBAL_PRESERVED_LABELS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.global.preserved.labels",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_ENABLE_LEADER_ELECTION",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.enable.leader.election",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_REPO_SERVER",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "repo.server",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_POLICY",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.policy",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_ENABLE_POLICY_OVERRIDE",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.enable.policy.override",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_DEBUG",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.debug",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_LOGFORMAT",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.log.format",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_LOGLEVEL",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.log.level",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_LOG_FORMAT_TIMESTAMP",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "log.format.timestamp",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_DRY_RUN",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.dryrun",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_GIT_MODULES_ENABLED",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.enable.git.submodule",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_ENABLE_PROGRESSIVE_SYNCS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.enable.progressive.syncs",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_TOKENREF_STRICT_MODE",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.enable.tokenref.strict.mode",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_ENABLE_NEW_GIT_FILE_GLOBBING",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.enable.new.git.file.globbing",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_REPO_SERVER_PLAINTEXT",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.repo.server.plaintext",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_REPO_SERVER_STRICT_TLS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.repo.server.strict.tls",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_REPO_SERVER_TIMEOUT_SECONDS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.repo.server.timeout.seconds",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_CONCURRENT_RECONCILIATIONS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.concurrent.reconciliations.max",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_NAMESPACES",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.namespaces",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_SCM_ROOT_CA_PATH",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.scm.root.ca.path",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_ALLOWED_SCM_PROVIDERS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.allowed.scm.providers",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_ENABLE_SCM_PROVIDERS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.enable.scm.providers",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_ENABLE_GITHUB_API_METRICS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.enable.github.api.metrics",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_WEBHOOK_PARALLELISM_LIMIT",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.webhook.parallelism.limit",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_REQUEUE_AFTER",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.requeue.after",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_MAX_RESOURCES_STATUS_COUNT",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.status.max.resources.count",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_WORKQUEUE_BUCKET_SIZE",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.wq.bucket.size",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_WORKQUEUE_BUCKET_QPS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.wq.bucket.qps",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_WORKQUEUE_BASE_DELAY_NS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.wq.basedelay.ns",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_WORKQUEUE_MAX_DELAY_NS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.wq.maxdelay.ns",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_WORKQUEUE_BACKOFF_FACTOR",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.wq.backoff.factor",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATIONSET_CONTROLLER_WORKQUEUE_FAILURE_COOLDOWN_NS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "applicationsetcontroller.wq.cooldown.ns",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       }
+      ],
+      "image": "quay.io/argoproj/argocd:v3.6.4",
+      "imagePullPolicy": "IfNotPresent",
+      "name": "applicationset-controller",
+      "ports": [
+       {
+        "containerPort": 8080,
+        "name": "metrics",
+        "protocol": "TCP"
+       },
+       {
+        "containerPort": 8081,
+        "name": "probe",
+        "protocol": "TCP"
+       },
+       {
+        "containerPort": 7000,
+        "name": "webhook",
+        "protocol": "TCP"
+       }
+      ],
+      "resources": {},
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       },
+       "readOnlyRootFilesystem": true,
+       "runAsNonRoot": true,
+       "seccompProfile": {
+        "type": "RuntimeDefault"
+       }
+      },
+      "terminationMessagePath": "/dev/termination-log",
+      "terminationMessagePolicy": "File",
+      "volumeMounts": [
+       {
+        "mountPath": "/app/config/ssh",
+        "name": "ssh-known-hosts"
+       },
+       {
+        "mountPath": "/app/config/tls",
+        "name": "tls-certs"
+       },
+       {
+        "mountPath": "/app/config/gpg/source",
+        "name": "gpg-keys"
+       },
+       {
+        "mountPath": "/app/config/gpg/keys",
+        "name": "gpg-keyring"
+       },
+       {
+        "mountPath": "/app/config/reposerver/tls",
+        "name": "argocd-repo-server-tls"
+       },
+       {
+        "mountPath": "/home/argocd/params",
+        "name": "argocd-cmd-params-cm"
+       },
+       {
+        "mountPath": "/tmp",
+        "name": "tmp"
+       },
+       {
+        "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+        "name": "kube-api-access-5mpfm",
+        "readOnly": true
+       }
+      ]
+     }
+    ],
+    "dnsPolicy": "ClusterFirst",
+    "enableServiceLinks": true,
+    "nodeName": "bedrock-01",
+    "nodeSelector": {
+     "kubernetes.io/os": "linux"
+    },
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "restartPolicy": "Always",
+    "schedulerName": "default-scheduler",
+    "securityContext": {
+     "seccompProfile": {
+      "type": "RuntimeDefault"
+     }
+    },
+    "serviceAccount": "argocd-applicationset-controller",
+    "serviceAccountName": "argocd-applicationset-controller",
+    "terminationGracePeriodSeconds": 30,
+    "tolerations": [
+     {
+      "effect": "NoExecute",
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "tolerationSeconds": 300
+     },
+     {
+      "effect": "NoExecute",
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "tolerationSeconds": 300
+     }
+    ],
+    "volumes": [
+     {
+      "configMap": {
+       "defaultMode": 420,
+       "name": "argocd-ssh-known-hosts-cm"
+      },
+      "name": "ssh-known-hosts"
+     },
+     {
+      "configMap": {
+       "defaultMode": 420,
+       "name": "argocd-tls-certs-cm",
+       "optional": true
+      },
+      "name": "tls-certs"
+     },
+     {
+      "configMap": {
+       "defaultMode": 420,
+       "name": "argocd-gpg-keys-cm"
+      },
+      "name": "gpg-keys"
+     },
+     {
+      "emptyDir": {},
+      "name": "gpg-keyring"
+     },
+     {
+      "emptyDir": {},
+      "name": "tmp"
+     },
+     {
+      "name": "argocd-repo-server-tls",
+      "secret": {
+       "defaultMode": 420,
+       "items": [
+        {
+         "key": "tls.crt",
+         "path": "tls.crt"
+        },
+        {
+         "key": "tls.key",
+         "path": "tls.key"
+        },
+        {
+         "key": "ca.crt",
+         "path": "ca.crt"
+        }
+       ],
+       "optional": true,
+       "secretName": "argocd-repo-server-tls"
+      }
+     },
+     {
+      "configMap": {
+       "defaultMode": 420,
+       "items": [
+        {
+         "key": "applicationsetcontroller.profile.enabled",
+         "path": "profiler.enabled"
+        }
+       ],
+       "name": "argocd-cmd-params-cm",
+       "optional": true
+      },
+      "name": "argocd-cmd-params-cm"
+     },
+     {
+      "name": "kube-api-access-5mpfm",
+      "projected": {
+       "defaultMode": 420,
+       "sources": [
+        {
+         "serviceAccountToken": {
+          "expirationSeconds": 3607,
+          "path": "token"
+         }
+        },
+        {
+         "configMap": {
+          "items": [
+           {
+            "key": "ca.crt",
+            "path": "ca.crt"
+           }
+          ],
+          "name": "kube-root-ca.crt"
+         }
+        },
+        {
+         "downwardAPI": {
+          "items": [
+           {
+            "fieldRef": {
+             "apiVersion": "v1",
+             "fieldPath": "metadata.namespace"
+            },
+            "path": "namespace"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "status": {
+    "conditions": [
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-10T13:03:20Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "PodReadyToStartContainers"
+     },
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-10T04:37:19Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "Initialized"
+     },
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-10T13:03:21Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "Ready"
+     },
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-10T13:03:21Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "ContainersReady"
+     },
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-10T04:37:19Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "PodScheduled"
+     }
+    ],
+    "containerStatuses": [
+     {
+      "containerID": "containerd://cf1a877ba8850abc2d867b53f1f1ae8107df8f80cffacb81acd3adb0ac5717c8",
+      "image": "quay.io/argoproj/argocd:v3.6.4",
+      "imageID": "quay.io/argoproj/argocd@sha256:49f36ec5292e8009ef43e6404bdc123d59c0d52f992f9a6c9ec85e011a735121",
+      "lastState": {
+       "terminated": {
+        "containerID": "containerd://ca8d2408e3488f703521f765cafeb8d7dd3320dbed724f571d87bca58b03a763",
+        "exitCode": 255,
+        "finishedAt": "2026-12-10T13:03:06Z",
+        "reason": "Unknown",
+        "startedAt": "2026-12-10T12:00:16Z"
+       }
+      },
+      "name": "applicationset-controller",
+      "ready": true,
+      "resources": {},
+      "restartCount": 3,
+      "started": true,
+      "state": {
+       "running": {
+        "startedAt": "2026-12-10T13:03:21Z"
+       }
+      },
+      "user": {
+       "linux": {
+        "gid": 999,
+        "supplementalGroups": [
+         999
+        ],
+        "uid": 999
+       }
+      },
+      "volumeMounts": [
+       {
+        "mountPath": "/app/config/ssh",
+        "name": "ssh-known-hosts"
+       },
+       {
+        "mountPath": "/app/config/tls",
+        "name": "tls-certs"
+       },
+       {
+        "mountPath": "/app/config/gpg/source",
+        "name": "gpg-keys"
+       },
+       {
+        "mountPath": "/app/config/gpg/keys",
+        "name": "gpg-keyring"
+       },
+       {
+        "mountPath": "/app/config/reposerver/tls",
+        "name": "argocd-repo-server-tls"
+       },
+       {
+        "mountPath": "/home/argocd/params",
+        "name": "argocd-cmd-params-cm"
+       },
+       {
+        "mountPath": "/tmp",
+        "name": "tmp"
+       },
+       {
+        "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+        "name": "kube-api-access-5mpfm",
+        "readOnly": true,
+        "recursiveReadOnly": "Disabled"
+       }
+      ]
+     }
+    ],
+    "hostIP": "192.0.2.190",
+    "hostIPs": [
+     {
+      "ip": "192.0.2.190"
+     }
+    ],
+    "observedGeneration": 1,
+    "phase": "Running",
+    "podIP": "10.42.0.74",
+    "podIPs": [
+     {
+      "ip": "10.42.0.74"
+     }
+    ],
+    "qosClass": "BestEffort",
+    "resources": {},
+    "startTime": "2026-12-10T04:37:19Z"
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "annotations": {
+     "checksum/cmd-params": "7169a66dffe48e8cacc4d5fee2ffe558d692709d8ddaf19ef44fa89b031b0fe5"
+    },
+    "creationTimestamp": "2026-12-10T04:37:19Z",
+    "generateName": "argocd-dex-server-77cdcdc589-",
+    "generation": 1,
+    "labels": {
+     "app.kubernetes.io/component": "dex-server",
+     "app.kubernetes.io/instance": "argocd",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/name": "argocd-dex-server",
+     "app.kubernetes.io/part-of": "argocd",
+     "app.kubernetes.io/version": "v3.6.4",
+     "pod-template-hash": "77cdcdc589"
+    },
+    "name": "argocd-dex-server-77cdcdc589-hh7th",
+    "namespace": "bedrock-system",
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "blockOwnerDeletion": true,
+      "controller": true,
+      "kind": "ReplicaSet",
+      "name": "argocd-dex-server-77cdcdc589",
+      "uid": "41fb90b4-3ef8-417f-90e7-1b68dab94d8e"
+     }
+    ],
+    "resourceVersion": "96469",
+    "uid": "e3d435de-0d2b-41a1-92f7-c0bb86118d3c"
+   },
+   "spec": {
+    "affinity": {
+     "podAntiAffinity": {
+      "preferredDuringSchedulingIgnoredDuringExecution": [
+       {
+        "podAffinityTerm": {
+         "labelSelector": {
+          "matchLabels": {
+           "app.kubernetes.io/name": "argocd-dex-server"
+          }
+         },
+         "topologyKey": "kubernetes.io/hostname"
+        },
+        "weight": 100
+       }
+      ]
+     }
+    },
+    "automountServiceAccountToken": true,
+    "containers": [
+     {
+      "args": [
+       "rundex"
+      ],
+      "command": [
+       "/shared/argocd-dex"
+      ],
+      "env": [
+       {
+        "name": "ARGOCD_DEX_SERVER_LOGFORMAT",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "dexserver.log.format",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_DEX_SERVER_LOGLEVEL",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "dexserver.log.level",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_LOG_FORMAT_TIMESTAMP",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "log.format.timestamp",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_DEX_SERVER_DISABLE_TLS",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "dexserver.disable.tls",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       }
+      ],
+      "image": "ghcr.io/dexidp/dex:v2.46.1",
+      "imagePullPolicy": "IfNotPresent",
+      "name": "dex-server",
+      "ports": [
+       {
+        "containerPort": 5556,
+        "name": "http",
+        "protocol": "TCP"
+       },
+       {
+        "containerPort": 5557,
+        "name": "grpc",
+        "protocol": "TCP"
+       },
+       {
+        "containerPort": 5558,
+        "name": "metrics",
+        "protocol": "TCP"
+       }
+      ],
+      "resources": {},
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       },
+       "readOnlyRootFilesystem": true,
+       "runAsNonRoot": true,
+       "runAsUser": 1001,
+       "seccompProfile": {
+        "type": "RuntimeDefault"
+       }
+      },
+      "terminationMessagePath": "/dev/termination-log",
+      "terminationMessagePolicy": "File",
+      "volumeMounts": [
+       {
+        "mountPath": "/shared",
+        "name": "static-files"
+       },
+       {
+        "mountPath": "/tmp",
+        "name": "dexconfig"
+       },
+       {
+        "mountPath": "/tls",
+        "name": "argocd-dex-server-tls"
+       },
+       {
+        "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+        "name": "kube-api-access-rkt6f",
+        "readOnly": true
+       }
+      ]
+     }
+    ],
+    "dnsPolicy": "ClusterFirst",
+    "enableServiceLinks": true,
+    "initContainers": [
+     {
+      "command": [
+       "/bin/cp",
+       "-f",
+       "/usr/local/bin/argocd",
+       "/shared/argocd-dex"
+      ],
+      "image": "quay.io/argoproj/argocd:v3.6.4",
+      "imagePullPolicy": "IfNotPresent",
+      "name": "copyutil",
+      "resources": {},
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       },
+       "readOnlyRootFilesystem": true,
+       "runAsNonRoot": true,
+       "runAsUser": 1001,
+       "seccompProfile": {
+        "type": "RuntimeDefault"
+       }
+      },
+      "terminationMessagePath": "/dev/termination-log",
+      "terminationMessagePolicy": "File",
+      "volumeMounts": [
+       {
+        "mountPath": "/shared",
+        "name": "static-files"
+       },
+       {
+        "mountPath": "/tmp",
+        "name": "dexconfig"
+       },
+       {
+        "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+        "name": "kube-api-access-rkt6f",
+        "readOnly": true
+       }
+      ]
+     }
+    ],
+    "nodeName": "bedrock-01",
+    "nodeSelector": {
+     "kubernetes.io/os": "linux"
+    },
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "restartPolicy": "Always",
+    "schedulerName": "default-scheduler",
+    "securityContext": {
+     "seccompProfile": {
+      "type": "RuntimeDefault"
+     }
+    },
+    "serviceAccount": "argocd-dex-server",
+    "serviceAccountName": "argocd-dex-server",
+    "terminationGracePeriodSeconds": 30,
+    "tolerations": [
+     {
+      "effect": "NoExecute",
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "tolerationSeconds": 300
+     },
+     {
+      "effect": "NoExecute",
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "tolerationSeconds": 300
+     }
+    ],
+    "volumes": [
+     {
+      "emptyDir": {},
+      "name": "static-files"
+     },
+     {
+      "emptyDir": {},
+      "name": "dexconfig"
+     },
+     {
+      "name": "argocd-dex-server-tls",
+      "secret": {
+       "defaultMode": 420,
+       "items": [
+        {
+         "key": "tls.crt",
+         "path": "tls.crt"
+        },
+        {
+         "key": "tls.key",
+         "path": "tls.key"
+        },
+        {
+         "key": "ca.crt",
+         "path": "ca.crt"
+        }
+       ],
+       "optional": true,
+       "secretName": "argocd-dex-server-tls"
+      }
+     },
+     {
+      "name": "kube-api-access-rkt6f",
+      "projected": {
+       "defaultMode": 420,
+       "sources": [
+        {
+         "serviceAccountToken": {
+          "expirationSeconds": 3607,
+          "path": "token"
+         }
+        },
+        {
+         "configMap": {
+          "items": [
+           {
+            "key": "ca.crt",
+            "path": "ca.crt"
+           }
+          ],
+          "name": "kube-root-ca.crt"
+         }
+        },
+        {
+         "downwardAPI": {
+          "items": [
+           {
+            "fieldRef": {
+             "apiVersion": "v1",
+             "fieldPath": "metadata.namespace"
+            },
+            "path": "namespace"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "status": {
+    "conditions": [
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-10T13:03:20Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "PodReadyToStartContainers"
+     },
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-10T04:37:21Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "Initialized"
+     },
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-10T13:03:23Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "Ready"
+     },
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-10T13:03:23Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "ContainersReady"
+     },
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-10T04:37:19Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "PodScheduled"
+     }
+    ],
+    "containerStatuses": [
+     {
+      "containerID": "containerd://e36374f0239d735bc5d0ab78854cd488d84c9532b80f373d25d92fe34a599faf",
+      "image": "ghcr.io/dexidp/dex:v2.46.1",
+      "imageID": "ghcr.io/dexidp/dex@sha256:65b72ca0f4b0bf6d4ada84ec21da8851782563404ac7b8f926923d27ceced9ab",
+      "lastState": {
+       "terminated": {
+        "containerID": "containerd://66bc69fe2ec9edad63f49fa0830c70b5b53476c7d368a615be66fa2c72abc793",
+        "exitCode": 255,
+        "finishedAt": "2026-12-10T13:03:06Z",
+        "reason": "Unknown",
+        "startedAt": "2026-12-10T12:00:18Z"
+       }
+      },
+      "name": "dex-server",
+      "ready": true,
+      "resources": {},
+      "restartCount": 3,
+      "started": true,
+      "state": {
+       "running": {
+        "startedAt": "2026-12-10T13:03:23Z"
+       }
+      },
+      "user": {
+       "linux": {
+        "gid": 1001,
+        "supplementalGroups": [
+         1001
+        ],
+        "uid": 1001
+       }
+      },
+      "volumeMounts": [
+       {
+        "mountPath": "/shared",
+        "name": "static-files"
+       },
+       {
+        "mountPath": "/tmp",
+        "name": "dexconfig"
+       },
+       {
+        "mountPath": "/tls",
+        "name": "argocd-dex-server-tls"
+       },
+       {
+        "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+        "name": "kube-api-access-rkt6f",
+        "readOnly": true,
+        "recursiveReadOnly": "Disabled"
+       }
+      ]
+     }
+    ],
+    "hostIP": "192.0.2.190",
+    "hostIPs": [
+     {
+      "ip": "192.0.2.190"
+     }
+    ],
+    "initContainerStatuses": [
+     {
+      "containerID": "containerd://fac6e116f642cec5127daf186cf4cd74f59fe0a92b60b0095d509195f93ea366",
+      "image": "quay.io/argoproj/argocd:v3.6.4",
+      "imageID": "quay.io/argoproj/argocd@sha256:49f36ec5292e8009ef43e6404bdc123d59c0d52f992f9a6c9ec85e011a735121",
+      "lastState": {
+       "terminated": {
+        "containerID": "containerd://db850792698dea0af78491c471fb5b21c0e926b590672e0587ea8b0f3f4f27e2",
+        "exitCode": 0,
+        "finishedAt": "2026-12-10T12:00:17Z",
+        "reason": "Completed",
+        "startedAt": "2026-12-10T12:00:16Z"
+       }
+      },
+      "name": "copyutil",
+      "ready": true,
+      "resources": {},
+      "restartCount": 3,
+      "started": false,
+      "state": {
+       "terminated": {
+        "containerID": "containerd://fac6e116f642cec5127daf186cf4cd74f59fe0a92b60b0095d509195f93ea366",
+        "exitCode": 0,
+        "finishedAt": "2026-12-10T13:03:22Z",
+        "reason": "Completed",
+        "startedAt": "2026-12-10T13:03:21Z"
+       }
+      },
+      "user": {
+       "linux": {
+        "gid": 0,
+        "supplementalGroups": [
+         0
+        ],
+        "uid": 1001
+       }
+      },
+      "volumeMounts": [
+       {
+        "mountPath": "/shared",
+        "name": "static-files"
+       },
+       {
+        "mountPath": "/tmp",
+        "name": "dexconfig"
+       },
+       {
+        "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+        "name": "kube-api-access-rkt6f",
+        "readOnly": true,
+        "recursiveReadOnly": "Disabled"
+       }
+      ]
+     }
+    ],
+    "observedGeneration": 1,
+    "phase": "Running",
+    "podIP": "10.42.0.77",
+    "podIPs": [
+     {
+      "ip": "10.42.0.77"
+     }
+    ],
+    "qosClass": "BestEffort",
+    "resources": {},
+    "startTime": "2026-12-10T04:37:19Z"
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "annotations": {
+     "checksum/cmd-params": "7169a66dffe48e8cacc4d5fee2ffe558d692709d8ddaf19ef44fa89b031b0fe5"
+    },
+    "creationTimestamp": "2026-12-10T04:37:19Z",
+    "generateName": "argocd-notifications-controller-57467dd9c7-",
+    "generation": 1,
+    "labels": {
+     "app.kubernetes.io/component": "notifications-controller",
+     "app.kubernetes.io/instance": "argocd",
+     "app.kubernetes.io/managed-by": "Helm",
+     "app.kubernetes.io/name": "argocd-notifications-controller",
+     "app.kubernetes.io/part-of": "argocd",
+     "app.kubernetes.io/version": "v3.6.4",
+     "pod-template-hash": "57467dd9c7"
+    },
+    "name": "argocd-notifications-controller-57467dd9c7-gzkv8",
+    "namespace": "bedrock-system",
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "blockOwnerDeletion": true,
+      "controller": true,
+      "kind": "ReplicaSet",
+      "name": "argocd-notifications-controller-57467dd9c7",
+      "uid": "7c099a36-8152-4792-a095-18d7a7f25016"
+     }
+    ],
+    "resourceVersion": "96421",
+    "uid": "9cbef002-91bf-4193-8a91-653a7a7fb5a5"
+   },
+   "spec": {
+    "affinity": {
+     "podAntiAffinity": {
+      "preferredDuringSchedulingIgnoredDuringExecution": [
+       {
+        "podAffinityTerm": {
+         "labelSelector": {
+          "matchLabels": {
+           "app.kubernetes.io/name": "argocd-notifications-controller"
+          }
+         },
+         "topologyKey": "kubernetes.io/hostname"
+        },
+        "weight": 100
+       }
+      ]
+     }
+    },
+    "automountServiceAccountToken": true,
+    "containers": [
+     {
+      "args": [
+       "/usr/local/bin/argocd-notifications",
+       "--metrics-port=9001",
+       "--namespace=bedrock-system",
+       "--argocd-repo-server=argocd-repo-server:8081",
+       "--secret-name=argocd-notifications-secret"
+      ],
+      "env": [
+       {
+        "name": "ARGOCD_NOTIFICATIONS_CONTROLLER_LOGLEVEL",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "notificationscontroller.log.level",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_NOTIFICATIONS_CONTROLLER_LOGFORMAT",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "notificationscontroller.log.format",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_LOG_FORMAT_TIMESTAMP",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "log.format.timestamp",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_APPLICATION_NAMESPACES",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "application.namespaces",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_NOTIFICATION_CONTROLLER_SELF_SERVICE_NOTIFICATION_ENABLED",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "notificationscontroller.selfservice.enabled",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       },
+       {
+        "name": "ARGOCD_NOTIFICATION_CONTROLLER_REPO_SERVER_PLAINTEXT",
+        "valueFrom": {
+         "configMapKeyRef": {
+          "key": "notificationscontroller.repo.server.plaintext",
+          "name": "argocd-cmd-params-cm",
+          "optional": true
+         }
+        }
+       }
+      ],
+      "image": "quay.io/argoproj/argocd:v3.6.4",
+      "imagePullPolicy": "IfNotPresent",
+      "name": "notifications-controller",
+      "ports": [
+       {
+        "containerPort": 9001,
+        "name": "metrics",
+        "protocol": "TCP"
+       }
+      ],
+      "resources": {},
+      "securityContext": {
+       "allowPrivilegeEscalation": false,
+       "capabilities": {
+        "drop": [
+         "ALL"
+        ]
+       },
+       "readOnlyRootFilesystem": true,
+       "runAsNonRoot": true,
+       "seccompProfile": {
+        "type": "RuntimeDefault"
+       }
+      },
+      "terminationMessagePath": "/dev/termination-log",
+      "terminationMessagePolicy": "File",
+      "volumeMounts": [
+       {
+        "mountPath": "/app/config/tls",
+        "name": "tls-certs"
+       },
+       {
+        "mountPath": "/app/config/reposerver/tls",
+        "name": "argocd-repo-server-tls"
+       },
+       {
+        "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+        "name": "kube-api-access-94dm9",
+        "readOnly": true
+       }
+      ],
+      "workingDir": "/app"
+     }
+    ],
+    "dnsPolicy": "ClusterFirst",
+    "enableServiceLinks": true,
+    "nodeName": "bedrock-01",
+    "nodeSelector": {
+     "kubernetes.io/os": "linux"
+    },
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "restartPolicy": "Always",
+    "schedulerName": "default-scheduler",
+    "securityContext": {
+     "seccompProfile": {
+      "type": "RuntimeDefault"
+     }
+    },
+    "serviceAccount": "argocd-notifications-controller",
+    "serviceAccountName": "argocd-notifications-controller",
+    "terminationGracePeriodSeconds": 30,
+    "tolerations": [
+     {
+      "effect": "NoExecute",
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "tolerationSeconds": 300
+     },
+     {
+      "effect": "NoExecute",
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "tolerationSeconds": 300
+     }
+    ],
+    "volumes": [
+     {
+      "configMap": {
+       "defaultMode": 420,
+       "name": "argocd-tls-certs-cm",
+       "optional": true
+      },
+      "name": "tls-certs"
+     },
+     {
+      "name": "argocd-repo-server-tls",
+      "secret": {
+       "defaultMode": 420,
+       "items": [
+        {
+         "key": "tls.crt",
+         "path": "tls.crt"
+        },
+        {
+         "key": "tls.key",
+         "path": "tls.key"
+        },
+        {
+         "key": "ca.crt",
+         "path": "ca.crt"
+        }
+       ],
+       "optional": true,
+       "secretName": "argocd-repo-server-tls"
+      }
+     },
+     {
+      "name": "kube-api-access-94dm9",
+      "projected": {
+       "defaultMode": 420,
+       "sources": [
+        {
+         "serviceAccountToken": {
+          "expirationSeconds": 3607,
+          "path": "token"
+         }
+        },
+        {
+         "configMap": {
+          "items": [
+           {
+            "key": "ca.crt",
+            "path": "ca.crt"
+           }
+          ],
+          "name": "kube-root-ca.crt"
+         }
+        },
+        {
+         "downwardAPI": {
+          "items": [
+           {
+            "fieldRef": {
+             "apiVersion": "v1",
+             "fieldPath": "metadata.namespace"
+            },
+            "path": "namespace"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "status": {
+    "conditions": [
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-10T13:03:21Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "PodReadyToStartContainers"
+     },
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-10T04:37:19Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "Initialized"
+     },
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-10T13:03:21Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "Ready"
+     },
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-10T13:03:21Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "ContainersReady"
+     },
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-10T04:37:19Z",
+      "observedGeneration": 1,
+      "status": "True",
+      "type": "PodScheduled"
+     }
+    ],
+    "containerStatuses": [
+     {
+      "containerID": "containerd://62bf89c978b5a887b0774f414a3a091eadd78d4a8198205ce747785260ba9995",
+      "image": "quay.io/argoproj/argocd:v3.6.4",
+      "imageID": "quay.io/argoproj/argocd@sha256:49f36ec5292e8009ef43e6404bdc123d59c0d52f992f9a6c9ec85e011a735121",
+      "lastState": {
+       "terminated": {
+        "containerID": "containerd://626f03b2ae34dd7aca69657aba4ef4ce89aaf619c05f83384846e7781a45774f",
+        "exitCode": 255,
+        "finishedAt": "2026-12-10T13:03:06Z",
+        "reason": "Unknown",
+        "startedAt": "2026-12-10T12:00:16Z"
+       }
+      },
+      "name": "notifications-controller",
+      "ready": true,
+      "resources": {},
+      "restartCount": 3,
+      "started": true,
+      "state": {
+       "running": {
+        "startedAt": "2026-12-10T13:03:21Z"
+       }
+      },
+      "user": {
+       "linux": {
+        "gid": 999,
+        "supplementalGroups": [
+         999
+        ],
+        "uid": 999
+       }
+      },
+      "volumeMounts": [
+       {
+        "mountPath": "/app/config/tls",
+        "name": "tls-certs"
+       },
+       {
+        "mountPath": "/app/config/reposerver/tls",
+        "name": "argocd-repo-server-tls"
+       },
+       {
+        "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+        "name": "kube-api-access-94dm9",
+        "readOnly": true,
+        "recursiveReadOnly": "Disabled"
+       }
+      ]
+     }
+    ],
+    "hostIP": "192.0.2.190",
+    "hostIPs": [
+     {
+      "ip": "192.0.2.190"
+     }
+    ],
+    "observedGeneration": 1,
+    "phase": "Running",
+    "podIP": "10.42.0.78",
+    "podIPs": [
+     {
+      "ip": "10.42.0.78"
+     }
+    ],
+    "qosClass": "BestEffort",
+    "resources": {},
+    "startTime": "2026-12-10T04:37:19Z"
+   }
+  }
+ ],
+ "kind": "List",
+ "metadata": {
+  "resourceVersion": ""
+ }
+}

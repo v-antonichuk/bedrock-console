@@ -1,0 +1,12 @@
+apps/appdata@autosnap_2026-12-10_04:30:00_monthly
+apps/appdata@autosnap_2026-12-10_04:30:00_daily
+apps/appdata@autosnap_2026-12-10_04:30:00_hourly
+apps/appdata@autosnap_2026-12-10_05:00:03_hourly
+apps/appdata@autosnap_2026-12-10_06:00:03_hourly
+apps/appdata@autosnap_2026-12-10_07:00:03_hourly
+apps/appdata@autosnap_2026-12-10_08:00:03_hourly
+apps/appdata@syncoid_bedrock-01_2026-12-10:03:30:03-GMT-05:00
+apps/appdata@autosnap_2026-12-10_09:00:03_hourly
+apps/appdata@autosnap_2026-12-10_10:00:04_hourly
+apps/appdata@autosnap_2026-12-10_11:00:03_hourly
+apps/appdata@autosnap_2026-12-10_12:00:01_hourly
