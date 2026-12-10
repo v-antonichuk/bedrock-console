@@ -1,0 +1,43 @@
+{{define "title"}}New dataset{{end}}
+{{define "content"}}
+<h1>New dataset</h1>
+<section class="card form">
+  {{with .Error}}<p class="alert" role="alert">{{.}}</p>{{end}}
+  <form method="post" action="/storage/new">
+    <input type="hidden" name="csrf" value="{{.Session.CSRF}}">
+    <label for="parent">Parent</label>
+    <select id="parent" name="parent" required>
+      {{range .Parents}}<option value="{{.}}" {{if eq . $.Parent}}selected{{end}}>{{.}}</option>{{end}}
+    </select>
+    <label for="name">Name</label>
+    <input id="name" name="name" value="{{.Name}}" required maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9._-]*"
+      aria-describedby="name-hint" autocomplete="off">
+    <p id="name-hint" class="muted small">Letters, digits, '.', '_' or '-'. Mounted below the parent's mountpoint.</p>
+    <label for="preset">Permissions</label>
+    <select id="preset" name="preset" required aria-describedby="preset-hint">
+      {{range .Presets}}<option value="{{.}}" {{if eq . $.Preset}}selected{{end}}>{{.}}</option>{{end}}
+    </select>
+    <p id="preset-hint" class="muted small">share: NAS users can write (Samba/NFS) · private: root only · appdata: the bedrock service account.</p>
+    {{template "props" .}}
+    <label for="quota">Quota</label>
+    <input id="quota" name="quota" value="{{.Quota}}" placeholder="none" aria-describedby="quota-hint" autocomplete="off">
+    <p id="quota-hint" class="muted small">Empty for no limit, or a size such as 500G or 2T.</p>
+    <div class="buttons"><button type="submit">Create</button> <a href="/storage">Cancel</a></div>
+  </form>
+</section>
+{{end}}
+{{define "props"}}
+    <label for="compression">Compression</label>
+    <select id="compression" name="compression">
+      {{range .Compressions}}<option value="{{.}}" {{if eq . $.Compression}}selected{{end}}>{{.}}</option>{{end}}
+    </select>
+    <label for="recordsize">Record size</label>
+    <select id="recordsize" name="recordsize" aria-describedby="recordsize-hint">
+      {{range .Recordsizes}}<option value="{{.}}" {{if eq . $.Recordsize}}selected{{end}}>{{.}}</option>{{end}}
+    </select>
+    <p id="recordsize-hint" class="muted small">1M suits large media files; inherit (128K) suits mixed files.</p>
+    <label for="atime">Access time updates</label>
+    <select id="atime" name="atime">
+      {{range .Atimes}}<option value="{{.}}" {{if eq . $.Atime}}selected{{end}}>{{.}}</option>{{end}}
+    </select>
+{{end}}

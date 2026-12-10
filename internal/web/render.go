@@ -12,7 +12,8 @@ import (
 	"github.com/v-antonichuk/bedrock-console/internal/source"
 )
 
-var pageNames = []string{"login", "overview", "storage", "shares", "cluster"}
+var pageNames = []string{"login", "overview", "storage", "shares", "cluster",
+	"dataset_new", "dataset_edit", "dataset_delete"}
 
 func parsePages() (map[string]*template.Template, error) {
 	pages := map[string]*template.Template{}
@@ -32,6 +33,8 @@ func (s *Server) render(w http.ResponseWriter, r *http.Request, page string, sta
 	data["Node"] = s.Cfg.NodeName
 	data["Version"] = s.Version
 	data["Session"] = session(r)
+	data["Writable"] = s.Helper != nil
+	data["NoRefresh"] = strings.HasPrefix(page, "dataset_") // forms must not be replaced while typing
 	var buf bytes.Buffer
 	if err := s.pages[page].Execute(&buf, data); err != nil {
 		s.Log.Error("render", "page", page, "err", err)
@@ -53,6 +56,17 @@ var funcs = template.FuncMap{
 		return fmt.Sprintf("%dd %dh", int(d.Hours())/24, int(d.Hours())%24)
 	},
 	"chart": chart,
+	"dict":  dict,
+}
+
+// dict builds a map for passing several values to a sub-template.
+func dict(kv ...any) map[string]any {
+	m := map[string]any{}
+	for i := 0; i+1 < len(kv); i += 2 {
+		k, _ := kv[i].(string)
+		m[k] = kv[i+1]
+	}
+	return m
 }
 
 func humanBytes(v any) string {

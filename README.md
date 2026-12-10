@@ -2,14 +2,14 @@
 
 A small web UI for a [Bedrock](https://github.com/v-antonichuk/berock) homelab node: ZFS pools and datasets, SMB and NFS shares, disk health, server statistics and the k3s cluster, on one page per topic. It is a single Go binary with no JavaScript framework and no database.
 
-**v0.1 is read-only.** Every change still goes through Ansible in the bedrock repo. Write features (datasets, shares, NAS users, snapshot policies) come later, following bedrock ADR 0005: the Console will own those objects, Ansible keeps the platform.
+**v0.2 creates, edits and deletes datasets.** Everything else is still read-only and changes through Ansible in the bedrock repo. Shares, NAS users and snapshot policies come next, following bedrock ADR 0005: the Console owns those objects, Ansible keeps the platform.
 
 ## What it shows
 
 | Page | Contents | Source |
 |---|---|---|
 | Overview | Uptime, CPU, load, memory, ZFS ARC, 24-hour charts, pool health and scrub age, SMART status, temperature and NVMe wear, Docker container states, cluster and Argo CD summary, Prometheus targets that are down | Prometheus on `127.0.0.1:9090`, `zpool`, Kubernetes API |
-| Storage | Pools and all datasets with usage, compression, quotas, snapshot counts and mountpoints. Docker layer datasets are hidden | `zpool`, `zfs` |
+| Storage | Pools and all datasets with usage, compression, quotas, snapshot counts and mountpoints. Docker layer datasets are hidden. New dataset, edit (compression, record size, atime, quota) and delete, where the helper's policy allows | `zpool`, `zfs`, the helper |
 | Shares | Effective Samba shares and active NFS exports | `testparm -s`, `/var/lib/nfs/etab` |
 | Cluster | Nodes, Argo CD applications, pods with readiness and restarts, links to Argo CD and Headlamp | Kubernetes API with a read-only token |
 
@@ -19,7 +19,8 @@ When a source cannot be read, the page says so in a red box instead of showing b
 
 The bedrock `console` Ansible role installs a pinned release (SHA256-checked), creates the unprivileged `console` user, writes `/etc/bedrock-console/config.json`, generates the admin password into `/root/.bedrock-secrets/console-admin` and opens port 8443 to the LAN only. The Console:
 
-- runs as a normal user: reading ZFS works through `/dev/zfs`, nothing needs root in v0.1
+- runs as a normal user: reading ZFS works through `/dev/zfs`
+- sends every change to `bedrock-console helper`, a root service on `/run/bedrock-console/helper.sock` that accepts only the `console` user and re-checks each request against its own policy: allowed pools, datasets Ansible owns (never edited or deleted), reserved subtrees such as the container engine and backup replicas (never touched), permission presets and property allowlists. Deleting refuses a dataset with children or one that is shared over SMB or NFS, and needs the name typed and the snapshot count confirmed. See [ADR 0002](docs/adr/0002-privileged-helper.md)
 - serves HTTPS itself on the LAN address, so it keeps working when k3s is down; the certificate file is reloaded when Ansible renews it
 - uses one admin account (argon2id hash), 12-hour sessions in memory, `Secure`/`HttpOnly`/`SameSite=Strict` cookies, CSRF tokens, Go's `http.CrossOriginProtection` on every POST and a 15-minute lockout after 5 failed logins
 - sends a strict Content-Security-Policy (no inline scripts or styles), HSTS and `frame-ancestors 'none'`
@@ -29,6 +30,7 @@ The bedrock `console` Ansible role installs a pinned release (SHA256-checked), c
 
 ```
 bedrock-console serve -config /etc/bedrock-console/config.json
+bedrock-console helper -policy /etc/bedrock-console/helper.json   # root only
 bedrock-console hash-password < password-file   # prints an argon2id hash; the password is read from stdin
 bedrock-console version
 ```

@@ -22,6 +22,8 @@ type Config struct {
 	KubeTokenFile string   `json:"kube_token_file"`
 	KubeCAFile    string   `json:"kube_ca_file"`
 	HiddenPrefix  []string `json:"hidden_dataset_prefixes"`
+	// HelperSocket enables changes through the privileged helper; empty keeps the Console read-only.
+	HelperSocket string `json:"helper_socket"`
 	// Links to the deeper tools, e.g. {"Argo CD": "https://argocd...", "Headlamp": "https://headlamp..."}.
 	Links map[string]string `json:"links"`
 }

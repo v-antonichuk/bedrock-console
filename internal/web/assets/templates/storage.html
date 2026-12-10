@@ -1,6 +1,7 @@
 {{define "title"}}Storage{{end}}
 {{define "content"}}
 <h1>Storage</h1>
+{{with .Done}}<p class="notice" role="status">{{if eq . "unchanged"}}Nothing changed on{{else}}Dataset{{end}} <code>{{$.DoneName}}</code>{{if ne . "unchanged"}} {{.}}{{end}}.</p>{{end}}
 <section class="card">
   <h2>Pools</h2>
   <table>
@@ -16,10 +17,10 @@
   </table>
 </section>
 <section class="card">
-  <h2>Datasets</h2>
+  <div class="heading"><h2>Datasets</h2>{{if .Policy}}<a class="button" href="/storage/new">New dataset</a>{{end}}</div>
   {{with .Hidden}}<p class="muted">Hidden: {{range $i, $p := .}}{{if $i}}, {{end}}<code>{{$p}}*</code>{{end}} (engine internals).</p>{{end}}
   <table>
-    <thead><tr><th scope="col">Dataset</th><th scope="col">Used</th><th scope="col">Available</th><th scope="col">Referenced</th><th scope="col">Compression</th><th scope="col">Quota</th><th scope="col">Snapshots</th><th scope="col">Mountpoint</th></tr></thead>
+    <thead><tr><th scope="col">Dataset</th><th scope="col">Used</th><th scope="col">Available</th><th scope="col">Referenced</th><th scope="col">Compression</th><th scope="col">Quota</th><th scope="col">Snapshots</th><th scope="col">Mountpoint</th>{{if .Policy}}<th scope="col">Actions</th>{{end}}</tr></thead>
     <tbody>
     {{range .Datasets}}
       <tr>
@@ -29,6 +30,11 @@
         <td>{{if .Quota}}{{bytes .Quota}}{{else}}<span class="muted">none</span>{{end}}</td>
         <td>{{.Snapshots}}</td>
         <td><code>{{.Mountpoint}}</code></td>
+        {{if $.Policy}}<td class="actions">
+          {{if $.Policy.CanCreateUnder .Name}}<a href="/storage/new?parent={{.Name}}">Add child</a>{{end}}
+          {{if $.Policy.CanModify .Name}}<a href="/storage/edit?name={{.Name}}">Edit</a>
+          <a class="danger" href="/storage/delete?name={{.Name}}">Delete</a>{{else}}<span class="muted small">managed</span>{{end}}
+        </td>{{end}}
       </tr>
     {{end}}
     </tbody>

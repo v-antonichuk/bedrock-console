@@ -1,0 +1,29 @@
+{{define "title"}}Edit {{.Name}}{{end}}
+{{define "content"}}
+<h1>Edit <code>{{.Name}}</code></h1>
+{{with .Props}}
+<section class="card form">
+  {{with $.Error}}<p class="alert" role="alert">{{.}}</p>{{end}}
+  <form method="post" action="/storage/edit">
+    <input type="hidden" name="csrf" value="{{$.Session.CSRF}}">
+    <input type="hidden" name="name" value="{{$.Name}}">
+    {{template "choice" dict "ID" "compression" "Label" "Compression" "Prop" .compression "Choices" $.Compressions}}
+    {{template "choice" dict "ID" "recordsize" "Label" "Record size" "Prop" .recordsize "Choices" $.Recordsizes}}
+    {{template "choice" dict "ID" "atime" "Label" "Access time updates" "Prop" .atime "Choices" $.Atimes}}
+    <label for="quota">Quota</label>
+    <input id="quota" name="quota" value="{{if ne .quota.Value "none"}}{{.quota.Value}}{{end}}" placeholder="none"
+      aria-describedby="quota-hint" autocomplete="off">
+    <p id="quota-hint" class="muted small">Empty for no limit, or a size such as 500G or 2T.</p>
+    <div class="buttons"><button type="submit">Save</button> <a href="/storage">Cancel</a></div>
+  </form>
+</section>
+{{end}}
+{{end}}
+{{define "choice"}}
+    <label for="{{.ID}}">{{.Label}}</label>
+    <select id="{{.ID}}" name="{{.ID}}">
+      {{$p := .Prop}}{{range .Choices}}
+      <option value="{{.}}" {{if or (and (eq . "inherit") (not $p.Local)) (and $p.Local (eq . $p.Value))}}selected{{end}}>{{.}}{{if and (eq . "inherit") (not $p.Local)}} (now {{$p.Value}}){{end}}</option>
+      {{end}}
+    </select>
+{{end}}

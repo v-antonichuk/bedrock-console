@@ -62,6 +62,18 @@ func (s *Server) storage(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		errs = append(errs, "datasets: "+err.Error())
 	}
+	if s.Helper != nil {
+		if pol, off := s.policy(ctx); pol != nil {
+			data["Policy"] = pol
+		} else {
+			errs = append(errs, off)
+		}
+	}
+	for _, action := range []string{"created", "updated", "deleted", "unchanged"} {
+		if name := r.URL.Query().Get(action); name != "" {
+			data["Done"], data["DoneName"] = action, name
+		}
+	}
 	data["Pools"], data["Datasets"], data["Errors"] = pools, ds, errs
 	s.render(w, r, "storage", http.StatusOK, data)
 }

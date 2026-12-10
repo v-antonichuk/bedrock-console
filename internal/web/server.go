@@ -1,9 +1,11 @@
-// Package web serves the Console UI: login, overview, storage, shares, cluster. Read-only in v0.1.
+// Package web serves the Console UI: login, overview, storage, shares, cluster, and dataset changes
+// through the privileged helper.
 package web
 
 import (
 	"context"
 	"embed"
+	"errors"
 	"html/template"
 	"io/fs"
 	"log/slog"
@@ -33,6 +35,7 @@ type Server struct {
 	Shares   source.Shares
 	Prom     source.Prometheus
 	Kube     *source.Kube // nil when the cluster is not configured
+	Helper   Helper       // nil keeps the Console read-only
 	Log      *slog.Logger
 	Version  string
 	sessions *auth.Sessions
@@ -41,6 +44,8 @@ type Server struct {
 }
 
 type ctxKey struct{}
+
+var errHelperOff = errors.New("changes are off: helper_socket is not configured")
 
 // Handler builds the routed, middleware-wrapped handler.
 func (s *Server) Handler() (http.Handler, error) {
@@ -63,6 +68,12 @@ func (s *Server) Handler() (http.Handler, error) {
 	mux.Handle("POST /logout", s.requireAuth(http.HandlerFunc(s.logout)))
 	mux.Handle("GET /{$}", s.requireAuth(http.HandlerFunc(s.overview)))
 	mux.Handle("GET /storage", s.requireAuth(http.HandlerFunc(s.storage)))
+	mux.Handle("GET /storage/new", s.requireAuth(http.HandlerFunc(s.datasetNewPage)))
+	mux.Handle("POST /storage/new", s.requireAuth(http.HandlerFunc(s.datasetCreate)))
+	mux.Handle("GET /storage/edit", s.requireAuth(http.HandlerFunc(s.datasetEditPage)))
+	mux.Handle("POST /storage/edit", s.requireAuth(http.HandlerFunc(s.datasetUpdate)))
+	mux.Handle("GET /storage/delete", s.requireAuth(http.HandlerFunc(s.datasetDeletePage)))
+	mux.Handle("POST /storage/delete", s.requireAuth(http.HandlerFunc(s.datasetDestroy)))
 	mux.Handle("GET /shares", s.requireAuth(http.HandlerFunc(s.shares)))
 	mux.Handle("GET /cluster", s.requireAuth(http.HandlerFunc(s.cluster)))
 	return securityHeaders(http.NewCrossOriginProtection().Handler(mux)), nil

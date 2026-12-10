@@ -24,7 +24,7 @@
   </form>
   {{end}}
 </header>
-<main id="main" {{if .Session.User}}data-refresh="30"{{end}}>
+<main id="main" {{if and .Session.User (not .NoRefresh)}}data-refresh="30"{{end}}>
 {{with .Errors}}
   <section class="alert" role="alert">
     <h2>Some data could not be read</h2>
@@ -33,6 +33,6 @@
 {{end}}
 {{block "content" .}}{{end}}
 </main>
-<footer class="muted">Bedrock Console {{.Version}} · read-only · changes go through Ansible (ADR 0005)</footer>
+<footer class="muted">Bedrock Console {{.Version}} · {{if .Writable}}user datasets change here; the platform changes through Ansible{{else}}read-only{{end}} (ADR 0005)</footer>
 </body>
 </html>

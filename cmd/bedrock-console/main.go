@@ -1,6 +1,7 @@
 // Command bedrock-console serves the Bedrock management UI.
 //
 //	bedrock-console serve -config /etc/bedrock-console/config.json
+//	bedrock-console helper -policy /etc/bedrock-console/helper.json   (root)
 //	bedrock-console hash-password < password-file
 //	bedrock-console version
 package main
@@ -22,6 +23,7 @@ import (
 
 	"github.com/v-antonichuk/bedrock-console/internal/auth"
 	"github.com/v-antonichuk/bedrock-console/internal/config"
+	"github.com/v-antonichuk/bedrock-console/internal/helper"
 	"github.com/v-antonichuk/bedrock-console/internal/source"
 	"github.com/v-antonichuk/bedrock-console/internal/web"
 )
@@ -31,13 +33,15 @@ var version = "dev"
 
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Fprintln(os.Stderr, "usage: bedrock-console serve|hash-password|version")
+		fmt.Fprintln(os.Stderr, "usage: bedrock-console serve|helper|hash-password|version")
 		os.Exit(2)
 	}
 	var err error
 	switch os.Args[1] {
 	case "serve":
 		err = serve(os.Args[2:])
+	case "helper":
+		err = runHelper(os.Args[2:])
 	case "hash-password":
 		err = hashPassword()
 	case "version":
@@ -88,6 +92,11 @@ func serve(args []string) error {
 	} else {
 		log.Warn("kube_api is empty: the Cluster page will say so")
 	}
+	if cfg.HelperSocket != "" {
+		srv.Helper = &helper.Client{Socket: cfg.HelperSocket}
+	} else {
+		log.Warn("helper_socket is empty: the Console is read-only")
+	}
 	h, err := srv.Handler()
 	if err != nil {
 		return err
@@ -118,4 +127,31 @@ func serve(args []string) error {
 		return err
 	}
 	return nil
+}
+
+// runHelper is the privileged half: it must run as root and only listens on its Unix socket.
+func runHelper(args []string) error {
+	fs := flag.NewFlagSet("helper", flag.ExitOnError)
+	path := fs.String("policy", "/etc/bedrock-console/helper.json", "policy file")
+	_ = fs.Parse(args)
+	log := slog.New(slog.NewJSONHandler(os.Stdout, nil))
+	if os.Geteuid() != 0 {
+		return errors.New("helper must run as root")
+	}
+	pol, err := helper.LoadPolicy(*path)
+	if err != nil {
+		return err
+	}
+	run := source.ExecRunner{Timeout: 60 * time.Second}
+	srv := &helper.Server{Policy: pol, Log: log, PeerUID: helper.PeerUID,
+		Datasets: &helper.Datasets{Policy: pol, Run: run, Chown: os.Chown, Chmod: os.Chmod,
+			Shares: source.Shares{Run: run, EtabPath: pol.EtabPath}}}
+	l, err := srv.Listen()
+	if err != nil {
+		return err
+	}
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
+	defer stop()
+	log.Info("helper listening", "socket", pol.Socket, "version", version)
+	return srv.Serve(ctx, l)
 }

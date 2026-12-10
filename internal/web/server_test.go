@@ -81,6 +81,11 @@ func fakeKube(t *testing.T) *httptest.Server {
 const password = "a long test password"
 
 func newTestServer(t *testing.T, promURL string) *httptest.Server {
+	return newTestServerWith(t, promURL, nil)
+}
+
+// newTestServerWith lets a test adjust the Server before its handler is built.
+func newTestServerWith(t *testing.T, promURL string, adjust func(*Server)) *httptest.Server {
 	t.Helper()
 	dir := t.TempDir()
 	hash, err := auth.HashPassword(password)
@@ -104,6 +109,9 @@ func newTestServer(t *testing.T, promURL string) *httptest.Server {
 		Kube:    &source.Kube{API: kube.URL, TokenFile: write("token", "kube-token"), Client: kube.Client()},
 		Log:     slog.New(slog.NewTextHandler(io.Discard, nil)),
 		Version: "test",
+	}
+	if adjust != nil {
+		adjust(s)
 	}
 	h, err := s.Handler()
 	if err != nil {

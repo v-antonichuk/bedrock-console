@@ -1,5 +1,16 @@
 # Changelog
 
+## [v0.2.0] - 10 Dec 2026
+
+### Added
+- Privileged helper (`bedrock-console helper`, root, Unix socket, `SO_PEERCRED`, policy file); ADR 0002
+- Storage: create datasets (parent, name, permission preset, compression, record size, atime, quota), edit properties, delete with typed confirmation
+- Delete refuses datasets with children or under an SMB/NFS share; snapshot count must be confirmed
+- `helper_socket` config option; empty keeps the Console read-only
+
+### Changed
+- Forms are not auto-refreshed
+
 ## [v0.1.1] - 10 Dec 2026
 
 ### Fixed

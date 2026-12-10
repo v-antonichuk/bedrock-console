@@ -148,3 +148,26 @@ func hasPrefix(name string, prefixes []string) bool {
 
 func u64(s string) uint64 { v, _ := strconv.ParseUint(s, 10, 64); return v }
 func atoi(s string) int   { v, _ := strconv.Atoi(s); return v }
+
+// Prop is one dataset property; Local is false when it is inherited or the default.
+type Prop struct {
+	Value string
+	Local bool
+}
+
+// Props reads the properties the Console edits, in display units (e.g. 500G).
+func (z ZFS) Props(ctx context.Context, name string) (map[string]Prop, error) {
+	out, err := z.Run.Run(ctx, "zfs", "get", "-H", "-o", "property,value,source",
+		"compression,quota,recordsize,atime", name)
+	if err != nil {
+		return nil, err
+	}
+	props := map[string]Prop{}
+	for _, f := range fields(out) {
+		if len(f) != 3 {
+			return nil, fmt.Errorf("zfs get: unexpected line %q", strings.Join(f, " "))
+		}
+		props[f[0]] = Prop{Value: f[1], Local: f[2] == "local"}
+	}
+	return props, nil
+}

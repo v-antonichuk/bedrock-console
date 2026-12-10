@@ -58,3 +58,12 @@ button, .button { font: inherit; padding: 0.45rem 0.9rem; border-radius: 6px; bo
   background: var(--accent); color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
 .login button { margin-top: 1rem; width: 100%; }
 .logout button { background: transparent; color: var(--accent); }
+select { width: 100%; padding: 0.5rem; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; }
+.form { max-width: 36rem; }
+.buttons { margin-top: 1.25rem; display: flex; gap: 1rem; align-items: center; }
+.heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.actions { white-space: nowrap; }
+.actions a { margin-right: 0.75rem; }
+a.danger { color: var(--bad); }
+button.danger { border-color: var(--bad); background: var(--bad); }
+.notice { border: 1px solid var(--ok); border-left-width: 4px; background: var(--card); padding: 0.75rem 1rem; border-radius: 6px; }

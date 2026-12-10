@@ -1,0 +1,24 @@
+{{define "title"}}Delete {{.Name}}{{end}}
+{{define "content"}}
+<h1>Delete <code>{{.Name}}</code></h1>
+{{with .Usage}}
+<section class="card form">
+  {{with $.Error}}<p class="alert" role="alert">{{.}}</p>{{end}}
+  {{if .Children}}
+    <p class="bad">This dataset has child datasets: {{range $i, $c := .Children}}{{if $i}}, {{end}}<code>{{$c}}</code>{{end}}. Delete them first.</p>
+  {{else if .SharedBy}}
+    <p class="bad">This dataset is shared ({{range $i, $c := .SharedBy}}{{if $i}}, {{end}}<code>{{$c}}</code>{{end}}). Remove the share first.</p>
+  {{else}}
+    <p>All files in <code>{{.Mountpoint}}</code>{{if .Snapshots}} and its <strong>{{.Snapshots}} snapshots</strong>{{end}} are deleted permanently. This cannot be undone.</p>
+    <form method="post" action="/storage/delete">
+      <input type="hidden" name="csrf" value="{{$.Session.CSRF}}">
+      <input type="hidden" name="name" value="{{.Name}}">
+      <input type="hidden" name="snapshots" value="{{.Snapshots}}">
+      <label for="confirm">Type <code>{{.Name}}</code> to confirm</label>
+      <input id="confirm" name="confirm" required autocomplete="off">
+      <div class="buttons"><button type="submit" class="danger">Delete permanently</button> <a href="/storage">Cancel</a></div>
+    </form>
+  {{end}}
+</section>
+{{end}}
+{{end}}
