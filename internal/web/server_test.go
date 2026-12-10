@@ -120,12 +120,18 @@ func client(srv *httptest.Server) *http.Client {
 	return c
 }
 
-func post(t *testing.T, c *http.Client, srv *httptest.Server, path string, form url.Values, cookie *http.Cookie, origin bool) *http.Response {
+// post sends what a browser sends for a form submit. sameSite=true is the Console's own form; with
+// Referrer-Policy no-referrer browsers would send "Origin: null", so the check must rely on Sec-Fetch-Site.
+func post(t *testing.T, c *http.Client, srv *httptest.Server, path string, form url.Values, cookie *http.Cookie, sameSite bool) *http.Response {
 	t.Helper()
 	req, _ := http.NewRequest(http.MethodPost, srv.URL+path, strings.NewReader(form.Encode()))
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
-	if origin {
-		req.Header.Set("Origin", srv.URL)
+	if sameSite {
+		req.Header.Set("Sec-Fetch-Site", "same-origin")
+		req.Header.Set("Origin", "null")
+	} else {
+		req.Header.Set("Sec-Fetch-Site", "cross-site")
+		req.Header.Set("Origin", "https://evil.example.com")
 	}
 	if cookie != nil {
 		req.AddCookie(cookie)

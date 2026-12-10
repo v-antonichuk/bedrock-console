@@ -21,10 +21,13 @@ func TestUnauthenticatedIsRedirectedWithSecurityHeaders(t *testing.T) {
 	if !strings.Contains(csp, "script-src 'self'") || strings.Contains(csp, "unsafe-inline") {
 		t.Fatalf("CSP %q", csp)
 	}
-	for _, h := range []string{"Strict-Transport-Security", "X-Content-Type-Options", "Referrer-Policy"} {
+	for _, h := range []string{"Strict-Transport-Security", "X-Content-Type-Options"} {
 		if resp.Header.Get(h) == "" {
 			t.Fatalf("missing %s", h)
 		}
+	}
+	if rp := resp.Header.Get("Referrer-Policy"); rp != "same-origin" {
+		t.Fatalf("Referrer-Policy %q: no-referrer makes browsers send Origin: null and breaks login", rp)
 	}
 }
 
@@ -34,7 +37,7 @@ func TestLoginRejectsCrossOriginAndWrongPasswordThenLocksOut(t *testing.T) {
 	resp := post(t, c, srv, "/login", url.Values{"username": {"admin"}, "password": {password}}, nil, false)
 	resp.Body.Close()
 	if resp.StatusCode != http.StatusForbidden {
-		t.Fatalf("login without Origin: %d", resp.StatusCode)
+		t.Fatalf("cross-site login post: %d", resp.StatusCode)
 	}
 	for range 5 {
 		resp = post(t, c, srv, "/login", url.Values{"username": {"admin"}, "password": {"wrong password!!"}}, nil, true)
@@ -112,5 +115,16 @@ func TestLogoutNeedsCSRFAndEndsSession(t *testing.T) {
 	}
 	if status, _ := get(t, c, srv, "/", ck); status != http.StatusSeeOther {
 		t.Fatalf("session still valid after logout: %d", status)
+	}
+}
+
+// TestBrowserLoginWithNullOrigin reproduces the v0.1.0 bug: a real browser login was refused.
+func TestBrowserLoginWithNullOrigin(t *testing.T) {
+	srv := newTestServer(t, fakeProm(t).URL)
+	c := client(srv)
+	resp := post(t, c, srv, "/login", url.Values{"username": {"admin"}, "password": {password}}, nil, true)
+	resp.Body.Close()
+	if resp.StatusCode != http.StatusSeeOther {
+		t.Fatalf("browser login (Sec-Fetch-Site same-origin, Origin null): %d, want 303", resp.StatusCode)
 	}
 }

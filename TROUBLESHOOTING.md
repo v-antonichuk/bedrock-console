@@ -24,3 +24,8 @@
 **Symptom**: "not private" warning on `https://console.bedrock.<domain>:8443`.
 **Cause**: the certificate comes from Bedrock's own CA, which the browser does not trust yet, or the name does not resolve to the Node.
 **Fix**: import `bedrock-ca.crt` as in bedrock's `docs/runbooks/cluster-access.md`, and add the wildcard DNS record (or an `/etc/hosts` line).
+
+## Problem: login fails with "cross-origin request refused"
+**Symptom**: HTTP 403 on submitting the login form in a browser (v0.1.0 only).
+**Cause**: `Referrer-Policy: no-referrer` makes browsers send `Origin: null` on same-origin form posts; the hand-written Origin check rejected it. curl tests set a real Origin, so they missed it.
+**Fix**: v0.1.1 sends `Referrer-Policy: same-origin` and uses `http.CrossOriginProtection` (`Sec-Fetch-Site`). Tests now post the headers a browser sends.

@@ -21,7 +21,7 @@ The bedrock `console` Ansible role installs a pinned release (SHA256-checked), c
 
 - runs as a normal user: reading ZFS works through `/dev/zfs`, nothing needs root in v0.1
 - serves HTTPS itself on the LAN address, so it keeps working when k3s is down; the certificate file is reloaded when Ansible renews it
-- uses one admin account (argon2id hash), 12-hour sessions in memory, `Secure`/`HttpOnly`/`SameSite=Strict` cookies, CSRF tokens, an Origin check on every POST and a 15-minute lockout after 5 failed logins
+- uses one admin account (argon2id hash), 12-hour sessions in memory, `Secure`/`HttpOnly`/`SameSite=Strict` cookies, CSRF tokens, Go's `http.CrossOriginProtection` on every POST and a 15-minute lockout after 5 failed logins
 - sends a strict Content-Security-Policy (no inline scripts or styles), HSTS and `frame-ancestors 'none'`
 - draws charts as server-side SVG; the only script refreshes the page content every 30 seconds while the tab is visible
 

@@ -9,7 +9,6 @@ import (
 	"log/slog"
 	"net"
 	"net/http"
-	"net/url"
 	"os"
 	"strings"
 	"time"
@@ -66,7 +65,7 @@ func (s *Server) Handler() (http.Handler, error) {
 	mux.Handle("GET /storage", s.requireAuth(http.HandlerFunc(s.storage)))
 	mux.Handle("GET /shares", s.requireAuth(http.HandlerFunc(s.shares)))
 	mux.Handle("GET /cluster", s.requireAuth(http.HandlerFunc(s.cluster)))
-	return securityHeaders(sameOrigin(mux)), nil
+	return securityHeaders(http.NewCrossOriginProtection().Handler(mux)), nil
 }
 
 func securityHeaders(next http.Handler) http.Handler {
@@ -76,28 +75,11 @@ func securityHeaders(next http.Handler) http.Handler {
 			"connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
 		h.Set("Strict-Transport-Security", "max-age=31536000")
 		h.Set("X-Content-Type-Options", "nosniff")
-		h.Set("Referrer-Policy", "no-referrer")
+		// same-origin, not no-referrer: under no-referrer browsers send "Origin: null" on same-origin form posts.
+		h.Set("Referrer-Policy", "same-origin")
 		h.Set("Cross-Origin-Opener-Policy", "same-origin")
 		if !strings.HasPrefix(r.URL.Path, "/static/") {
 			h.Set("Cache-Control", "no-store")
-		}
-		next.ServeHTTP(w, r)
-	})
-}
-
-// sameOrigin rejects state-changing requests whose Origin is another site (CSRF defence in depth).
-func sameOrigin(next http.Handler) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodGet && r.Method != http.MethodHead {
-			origin := r.Header.Get("Origin")
-			if origin == "" {
-				origin = r.Header.Get("Referer")
-			}
-			u, err := url.Parse(origin)
-			if origin == "" || err != nil || u.Host != r.Host {
-				http.Error(w, "cross-origin request refused", http.StatusForbidden)
-				return
-			}
 		}
 		next.ServeHTTP(w, r)
 	})

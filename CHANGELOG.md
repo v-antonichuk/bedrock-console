@@ -1,6 +1,11 @@
 # Changelog
 
-## [v0.1.0] - 10 Dec 2026
+## [v0.1.1] - 10 Dec 2026
+
+### Fixed
+- Browser logins refused with "cross-origin request refused": `Referrer-Policy: no-referrer` makes browsers send `Origin: null` on same-origin posts; now `same-origin`, and CSRF origin checks use Go's `http.CrossOriginProtection` (`Sec-Fetch-Site`)
+
+ - 10 Dec 2026
 
 ### Added
 - Read-only pages: Overview, Storage, Shares, Cluster
