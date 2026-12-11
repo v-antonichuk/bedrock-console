@@ -1,5 +1,10 @@
 # Changelog
 
+## [v0.6.2] - 11 Dec 2026
+
+### Fixed
+- Unraid apps with PUID/PGID (linuxserver, hotio and other s6 images) looped on "unable to set supplementary group list" and never served: they now get the baseline capabilities CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID to drop to 568 and the media group
+
 ## [v0.6.1] - 11 Dec 2026
 
 ### Security

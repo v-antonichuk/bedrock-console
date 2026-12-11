@@ -8,6 +8,8 @@ import (
 )
 
 var (
+	// what s6 needs to chown /run and the app folders and drop to PUID:PGID; all in Pod Security baseline
+	s6Caps     = []string{"CHOWN", "DAC_OVERRIDE", "FOWNER", "SETGID", "SETUID"}
 	webUIPort  = regexp.MustCompile(`\[PORT:(\d{1,5})\]`)
 	systemPath = regexp.MustCompile(`^/(dev|proc|sys|boot|etc|run|var/run|var/lib/docker|lib/modules|usr)(/|$)`)
 	shareHost  = regexp.MustCompile(`^/mnt/(user|user0|disk\d+|disks|remotes|addons)/`)
@@ -77,14 +79,19 @@ func translateUnraid(a App, opt Options) Details {
 		}
 	}
 	m.finish(&d, opt)
-	for _, k := range []string{"PUID", "USER_ID"} {
+	// PUID/PGID images (s6, as linuxserver and hotio build them) start as root, chown their folders and
+	// switch to that user: the pod drops every capability, so they get back the baseline ones this takes.
+	// Running them as the user from the start is no answer: many (linuxserver jellyfin) always switch.
+	for _, k := range []string{"PUID", "USER_ID", "PGID", "GROUP_ID"} {
 		if _, ok := env.vals[k]; ok {
-			env.set(k, strconv.Itoa(d.Spec.UID))
-		}
-	}
-	for _, k := range []string{"PGID", "GROUP_ID"} {
-		if _, ok := env.vals[k]; ok {
-			env.set(k, strconv.Itoa(d.Spec.GID))
+			id := d.Spec.UID
+			if strings.HasPrefix(k, "PG") || strings.HasPrefix(k, "GR") {
+				id = d.Spec.GID
+			}
+			env.set(k, strconv.Itoa(id))
+			if !d.Spec.RunAsUser {
+				d.caps = append(d.caps, s6Caps...)
+			}
 		}
 	}
 	if _, ok := env.vals["UMASK"]; ok {

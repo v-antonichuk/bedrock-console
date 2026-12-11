@@ -7,3 +7,5 @@ Decision: the store loads several sources, each with its own cache, back-off and
 Rejected: Umbrel (no licence, apps wired to its own proxy and Tor); CasaOS and Runtipi (smaller, kept for later); LinuxServer.io's API alone (its images are already in the Unraid feed).
 
 Consequences: about 3,200 Unraid templates are installable, untested; quality varies by maintainer, which the page shows. Templates use `latest` tags more often, so Configure rarely offers an update. Images served over HTTPS, extra ports and multi-container setups get warnings, not fixes.
+
+Update (v0.6.2): templates with PUID/PGID start as root and switch user, as on Unraid, so they get CHOWN, DAC_OVERRIDE, FOWNER, SETGID and SETUID (all in Pod Security baseline). Starting them as the user instead was rejected: linuxserver's non-root mode needs a /run owned by that user, and images such as linuxserver jellyfin always switch user.

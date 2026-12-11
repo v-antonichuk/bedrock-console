@@ -138,7 +138,8 @@ func TestStoreUnraidInstall(t *testing.T) {
 	}
 	code, body = get(t, c, srv, "/apps/install?name=ur-jellyfin-linuxserver", ck)
 	if code != http.StatusOK || !strings.Contains(body, `value="/config"`) || !strings.Contains(body, `value="/data"`) ||
-		!strings.Contains(body, "PGID=1600") || !strings.Contains(body, `value="jellyfin"`) {
+		!strings.Contains(body, "PGID=1600") || !strings.Contains(body, `value="jellyfin"`) ||
+		!strings.Contains(body, "SETUID") {
 		t.Fatalf("install form: %d\n%.3000s", code, body)
 	}
 	form := url.Values{"csrf": {csrfOf(t, body)}, "app": {"ur-jellyfin-linuxserver"}, "name": {"jellyfin-lsio"},
@@ -150,7 +151,8 @@ func TestStoreUnraidInstall(t *testing.T) {
 	ann := app["metadata"].(map[string]any)["annotations"].(map[string]any)
 	values := app["spec"].(map[string]any)["source"].(map[string]any)["helm"].(map[string]any)["values"].(string)
 	if ann[store.AppAnnotation] != "ur-jellyfin-linuxserver" || !strings.Contains(values, "lscr.io/linuxserver/jellyfin") ||
-		!strings.Contains(values, "supplementalGroups") || strings.Contains(values, "runAsUser") {
+		!strings.Contains(values, "supplementalGroups") || strings.Contains(values, "runAsUser") ||
+		!strings.Contains(values, "SETUID") {
 		t.Fatalf("stored application:\n%v\n%s", ann, values)
 	}
 	code, body = get(t, c, srv, "/apps/configure?name=jellyfin-lsio", ck)

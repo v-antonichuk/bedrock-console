@@ -44,3 +44,8 @@
 **Symptom**: the pod runs; `https://<app>.bedrock.<domain>` shows a Traefik error.
 **Cause**: the template's web port is not the one the app listens on, or the app serves HTTPS itself (the store warns about this).
 **Fix**: Configure → Container details → set the right port; for HTTPS-only apps, use a TrueNAS or chart install instead.
+
+## Problem: an Unraid app logs "s6-applyuidgid: fatal: unable to set supplementary group list"
+**Symptom**: Argo CD shows the app Synced and Healthy, the pod is Running, but its address answers 502.
+**Cause**: the image starts as root and switches to PUID:PGID, which needs SETUID/SETGID; Console before v0.6.2 dropped every capability.
+**Fix**: Console v0.6.2 adds the five baseline capabilities s6 needs. Apps installed earlier: delete and install again, or open Configure and save.

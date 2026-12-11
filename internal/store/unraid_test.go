@@ -73,6 +73,9 @@ func TestUnraidJellyfinBecomesVolumesAndMedia(t *testing.T) {
 	if env["PUID"] != "568" || env["PGID"] != "1600" || env["UMASK"] != "002" || s.GID != 1600 {
 		t.Fatalf("Unraid's 99:100 must become 568 and the media group: %v gid %d", env, s.GID)
 	}
+	if s.RunAsUser || strings.Join(s.Caps, ",") != "CHOWN,DAC_OVERRIDE,FOWNER,SETGID,SETUID" {
+		t.Fatalf("an s6 image starts as root and needs SETUID/SETGID to drop to PUID:PGID: %+v", s)
+	}
 	if err := s.Validate(); err != nil {
 		t.Fatal(err)
 	}
