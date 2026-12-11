@@ -189,11 +189,40 @@ func TestOCIRegistry(t *testing.T) {
 	}
 }
 
+func TestRefuseLocalAllowsOnlyPublicAddresses(t *testing.T) {
+	// Node and LAN, k3s pod and service networks, CGNAT, link-local metadata, IPv4-mapped loopback.
+	for _, addr := range []string{"127.0.0.1:443", "192.168.0.190:443", "10.42.0.15:443", "10.43.0.1:443",
+		"100.64.1.1:443", "169.254.169.254:443", "[::ffff:127.0.0.1]:443", "[fd00::1]:443", "0.0.0.0:443"} {
+		if refuseLocal("tcp", addr, nil) == nil {
+			t.Errorf("%s allowed", addr)
+		}
+	}
+	// ghcr.io and GitHub Pages addresses.
+	for _, addr := range []string{"140.82.112.34:443", "185.199.108.153:443", "[2606:50c0:8000::153]:443"} {
+		if err := refuseLocal("tcp", addr, nil); err != nil {
+			t.Errorf("%s refused: %v", addr, err)
+		}
+	}
+}
+
 func TestNewFetcherRefusesTheNodeItself(t *testing.T) {
 	srv := fakeRegistry(t, "")
 	repo := Repo{"local", "oci://" + strings.TrimPrefix(srv.URL, "https://") + "/truecharts"}
 	_, err := NewFetcher().Versions(context.Background(), repo, "jellyfin")
 	if err == nil || !strings.Contains(err.Error(), "refusing to connect to 127.0.0.1") {
 		t.Fatalf("loopback fetch: %v", err)
+	}
+}
+
+func TestTagPagesStayOnTheRegistry(t *testing.T) {
+	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Link", `<https://10.43.0.1/v2/truecharts/jellyfin/tags/list?n=100&last=17.1.15>; rel="next"`)
+		_, _ = w.Write([]byte(fixture(t, "truecharts-jellyfin-tags-1.json")))
+	}))
+	defer srv.Close()
+	repo := Repo{"truecharts", "oci://" + strings.TrimPrefix(srv.URL, "https://") + "/truecharts"}
+	_, err := (&Fetcher{Client: srv.Client()}).Versions(context.Background(), repo, "jellyfin")
+	if err == nil || !strings.Contains(err.Error(), "linked to another host (10.43.0.1)") {
+		t.Fatalf("cross-host page: %v", err)
 	}
 }

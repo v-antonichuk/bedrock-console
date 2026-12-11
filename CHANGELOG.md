@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.4.1] - 10 Dec 2026
+
+### Security
+- Chart fetches connect to public addresses only: private, CGNAT, pod/service and IPv4-mapped loopback addresses are refused after DNS resolution (was: loopback and link-local only)
+- Registry tag pages must stay on the registry's host
+
 ## [v0.4.0] - 10 Dec 2026
 
 ### Added

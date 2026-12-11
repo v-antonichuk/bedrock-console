@@ -97,12 +97,16 @@ func (f *Fetcher) ociTags(ctx context.Context, repo Repo, chart string) ([]strin
 	next := "/v2/" + path + "/tags/list?n=1000"
 	var token string
 	var tags []string
-	for page := 0; next != "" && page < maxTagPages; page++ {
+	for n := 0; next != "" && n < maxTagPages; n++ {
 		ref, err := url.Parse(next)
 		if err != nil {
 			return nil, err
 		}
-		body, header, err := f.registryGet(ctx, base.ResolveReference(ref).String(), maxManifest, nil, &token)
+		page := base.ResolveReference(ref)
+		if page.Host != host {
+			return nil, fmt.Errorf("tags of %s: the registry linked to another host (%s)", chart, page.Host)
+		}
+		body, header, err := f.registryGet(ctx, page.String(), maxManifest, nil, &token)
 		if err != nil {
 			var st *errStatus
 			if errors.As(err, &st) && st.code == 404 {

@@ -7,6 +7,7 @@ import (
 	"io"
 	"net"
 	"net/http"
+	"net/netip"
 	"sync"
 	"syscall"
 	"time"
@@ -35,8 +36,8 @@ type cachedIndex struct {
 	ix *helmIndex
 }
 
-// NewFetcher builds a client that speaks HTTPS only and refuses loopback, link-local and other
-// non-routable addresses, so a repository cannot point the Console at the Node's own services.
+// NewFetcher builds a client that speaks HTTPS only and connects to public addresses only, so an index,
+// redirect or token realm cannot point the Console at the Node, the cluster networks or the LAN.
 func NewFetcher() *Fetcher {
 	dialer := &net.Dialer{Timeout: 10 * time.Second, Control: refuseLocal}
 	tr := &http.Transport{DialContext: dialer.DialContext, TLSHandshakeTimeout: 10 * time.Second,
@@ -44,15 +45,22 @@ func NewFetcher() *Fetcher {
 	return &Fetcher{Client: &http.Client{Transport: tr, Timeout: 2 * time.Minute, CheckRedirect: httpsOnly}}
 }
 
+// Shared address space (RFC 6598) is not marked private by the standard library.
+var cgnat = netip.MustParsePrefix("100.64.0.0/10")
+
+// refuseLocal runs after DNS resolution, so a name that resolves to a private address is refused too.
 func refuseLocal(_, address string, _ syscall.RawConn) error {
 	host, _, err := net.SplitHostPort(address)
 	if err != nil {
 		return err
 	}
-	ip := net.ParseIP(host)
-	if ip == nil || ip.IsLoopback() || ip.IsLinkLocalUnicast() || ip.IsLinkLocalMulticast() ||
-		ip.IsUnspecified() || ip.IsMulticast() || ip.IsInterfaceLocalMulticast() {
+	ip, err := netip.ParseAddr(host)
+	if err != nil {
 		return fmt.Errorf("refusing to connect to %s", host)
+	}
+	ip = ip.Unmap()
+	if !ip.IsGlobalUnicast() || ip.IsPrivate() || ip.IsLoopback() || ip.IsLinkLocalUnicast() || cgnat.Contains(ip) {
+		return fmt.Errorf("refusing to connect to %s: public sources only", host)
 	}
 	return nil
 }
