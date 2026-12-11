@@ -21,16 +21,21 @@ const (
 	mediaTTL      = 24 * time.Hour
 )
 
-const imageExt = `\.(?i:png|jpe?g|webp|gif|svg)$`
+// SVG can carry script, so it is accepted only from TrueNAS's own media host; hosts anyone can publish to
+// serve raster images only.
+const (
+	imageExt  = `\.(?i:png|jpe?g|webp|gif|svg)$`
+	rasterExt = `\.(?i:png|jpe?g|webp|gif)$`
+)
 
 // mediaHosts are the hosts catalog images may come from, each with the paths it may serve. Unraid icons
 // mostly live in their authors' GitHub repositories.
 var mediaHosts = map[string]*regexp.Regexp{
 	MediaHost:                           regexp.MustCompile(`^/apps/[A-Za-z0-9._/-]+` + imageExt),
-	"raw.githubusercontent.com":         regexp.MustCompile(`^/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._/%+~-]+` + imageExt),
-	"user-images.githubusercontent.com": regexp.MustCompile(`^/[0-9]+/[A-Za-z0-9._%-]+` + imageExt),
+	"raw.githubusercontent.com":         regexp.MustCompile(`^/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/[A-Za-z0-9._/%+~-]+` + rasterExt),
+	"user-images.githubusercontent.com": regexp.MustCompile(`^/[0-9]+/[A-Za-z0-9._%-]+` + rasterExt),
 	"i.imgur.com":                       regexp.MustCompile(`^/[A-Za-z0-9]+\.(?i:png|jpe?g|gif|webp)$`),
-	"cdn.jsdelivr.net":                  regexp.MustCompile(`^/gh/[A-Za-z0-9._@/%+~-]+` + imageExt),
+	"cdn.jsdelivr.net":                  regexp.MustCompile(`^/gh/[A-Za-z0-9._@/%+~-]+` + rasterExt),
 }
 
 var githubFile = regexp.MustCompile(`^/([A-Za-z0-9._-]+)/([A-Za-z0-9._-]+)/(?:raw|blob)/(.+)$`)
