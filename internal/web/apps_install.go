@@ -23,7 +23,7 @@ func (s *Server) storeApp(ctx context.Context, name string) (store.App, store.De
 		return app, d, nil, err
 	}
 	var recipe *store.Recipe
-	if r, ok := s.Store.Recipe(app.Name); ok {
+	if r, ok := s.Store.Recipe(app.ID); ok {
 		recipe = &r
 	}
 	if len(d.Blockers) > 0 {
@@ -102,11 +102,11 @@ func (s *Server) install(w http.ResponseWriter, r *http.Request) {
 	}
 	var in catalog.Install
 	if err == nil {
-		in, err = s.storeInstall(name, app.Name, spec)
+		in, err = s.storeInstall(name, app.ID, spec)
 	}
 	if err == nil {
 		err = s.Kube.CreateApplication(ctx, s.Cfg.CatalogNamespace, catalog.Application(s.Cfg.CatalogNamespace, in))
-		s.audit(r, "app.install", name+" ("+app.Name+")", err)
+		s.audit(r, "app.install", name+" ("+app.ID+")", err)
 	}
 	if err != nil {
 		data["Error"] = friendly(err)

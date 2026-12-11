@@ -1,5 +1,15 @@
 # Changelog
 
+## [v0.6.0] - 11 Dec 2026
+
+### Added
+- App store: Unraid Community Applications as a second catalog (about 3,200 installable Docker templates), catalog filter, maintainer and pulls on each app; ADR 0005
+- Unraid templates translate to the install form: appdata → ZFS volumes, shares → NAS media mount, variables → environment (PUID/PGID/UMASK set for Bedrock), supported Docker options kept, the rest block or warn
+- Catalogs load in the background at startup; a failing catalog is reported while the other stays usable
+
+### Security
+- Image proxy allows GitHub raw files, GitHub user images, imgur and jsDelivr besides TrueNAS's media host, with per-host path rules, and refuses files that are not the image type their extension claims
+
 ## [v0.5.0] - 11 Dec 2026
 
 ### Added

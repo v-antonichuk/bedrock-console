@@ -14,7 +14,7 @@ import (
 func details(t *testing.T, name string) Details {
 	t.Helper()
 	get, _ := fixtures(t)
-	s := New(get)
+	s := New(get, Options{})
 	app, err := s.Find(context.Background(), name)
 	if err != nil {
 		t.Fatal(err)
@@ -149,7 +149,7 @@ func TestValuesFollowTheClusterRules(t *testing.T) {
 
 func TestFormRoundTrip(t *testing.T) {
 	spec := details(t, "vaultwarden").Spec
-	r, _ := New(nil).Recipe("vaultwarden")
+	r, _ := New(nil, Options{}).Recipe("vaultwarden")
 	f := NewForm(spec, &r)
 	if f.Answers["signups"] != "true" || strings.Contains(f.EnvText, "SIGNUPS_ALLOWED") {
 		t.Fatalf("questions must own their variables: %q %v", f.EnvText, f.Answers)

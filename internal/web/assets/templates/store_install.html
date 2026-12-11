@@ -1,6 +1,6 @@
 {{define "title"}}{{if .Configure}}Configure {{.AppName}}{{else}}Install {{with .App}}{{.Title}}{{end}}{{end}}{{end}}
 {{define "content"}}
-<p>{{if .Configure}}<a href="/apps/app?name={{.AppName}}">← {{.AppName}}</a>{{else}}{{with .App}}<a href="/apps/discover/app?name={{.Name}}">← {{.Title}}</a>{{end}}{{end}}</p>
+<p>{{if .Configure}}<a href="/apps/app?name={{.AppName}}">← {{.AppName}}</a>{{else}}{{with .App}}<a href="/apps/discover/app?name={{.ID}}">← {{.Title}}</a>{{end}}{{end}}</p>
 <h1>{{if .Configure}}Configure <code>{{.AppName}}</code>{{else}}Install {{with .App}}{{.Title}}{{end}}{{end}}</h1>
 {{with .Form}}
 <section class="card form wide">
@@ -11,7 +11,7 @@
     <input type="hidden" name="csrf" value="{{$.Session.CSRF}}">
     {{if $.Configure}}<input type="hidden" name="name" value="{{$.AppName}}"><input type="hidden" name="rv" value="{{$.RV}}">
     {{else}}
-    {{with $.App}}<input type="hidden" name="app" value="{{.Name}}">{{end}}
+    {{with $.App}}<input type="hidden" name="app" value="{{.ID}}">{{end}}
     <label for="name">App name</label>
     <input id="name" name="name" value="{{$.AppName}}" required maxlength="40" pattern="[a-z]([a-z0-9-]*[a-z0-9])?" autocomplete="off" aria-describedby="name-hint">
     <p id="name-hint" class="muted small">Namespace <code>app-&lt;name&gt;</code>{{if $.Cluster.Domain}} and address <code>https://&lt;name&gt;.{{$.Cluster.Domain}}</code>{{end}}. Cannot change later.</p>

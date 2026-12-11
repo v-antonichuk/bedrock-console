@@ -39,3 +39,8 @@
 **Symptom**: Configure on a store app returns 422.
 **Cause**: Edit values removes the `bedrock.io/store-spec` annotation; the form can no longer describe the app.
 **Fix**: keep editing values by hand, or delete and reinstall the app from Discover (volumes on `bedrock-zfs` are deleted with it).
+
+## Problem: an Unraid app installs but its web page is empty or refuses the connection
+**Symptom**: the pod runs; `https://<app>.bedrock.<domain>` shows a Traefik error.
+**Cause**: the template's web port is not the one the app listens on, or the app serves HTTPS itself (the store warns about this).
+**Fix**: Configure → Container details → set the right port; for HTTPS-only apps, use a TrueNAS or chart install instead.

@@ -69,7 +69,7 @@ func translate(app App, rawValues, rawQuestions, tpl []byte) (Details, error) {
 	if err != nil {
 		return Details{}, err
 	}
-	d := Details{Spec: Spec{App: app.Name, Train: app.Train, Port: 0, UID: app.UID, GID: app.GID, Expose: true}}
+	d := Details{Spec: Spec{App: app.ID, Train: app.Train, Port: 0, UID: app.UID, GID: app.GID, Expose: true}}
 	src := sources{Questions: qs, Consts: iv.Consts, UID: app.UID, GID: app.GID}
 	_, hasRunAs := lookup(qs, []string{"run_as", "user"})
 	if v, ok := lookup(qs, []string{"run_as", "user"}); ok {

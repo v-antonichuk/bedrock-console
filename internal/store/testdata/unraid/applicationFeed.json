@@ -1,0 +1,2207 @@
+{
+ "applist": [
+  {
+   "Date": "2026-07-14",
+   "Icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/jellyfin-logo.png",
+   "Name": "jellyfin",
+   "Repo": "linuxserver's Repository",
+   "Shell": "bash",
+   "WebUI": "http://[IP]:[PORT:8096]",
+   "Branch": [
+    {
+     "Tag": "latest",
+     "TagDescription": "Stable Jellyfin releases"
+    },
+    {
+     "Tag": "nightly",
+     "GitHub": "https://github.com/linuxserver/docker-jellyfin/tree/nightly#application-setup",
+     "ReadMe": "https://github.com/linuxserver/docker-jellyfin/tree/nightly#readme",
+     "TagDescription": "Nightly Jellyfin releases"
+    }
+   ],
+   "Config": [
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "tcp",
+      "Name": "WebUI",
+      "Type": "Port",
+      "Target": "8096",
+      "Default": "8096",
+      "Display": "always",
+      "Required": "true",
+      "Description": "Http webUI."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "tcp",
+      "Name": "Port: 8920",
+      "Type": "Port",
+      "Target": "8920",
+      "Default": "8920",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Optional - Https webUI (you need to set up your own certificate)."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "udp",
+      "Name": "Port: 7359",
+      "Type": "Port",
+      "Target": "7359",
+      "Default": "7359",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Optional - Allows clients to discover Jellyfin on the local network."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "udp",
+      "Name": "Port: 1900",
+      "Type": "Port",
+      "Target": "1900",
+      "Default": "1900",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Optional - Service discovery used by DNLA and clients."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Appdata",
+      "Type": "Path",
+      "Target": "/config",
+      "Default": "",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Jellyfin data storage location. *This can grow very large, 50gb+ is likely for a large collection.*"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Path: /data/tvshows",
+      "Type": "Path",
+      "Target": "/data/tvshows",
+      "Default": "",
+      "Display": "always",
+      "Required": "true",
+      "Description": "Media goes here. Add as many as needed e.g. `/data/movies`, `/data/tv`, etc."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Path: /data/movies",
+      "Type": "Path",
+      "Target": "/data/movies",
+      "Default": "",
+      "Display": "always",
+      "Required": "true",
+      "Description": "Media goes here. Add as many as needed e.g. `/data/movies`, `/data/tv`, etc."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "JELLYFIN_PublishedServerUrl",
+      "Type": "Variable",
+      "Target": "JELLYFIN_PublishedServerUrl",
+      "Default": "http://192.168.0.5",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Set the autodiscovery response domain or IP address, include http(s)://."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "PUID",
+      "Type": "Variable",
+      "Target": "PUID",
+      "Default": "99",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Container Variable: PUID"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "PGID",
+      "Type": "Variable",
+      "Target": "PGID",
+      "Default": "100",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Container Variable: PGID"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "UMASK",
+      "Type": "Variable",
+      "Target": "UMASK",
+      "Default": "022",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: UMASK"
+     }
+    }
+   ],
+   "GitHub": "https://github.com/linuxserver/docker-jellyfin#application-setup",
+   "ReadMe": "https://github.com/linuxserver/docker-jellyfin#readme",
+   "Network": "bridge",
+   "Project": "https://github.com/jellyfin/jellyfin",
+   "Support": "https://github.com/linuxserver/docker-jellyfin/issues/new/choose",
+   "Overview": "Jellyfin(https://github.com/jellyfin/jellyfin) is a Free Software Media System that puts you in control of managing and streaming your media. It is an alternative to the proprietary Emby and Plex, to provide media from a dedicated server to end-user devices via multiple apps. Jellyfin is descended from Emby's 3.5.2 release and ported to the .NET Core framework to enable full cross-platform support. There are no strings attached, no premium licenses or features, and no hidden agendas: just a team who want to build something better and work together to achieve it.",
+   "Registry": "https://github.com/orgs/linuxserver/packages/container/package/jellyfin",
+   "Privileged": "false",
+   "Repository": "lscr.io/linuxserver/jellyfin",
+   "TemplatePath": "/tmp/GitHub/AppFeed/unraid/jellyfin.xml",
+   "caTemplateURL": "https://raw.githubusercontent.com/linuxserver/templates/main/unraid/jellyfin.xml",
+   "ChangeLogPresent": "1",
+   "stars": 813,
+   "downloads": 171123542,
+   "downloadtrend": [
+    149594398,
+    150254376,
+    150915831,
+    151721993,
+    152537222,
+    159086508,
+    171123542
+   ],
+   "trending": 4.117,
+   "trends": [
+    0.323,
+    0.439,
+    0.438,
+    0.531,
+    0.534,
+    4.117,
+    7.034
+   ],
+   "trendsDate": [
+    1780632178,
+    1783224218,
+    1785926957,
+    1788523586,
+    1791198847,
+    1793794501,
+    1796387829
+   ],
+   "FirstSeen": 1560247648,
+   "LastUpdate": 1795560402,
+   "LastUpdateScan": 1796387829,
+   "CategoryList": [
+    "MediaServer-Video",
+    "MediaServer-Music",
+    "MediaServer-Photos"
+   ],
+   "topTrending": 6.710999999999999,
+   "topPerforming": 4.117
+  },
+  {
+   "Date": "2026-10-19",
+   "Icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/sonarr-logo.png",
+   "Name": "sonarr",
+   "Repo": "linuxserver's Repository",
+   "Shell": "bash",
+   "WebUI": "http://[IP]:[PORT:8989]/system/status",
+   "Branch": [
+    {
+     "Tag": "latest",
+     "TagDescription": "Stable releases from Sonarr"
+    },
+    {
+     "Tag": "develop",
+     "GitHub": "https://github.com/linuxserver/docker-sonarr/tree/develop#application-setup",
+     "ReadMe": "https://github.com/linuxserver/docker-sonarr/tree/develop#readme",
+     "TagDescription": "Development releases from Sonarr"
+    }
+   ],
+   "Config": [
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "tcp",
+      "Name": "WebUI",
+      "Type": "Port",
+      "Target": "8989",
+      "Default": "8989",
+      "Display": "always",
+      "Required": "true",
+      "Description": "The port for the Sonarr web interface"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Appdata",
+      "Type": "Path",
+      "Target": "/config",
+      "Default": "",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Database and sonarr configs"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Path: /tv",
+      "Type": "Path",
+      "Target": "/tv",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Location of TV library on disk (See note in Application setup)"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Path: /downloads",
+      "Type": "Path",
+      "Target": "/downloads",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Location of download managers output directory (See note in Application setup)"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "PUID",
+      "Type": "Variable",
+      "Target": "PUID",
+      "Default": "99",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Container Variable: PUID"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "PGID",
+      "Type": "Variable",
+      "Target": "PGID",
+      "Default": "100",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Container Variable: PGID"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "UMASK",
+      "Type": "Variable",
+      "Target": "UMASK",
+      "Default": "022",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: UMASK"
+     }
+    }
+   ],
+   "GitHub": "https://github.com/linuxserver/docker-sonarr#application-setup",
+   "ReadMe": "https://github.com/linuxserver/docker-sonarr#readme",
+   "Network": "bridge",
+   "Project": "https://sonarr.tv/",
+   "Support": "https://github.com/linuxserver/docker-sonarr/issues/new/choose",
+   "Overview": "Sonarr(https://sonarr.tv/) (formerly NZBdrone) is a PVR for usenet and bittorrent users. It can monitor multiple RSS feeds for new episodes of your favorite shows and will grab, sort and rename them. It can also be configured to automatically upgrade the quality of files already downloaded when a better quality format becomes available.",
+   "Registry": "https://github.com/orgs/linuxserver/packages/container/package/sonarr",
+   "Privileged": "false",
+   "Repository": "lscr.io/linuxserver/sonarr",
+   "TemplateURL": "https://raw.githubusercontent.com/linuxserver/templates/main/unraid/sonarr.xml",
+   "TemplatePath": "/tmp/GitHub/AppFeed/unraid/sonarr.xml",
+   "ChangeLogPresent": "1",
+   "stars": 2135,
+   "downloads": 2358036784,
+   "downloadtrend": [
+    2339880644,
+    2342698195,
+    2345350312,
+    2348256880,
+    2351009870,
+    2354054561,
+    2358036784
+   ],
+   "trending": 0.129,
+   "trends": [
+    0.082,
+    0.12,
+    0.113,
+    0.124,
+    0.117,
+    0.129,
+    0.169
+   ],
+   "trendsDate": [
+    1780632178,
+    1783224218,
+    1785926957,
+    1788523586,
+    1791198847,
+    1793794501,
+    1796387829
+   ],
+   "FirstSeen": 1492401600,
+   "LastUpdate": 1795842210,
+   "LastUpdateScan": 1796387829,
+   "CategoryList": [
+    "MediaServer-Video",
+    "Downloaders"
+   ],
+   "topTrending": 0.08700000000000001,
+   "topPerforming": 0.129
+  },
+  {
+   "Date": "2026-07-06",
+   "Icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/plex-logo.png",
+   "Name": "plex",
+   "Repo": "linuxserver's Repository",
+   "Shell": "bash",
+   "WebUI": "http://[IP]:[PORT:32400]/web/index.html",
+   "Config": [
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Appdata",
+      "Type": "Path",
+      "Target": "/config",
+      "Default": "",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Plex library location. *This can grow very large, 50gb+ is likely for a large collection.*"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Path: /tv",
+      "Type": "Path",
+      "Target": "/tv",
+      "Default": "",
+      "Display": "always",
+      "Required": "true",
+      "Description": "Media goes here. Add as many as needed e.g. `/movies`, `/tv`, etc."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Path: /movies",
+      "Type": "Path",
+      "Target": "/movies",
+      "Default": "",
+      "Display": "always",
+      "Required": "true",
+      "Description": "Media goes here. Add as many as needed e.g. `/movies`, `/tv`, etc."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "VERSION",
+      "Type": "Variable",
+      "Target": "VERSION",
+      "Default": "docker",
+      "Display": "always",
+      "Required": "true",
+      "Description": "Set whether to update plex or not - see Application Setup section."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "PLEX_CLAIM",
+      "Type": "Variable",
+      "Target": "PLEX_CLAIM",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Optionally you can obtain a claim token from https://plex.tv/claim and input here. Keep in mind that the claim tokens expire within 4 minutes."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "PUID",
+      "Type": "Variable",
+      "Target": "PUID",
+      "Default": "99",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Container Variable: PUID"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "PGID",
+      "Type": "Variable",
+      "Target": "PGID",
+      "Default": "100",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Container Variable: PGID"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "UMASK",
+      "Type": "Variable",
+      "Target": "UMASK",
+      "Default": "022",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: UMASK"
+     }
+    }
+   ],
+   "GitHub": "https://github.com/linuxserver/docker-plex#application-setup",
+   "ReadMe": "https://github.com/linuxserver/docker-plex#readme",
+   "Network": "host",
+   "Project": "https://plex.tv",
+   "Support": "https://github.com/linuxserver/docker-plex/issues/new/choose",
+   "Overview": "Plex(https://plex.tv) organizes video, music and photos from personal media libraries and streams them to smart TVs, streaming boxes and mobile devices. This container is packaged as a standalone Plex Media Server. Straightforward design and bulk actions mean getting things done faster.",
+   "Registry": "https://github.com/orgs/linuxserver/packages/container/package/plex",
+   "Privileged": "false",
+   "Repository": "lscr.io/linuxserver/plex",
+   "TemplateURL": "https://raw.githubusercontent.com/linuxserver/templates/main/unraid/plex.xml",
+   "TemplatePath": "/tmp/GitHub/AppFeed/unraid/plex.xml",
+   "ChangeLogPresent": "1",
+   "stars": 2169,
+   "downloads": 913476867,
+   "downloadtrend": [
+    896088366,
+    902034977,
+    907009073,
+    907915708,
+    908876083,
+    909891149,
+    913476867
+   ],
+   "trending": 0.112,
+   "trends": [
+    0.462,
+    0.659,
+    0.548,
+    0.1,
+    0.106,
+    0.112,
+    0.393
+   ],
+   "trendsDate": [
+    1780632178,
+    1783224218,
+    1785926957,
+    1788523586,
+    1791198847,
+    1793794501,
+    1796387829
+   ],
+   "FirstSeen": 1472270400,
+   "LastUpdate": 1795468933,
+   "LastUpdateScan": 1796387829,
+   "CategoryList": [
+    "MediaServer-Video",
+    "MediaServer-Music",
+    "MediaServer-Photos"
+   ],
+   "topTrending": -0.069,
+   "topPerforming": 0.112
+  },
+  {
+   "Date": "2022-07-02",
+   "Icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/kasm-logo.png",
+   "Name": "kasm",
+   "Repo": "linuxserver's Repository",
+   "Shell": "bash",
+   "WebUI": "https://[IP]:[PORT:3000]",
+   "Branch": [
+    {
+     "Tag": "latest",
+     "TagDescription": "Stable Kasm releases"
+    },
+    {
+     "Tag": "develop",
+     "GitHub": "https://github.com/linuxserver/docker-kasm/tree/develop#application-setup",
+     "ReadMe": "https://github.com/linuxserver/docker-kasm/tree/develop#readme",
+     "TagDescription": "Tip of develop"
+    }
+   ],
+   "Config": [
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "tcp",
+      "Name": "WebUI",
+      "Type": "Port",
+      "Target": "3000",
+      "Default": "3000",
+      "Display": "always",
+      "Required": "true",
+      "Description": "Kasm Installation wizard. (https)"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "tcp",
+      "Name": "Port: 6333",
+      "Type": "Port",
+      "Target": "6333",
+      "Default": "6333",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Kasm Workspaces interface. (https)"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Path: /opt",
+      "Type": "Path",
+      "Target": "/opt",
+      "Default": "",
+      "Display": "always",
+      "Required": "true",
+      "Description": "Docker and installation storage. (requires /mnt/cache/appdata/path or direct disk mount)"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Path: /profiles",
+      "Type": "Path",
+      "Target": "/profiles",
+      "Default": "",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Optionally specify a path for persistent profile storage."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "KASM_PORT",
+      "Type": "Variable",
+      "Target": "KASM_PORT",
+      "Default": "6333",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Specify the port you bind to the outside for Kasm Workspaces."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "DOCKER_HUB_USERNAME",
+      "Type": "Variable",
+      "Target": "DOCKER_HUB_USERNAME",
+      "Default": "USER",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Optionally specify a DockerHub Username to pull private images."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "true",
+      "Name": "DOCKER_HUB_PASSWORD",
+      "Type": "Variable",
+      "Target": "DOCKER_HUB_PASSWORD",
+      "Default": "PASS",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Optionally specify a DockerHub password to pull private images."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "UMASK",
+      "Type": "Variable",
+      "Target": "UMASK",
+      "Default": "022",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: UMASK"
+     }
+    }
+   ],
+   "GitHub": "https://github.com/linuxserver/docker-kasm#application-setup",
+   "ReadMe": "https://github.com/linuxserver/docker-kasm#readme",
+   "Network": "bridge",
+   "Project": "https://www.kasmweb.com/",
+   "Support": "https://github.com/linuxserver/docker-kasm/issues/new/choose",
+   "Overview": "Kasm(https://www.kasmweb.com/) Workspaces is a docker container streaming platform for delivering browser-based access to desktops, applications, and web services. Kasm uses devops-enabled Containerized Desktop Infrastructure (CDI) to create on-demand, disposable, docker containers that are accessible via web browser. Example use-cases include Remote Browser Isolation (RBI), Data Loss Prevention (DLP), Desktop as a Service (DaaS), Secure Remote Access Services (RAS), and Open Source Intelligence (OSINT) collections.\n\nThe rendering of the graphical-based containers is powered by the open-source project KasmVNC(https://www.kasmweb.com/kasmvnc.html).",
+   "Registry": "https://github.com/orgs/linuxserver/packages/container/package/kasm",
+   "Privileged": "true",
+   "Repository": "lscr.io/linuxserver/kasm",
+   "TemplateURL": "https://raw.githubusercontent.com/linuxserver/templates/main/unraid/kasm-static.xml",
+   "TemplatePath": "/tmp/GitHub/AppFeed/unraid/kasm-static.xml",
+   "ChangeLogPresent": "1",
+   "stars": 111,
+   "downloads": 621230,
+   "downloadtrend": [
+    505892,
+    520395,
+    539591,
+    560703,
+    578655,
+    598102,
+    621230
+   ],
+   "trending": 3.723,
+   "trends": [
+    4.121,
+    2.787,
+    3.558,
+    3.765,
+    3.102,
+    3.251,
+    3.723
+   ],
+   "trendsDate": [
+    1779984444,
+    1782823313,
+    1785424025,
+    1788036726,
+    1790645917,
+    1793428672,
+    1796060270
+   ],
+   "FirstSeen": 1657296224,
+   "LastUpdate": 1795582363,
+   "LastUpdateScan": 1796060270,
+   "CategoryList": [
+    "Cloud",
+    "Tools-Utilities"
+   ],
+   "topTrending": -0.3980000000000006,
+   "topPerforming": 3.723
+  },
+  {
+   "Date": "2025-02-11",
+   "Icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/fail2ban-logo.png",
+   "Name": "fail2ban",
+   "Repo": "linuxserver's Repository",
+   "Shell": "bash",
+   "Config": [
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Appdata",
+      "Type": "Path",
+      "Target": "/config",
+      "Default": "",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Persistent config files"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "ro",
+      "Name": "Path: /var/log",
+      "Type": "Path",
+      "Target": "/var/log",
+      "Default": "",
+      "Display": "always",
+      "Required": "true",
+      "Description": "Host logs. Mounted as Read Only."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "ro",
+      "Name": "Path: /remotelogs/airsonic",
+      "Type": "Path",
+      "Target": "/remotelogs/airsonic",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Optional path to airsonic log folder. Mounted as Read Only."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "ro",
+      "Name": "Path: /remotelogs/apache2",
+      "Type": "Path",
+      "Target": "/remotelogs/apache2",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Optional path to apache2 log folder. Mounted as Read Only."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "ro",
+      "Name": "Path: /remotelogs/authelia",
+      "Type": "Path",
+      "Target": "/remotelogs/authelia",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Optional path to authelia log folder. Mounted as Read Only."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "ro",
+      "Name": "Path: /remotelogs/emby",
+      "Type": "Path",
+      "Target": "/remotelogs/emby",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Optional path to emby log folder. Mounted as Read Only."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "ro",
+      "Name": "Path: /remotelogs/filebrowser",
+      "Type": "Path",
+      "Target": "/remotelogs/filebrowser",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Optional path to filebrowser log folder. Mounted as Read Only."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "ro",
+      "Name": "Path: /remotelogs/homeassistant",
+      "Type": "Path",
+      "Target": "/remotelogs/homeassistant",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Optional path to homeassistant log folder. Mounted as Read Only."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "ro",
+      "Name": "Path: /remotelogs/lighttpd",
+      "Type": "Path",
+      "Target": "/remotelogs/lighttpd",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Optional path to lighttpd log folder. Mounted as Read Only."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "ro",
+      "Name": "Path: /remotelogs/nextcloud",
+      "Type": "Path",
+      "Target": "/remotelogs/nextcloud",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Optional path to nextcloud log folder. Mounted as Read Only."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "ro",
+      "Name": "Path: /remotelogs/nginx",
+      "Type": "Path",
+      "Target": "/remotelogs/nginx",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Optional path to nginx log folder. Mounted as Read Only."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "ro",
+      "Name": "Path: /remotelogs/nzbget",
+      "Type": "Path",
+      "Target": "/remotelogs/nzbget",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Optional path to nzbget log folder. Mounted as Read Only."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "ro",
+      "Name": "Path: /remotelogs/overseerr",
+      "Type": "Path",
+      "Target": "/remotelogs/overseerr",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Optional path to overseerr log folder. Mounted as Read Only."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "ro",
+      "Name": "Path: /remotelogs/prowlarr",
+      "Type": "Path",
+      "Target": "/remotelogs/prowlarr",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Optional path to prowlarr log folder. Mounted as Read Only."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "ro",
+      "Name": "Path: /remotelogs/radarr",
+      "Type": "Path",
+      "Target": "/remotelogs/radarr",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Optional path to radarr log folder. Mounted as Read Only."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "ro",
+      "Name": "Path: /remotelogs/sabnzbd",
+      "Type": "Path",
+      "Target": "/remotelogs/sabnzbd",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Optional path to sabnzbd log folder. Mounted as Read Only."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "ro",
+      "Name": "Path: /remotelogs/sonarr",
+      "Type": "Path",
+      "Target": "/remotelogs/sonarr",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Optional path to sonarr log folder. Mounted as Read Only."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "ro",
+      "Name": "Path: /remotelogs/unificontroller",
+      "Type": "Path",
+      "Target": "/remotelogs/unificontroller",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Optional path to unificontroller log folder. Mounted as Read Only."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "ro",
+      "Name": "Path: /remotelogs/vaultwarden",
+      "Type": "Path",
+      "Target": "/remotelogs/vaultwarden",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Optional path to vaultwarden log folder. Mounted as Read Only."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "Verbosity",
+      "Type": "Variable",
+      "Target": "VERBOSITY",
+      "Default": "-vv",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Set the container log verbosity. Valid options are -v, -vv, -vvv, -vvvv, or leaving the value blank or not setting the variable."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "PUID",
+      "Type": "Variable",
+      "Target": "PUID",
+      "Default": "99",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Container Variable: PUID"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "PGID",
+      "Type": "Variable",
+      "Target": "PGID",
+      "Default": "100",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Container Variable: PGID"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "UMASK",
+      "Type": "Variable",
+      "Target": "UMASK",
+      "Default": "022",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: UMASK"
+     }
+    }
+   ],
+   "GitHub": "https://github.com/linuxserver/docker-fail2ban#application-setup",
+   "ReadMe": "https://github.com/linuxserver/docker-fail2ban#readme",
+   "Network": "host",
+   "Project": "http://www.fail2ban.org/",
+   "Support": "https://github.com/linuxserver/docker-fail2ban/issues/new/choose",
+   "Overview": "Fail2ban(http://www.fail2ban.org/) is a daemon to ban hosts that cause multiple authentication errors.",
+   "Registry": "https://github.com/orgs/linuxserver/packages/container/package/fail2ban",
+   "Privileged": "false",
+   "Repository": "lscr.io/linuxserver/fail2ban",
+   "ExtraParams": "--cap-add=NET_ADMIN --cap-add=NET_RAW",
+   "TemplateURL": "https://raw.githubusercontent.com/linuxserver/templates/main/unraid/fail2ban.xml",
+   "TemplatePath": "/tmp/GitHub/AppFeed/unraid/fail2ban.xml",
+   "ChangeLogPresent": "1",
+   "stars": 62,
+   "downloads": 463023,
+   "downloadtrend": [
+    377664,
+    385734,
+    398884,
+    413249,
+    429427,
+    443453,
+    463023
+   ],
+   "trending": 4.227,
+   "trends": [
+    2.374,
+    2.092,
+    3.297,
+    3.476,
+    3.767,
+    3.163,
+    4.227
+   ],
+   "trendsDate": [
+    1780214631,
+    1782823313,
+    1785424025,
+    1788036726,
+    1790645917,
+    1793428672,
+    1796060270
+   ],
+   "FirstSeen": 1660089827,
+   "LastUpdate": 1795801240,
+   "LastUpdateScan": 1796060270,
+   "CategoryList": [
+    "Security",
+    "Network-Other"
+   ],
+   "topTrending": 1.8530000000000002,
+   "topPerforming": 4.227
+  },
+  {
+   "Date": "2024-12-21",
+   "Icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/airsonic-advanced-logo.png",
+   "Name": "airsonic-advanced",
+   "Repo": "linuxserver's Repository",
+   "Shell": "bash",
+   "WebUI": "http://[IP]:[PORT:4040]/login",
+   "Config": [
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "tcp",
+      "Name": "WebUI",
+      "Type": "Port",
+      "Target": "4040",
+      "Default": "4040",
+      "Display": "always",
+      "Required": "true",
+      "Description": "WebUI"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Appdata",
+      "Type": "Path",
+      "Target": "/config",
+      "Default": "",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Configuration file location."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Path: /music",
+      "Type": "Path",
+      "Target": "/music",
+      "Default": "",
+      "Display": "always",
+      "Required": "true",
+      "Description": "Location of music."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Path: /playlists",
+      "Type": "Path",
+      "Target": "/playlists",
+      "Default": "",
+      "Display": "always",
+      "Required": "true",
+      "Description": "Location for playlists to be saved to."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Path: /podcasts",
+      "Type": "Path",
+      "Target": "/podcasts",
+      "Default": "",
+      "Display": "always",
+      "Required": "true",
+      "Description": "Location of podcasts."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Path: /media",
+      "Type": "Path",
+      "Target": "/media",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Location of other media."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "CONTEXT_PATH",
+      "Type": "Variable",
+      "Target": "CONTEXT_PATH",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "For setting url-base in reverse proxy setups."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "JAVA_OPTS",
+      "Type": "Variable",
+      "Target": "JAVA_OPTS",
+      "Default": "",
+      "Display": "always",
+      "Required": "false",
+      "Description": "For passing additional java options."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "PUID",
+      "Type": "Variable",
+      "Target": "PUID",
+      "Default": "99",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Container Variable: PUID"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "PGID",
+      "Type": "Variable",
+      "Target": "PGID",
+      "Default": "100",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Container Variable: PGID"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "UMASK",
+      "Type": "Variable",
+      "Target": "UMASK",
+      "Default": "022",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: UMASK"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "/dev/snd",
+      "Type": "Device",
+      "Default": "/dev/snd",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Only needed to pass your host sound device to Airsonic's Java jukebox player."
+     }
+    }
+   ],
+   "GitHub": "https://github.com/linuxserver/docker-airsonic-advanced#application-setup",
+   "ReadMe": "https://github.com/linuxserver/docker-airsonic-advanced#readme",
+   "Network": "bridge",
+   "Project": "https://github.com/kagemomiji/airsonic-advanced",
+   "Support": "https://github.com/linuxserver/docker-airsonic-advanced/issues/new/choose",
+   "Overview": "Airsonic-advanced(https://github.com/kagemomiji/airsonic-advanced) is a free, web-based media streamer, providing ubiquitious access to your music. Use it to share your music with friends, or to listen to your own music while at work. You can stream to multiple players simultaneously, for instance to one player in your kitchen and another in your living room.",
+   "Registry": "https://github.com/orgs/linuxserver/packages/container/package/airsonic-advanced",
+   "Privileged": "false",
+   "Repository": "lscr.io/linuxserver/airsonic-advanced",
+   "TemplateURL": "https://raw.githubusercontent.com/linuxserver/templates/main/unraid/airsonic-advanced.xml",
+   "TemplatePath": "/tmp/GitHub/AppFeed/unraid/airsonic-advanced.xml",
+   "ChangeLogPresent": "1",
+   "stars": 36,
+   "downloads": 611993,
+   "downloadtrend": [
+    415964,
+    420240,
+    427149,
+    435154,
+    444372,
+    599928,
+    611993
+   ],
+   "trending": 1.971,
+   "trends": [
+    1.077,
+    1.018,
+    1.617,
+    1.84,
+    2.074,
+    25.929,
+    1.971
+   ],
+   "trendsDate": [
+    1780214631,
+    1782823313,
+    1785424025,
+    1788036726,
+    1790645917,
+    1793428672,
+    1796060270
+   ],
+   "FirstSeen": 1641949871,
+   "LastUpdate": 1795887872,
+   "LastUpdateScan": 1796060270,
+   "CategoryList": [
+    "MediaServer-Music",
+    "MediaApp-Music"
+   ],
+   "topTrending": 0.8940000000000001,
+   "topPerforming": 1.971
+  },
+  {
+   "Date": "2026-10-21",
+   "Icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/linuxserver-ls-logo.png",
+   "Name": "budge",
+   "Repo": "linuxserver's Repository",
+   "Shell": "bash",
+   "WebUI": "http://[IP]:[PORT:80]",
+   "Config": [
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "tcp",
+      "Name": "WebUI",
+      "Type": "Port",
+      "Target": "80",
+      "Default": "80",
+      "Display": "always",
+      "Required": "true",
+      "Description": "http gui"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "tcp",
+      "Name": "Port: 443",
+      "Type": "Port",
+      "Target": "443",
+      "Default": "443",
+      "Display": "always",
+      "Required": "true",
+      "Description": "https gui"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Appdata",
+      "Type": "Path",
+      "Target": "/config",
+      "Default": "",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Persistent config files"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "PUID",
+      "Type": "Variable",
+      "Target": "PUID",
+      "Default": "99",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Container Variable: PUID"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "PGID",
+      "Type": "Variable",
+      "Target": "PGID",
+      "Default": "100",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Container Variable: PGID"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "UMASK",
+      "Type": "Variable",
+      "Target": "UMASK",
+      "Default": "022",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: UMASK"
+     }
+    }
+   ],
+   "GitHub": "https://github.com/linuxserver/docker-budge#application-setup",
+   "ReadMe": "https://github.com/linuxserver/docker-budge#readme",
+   "Network": "bridge",
+   "Project": "https://github.com/linuxserver/budge",
+   "Support": "https://github.com/linuxserver/docker-budge/issues/new/choose",
+   "Overview": "budge(https://github.com/linuxserver/budge) is an open source 'budgeting with envelopes' personal finance app.",
+   "Registry": "https://github.com/orgs/linuxserver/packages/container/package/budge",
+   "Deprecated": true,
+   "Privileged": "false",
+   "Repository": "lscr.io/linuxserver/budge",
+   "TemplateURL": "https://raw.githubusercontent.com/linuxserver/templates/main/unraid/deprecated/budge.xml",
+   "TemplatePath": "/tmp/GitHub/AppFeed/unraid/deprecated/budge.xml",
+   "ChangeLogPresent": "1",
+   "stars": 13,
+   "downloads": 91421,
+   "downloadtrend": [
+    70073,
+    72900,
+    78454,
+    81562,
+    83314,
+    88053,
+    91421
+   ],
+   "trending": 3.684,
+   "trends": [
+    2.592,
+    3.878,
+    7.079,
+    3.811,
+    2.103,
+    5.382,
+    3.684
+   ],
+   "trendsDate": [
+    1780214631,
+    1782823313,
+    1785424025,
+    1788036726,
+    1790645917,
+    1793428672,
+    1796060270
+   ],
+   "FirstSeen": 1644721395,
+   "LastUpdate": 1792623663,
+   "LastUpdateScan": 1796060270,
+   "CategoryList": [
+    "Tools-Utilities",
+    "Productivity"
+   ],
+   "topTrending": 1.092
+  },
+  {
+   "Date": "2026-12-04",
+   "Icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/altus-logo.png",
+   "Name": "altus",
+   "Repo": "linuxserver's Repository",
+   "Shell": "bash",
+   "WebUI": "https://[IP]:[PORT:3001]",
+   "Config": [
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "tcp",
+      "Name": "WebUI",
+      "Type": "Port",
+      "Target": "3000",
+      "Default": "3000",
+      "Display": "always",
+      "Required": "true",
+      "Description": "Altus desktop gui HTTP, must be proxied."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "tcp",
+      "Name": "Port: 3001",
+      "Type": "Port",
+      "Target": "3001",
+      "Default": "3001",
+      "Display": "always",
+      "Required": "true",
+      "Description": "Altus desktop gui HTTPS."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Appdata",
+      "Type": "Path",
+      "Target": "/config",
+      "Default": "",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Users home directory in the container, stores program settings and files."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "PUID",
+      "Type": "Variable",
+      "Target": "PUID",
+      "Default": "99",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Container Variable: PUID"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "PGID",
+      "Type": "Variable",
+      "Target": "PGID",
+      "Default": "100",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Container Variable: PGID"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "UMASK",
+      "Type": "Variable",
+      "Target": "UMASK",
+      "Default": "022",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: UMASK"
+     }
+    }
+   ],
+   "GitHub": "https://github.com/linuxserver/docker-altus#application-setup",
+   "ReadMe": "https://github.com/linuxserver/docker-altus#readme",
+   "Network": "bridge",
+   "Project": "https://github.com/amanharwara/altus",
+   "Support": "https://github.com/linuxserver/docker-altus/issues/new/choose",
+   "Overview": "Altus(https://github.com/amanharwara/altus) is an Electron-based WhatsApp client with themes and multiple account support.",
+   "Registry": "https://github.com/orgs/linuxserver/packages/container/package/altus",
+   "Requires": "<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This image is unprotected by default __**do not**__ expose it to the internet.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Please read https://github.com/linuxserver/docker-altus#security for more information.<br>&nbsp;&nbsp;&nbsp;&nbsp;",
+   "Privileged": "false",
+   "Repository": "lscr.io/linuxserver/altus",
+   "ExtraParams": "--shm-size=1gb",
+   "TemplateURL": "https://raw.githubusercontent.com/linuxserver/templates/main/unraid/altus.xml",
+   "TemplatePath": "/tmp/GitHub/AppFeed/unraid/altus.xml",
+   "ChangeLogPresent": "1",
+   "stars": 4,
+   "downloads": 81603,
+   "downloadtrend": [
+    43741,
+    46382,
+    55845,
+    63963,
+    68300,
+    73110,
+    81603
+   ],
+   "trending": 10.408,
+   "trends": [
+    9.483,
+    5.694,
+    16.945,
+    12.692,
+    6.35,
+    6.579,
+    10.408
+   ],
+   "trendsDate": [
+    1780214631,
+    1782823313,
+    1785424025,
+    1788036726,
+    1790645917,
+    1793428672,
+    1796060270
+   ],
+   "FirstSeen": 1702166343,
+   "LastUpdate": 1795864746,
+   "LastUpdateScan": 1796060270,
+   "CategoryList": [
+    "Tools-Utilities",
+    "Network-Management"
+   ],
+   "topTrending": 0.9249999999999989
+  },
+  {
+   "Icon": "https://hotio.dev/webhook-avatars/jellyfin.png",
+   "Name": "jellyfin",
+   "Repo": "hotio's Repository",
+   "Shell": "bash",
+   "WebUI": "http://[IP]:[PORT:8096]",
+   "Branch": [
+    {
+     "Tag": "release",
+     "TagDescription": "release"
+    },
+    {
+     "Tag": "nightly",
+     "TagDescription": "nightly"
+    }
+   ],
+   "Config": [
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "tcp",
+      "Name": "Host Port for 8096",
+      "Type": "Port",
+      "Target": "8096",
+      "Default": "8096",
+      "Display": "always",
+      "Required": "true",
+      "Description": "Container Port: 8096"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Host Path for /config",
+      "Type": "Path",
+      "Target": "/config",
+      "Default": "",
+      "Display": "always",
+      "Required": "true",
+      "Description": "Container Path: /config"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Host Path for /data",
+      "Type": "Path",
+      "Target": "/data",
+      "Default": "",
+      "Display": "always",
+      "Required": "true",
+      "Description": "Container Path: /data"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "",
+      "Name": "PRIVOXY_ENABLED",
+      "Type": "Variable",
+      "Target": "PRIVOXY_ENABLED",
+      "Default": "false|true",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: PRIVOXY_ENABLED"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "",
+      "Name": "UNBOUND_ENABLED",
+      "Type": "Variable",
+      "Target": "UNBOUND_ENABLED",
+      "Default": "false|true",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: UNBOUND_ENABLED"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "",
+      "Name": "UNBOUND_NAMESERVERS",
+      "Type": "Variable",
+      "Target": "UNBOUND_NAMESERVERS",
+      "Default": "",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: UNBOUND_NAMESERVERS"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "",
+      "Name": "VPN_ENABLED",
+      "Type": "Variable",
+      "Target": "VPN_ENABLED",
+      "Default": "false|true",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: VPN_ENABLED"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "",
+      "Name": "VPN_CONF",
+      "Type": "Variable",
+      "Target": "VPN_CONF",
+      "Default": "wg0",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: VPN_CONF"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "",
+      "Name": "VPN_PROVIDER",
+      "Type": "Variable",
+      "Target": "VPN_PROVIDER",
+      "Default": "generic|proton|pia",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: VPN_PROVIDER"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "",
+      "Name": "VPN_LAN_NETWORK",
+      "Type": "Variable",
+      "Target": "VPN_LAN_NETWORK",
+      "Default": "",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: VPN_LAN_NETWORK"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "",
+      "Name": "VPN_LAN_LEAK_ENABLED",
+      "Type": "Variable",
+      "Target": "VPN_LAN_LEAK_ENABLED",
+      "Default": "false|true",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: VPN_LAN_LEAK_ENABLED"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "",
+      "Name": "VPN_EXPOSE_PORTS_ON_LAN",
+      "Type": "Variable",
+      "Target": "VPN_EXPOSE_PORTS_ON_LAN",
+      "Default": "",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: VPN_EXPOSE_PORTS_ON_LAN"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "",
+      "Name": "VPN_AUTO_PORT_FORWARD",
+      "Type": "Variable",
+      "Target": "VPN_AUTO_PORT_FORWARD",
+      "Default": "false",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: VPN_AUTO_PORT_FORWARD"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "",
+      "Name": "VPN_PORT_REDIRECTS",
+      "Type": "Variable",
+      "Target": "VPN_PORT_REDIRECTS",
+      "Default": "",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: VPN_PORT_REDIRECTS"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "",
+      "Name": "VPN_HEALTHCHECK_ENABLED",
+      "Type": "Variable",
+      "Target": "VPN_HEALTHCHECK_ENABLED",
+      "Default": "false|true",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: VPN_HEALTHCHECK_ENABLED"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "",
+      "Name": "VPN_NAMESERVERS",
+      "Type": "Variable",
+      "Target": "VPN_NAMESERVERS",
+      "Default": "",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: VPN_NAMESERVERS"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "",
+      "Name": "VPN_PIA_USER",
+      "Type": "Variable",
+      "Target": "VPN_PIA_USER",
+      "Default": "",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: VPN_PIA_USER"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "",
+      "Name": "VPN_PIA_PASS",
+      "Type": "Variable",
+      "Target": "VPN_PIA_PASS",
+      "Default": "",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: VPN_PIA_PASS"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "",
+      "Name": "VPN_PIA_PREFERRED_REGION",
+      "Type": "Variable",
+      "Target": "VPN_PIA_PREFERRED_REGION",
+      "Default": "",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: VPN_PIA_PREFERRED_REGION"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "",
+      "Name": "VPN_PIA_DIP_TOKEN",
+      "Type": "Variable",
+      "Target": "VPN_PIA_DIP_TOKEN",
+      "Default": "",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: VPN_PIA_DIP_TOKEN"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "",
+      "Name": "VPN_PIA_PORT_FORWARD_PERSIST",
+      "Type": "Variable",
+      "Target": "VPN_PIA_PORT_FORWARD_PERSIST",
+      "Default": "false|true",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: VPN_PIA_PORT_FORWARD_PERSIST"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "",
+      "Name": "PUID",
+      "Type": "Variable",
+      "Target": "PUID",
+      "Default": "99",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: PUID"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "",
+      "Name": "PGID",
+      "Type": "Variable",
+      "Target": "PGID",
+      "Default": "100",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: PGID"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "",
+      "Name": "UMASK",
+      "Type": "Variable",
+      "Target": "UMASK",
+      "Default": "002",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: UMASK"
+     }
+    }
+   ],
+   "ReadMe": "https://hotio.dev/containers/jellyfin",
+   "Network": "bridge",
+   "Project": "https://hotio.dev/containers/jellyfin",
+   "Support": "https://hotio.dev/discord",
+   "Overview": "WireGuard VPN, Privoxy and Unbound built-in! Basically like Plex, but more buggy.",
+   "Registry": "https://github.com/hotio/jellyfin/pkgs/container/jellyfin",
+   "Requires": "Don't forget to click **Show more settings...** for all **Variables**! If you do not use the VPN feature, you can remove all VPN related **Variables** and **Extra Parameters** (turn on **ADVANCED VIEW**).",
+   "Privileged": "false",
+   "Repository": "ghcr.io/hotio/jellyfin:latest",
+   "ExtraParams": "--hostname=jellyfin.internal --cap-add=NET_ADMIN",
+   "CategoryList": [
+    "MediaServer-Video",
+    "MediaServer-Music",
+    "MediaServer-Photos"
+   ],
+   "TemplatePath": "/tmp/GitHub/AppFeed/hotio/jellyfin.xml",
+   "caTemplateURL": "https://raw.githubusercontent.com/hotio/unraid-templates/master/hotio/jellyfin.xml",
+   "ExtraSearchTerms": "wireguard vpn arr privoxy unbound pia proton torguard pullio game",
+   "FirstSeen": 1692497084,
+   "LastUpdateScan": 1777216208
+  },
+  {
+   "Date": "2026-10-20",
+   "Icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/sealskin-logo.png",
+   "Name": "sealskin",
+   "Repo": "linuxserver's Repository",
+   "Shell": "bash",
+   "WebUI": "http://[IP]:[PORT:8000]",
+   "Config": [
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "tcp",
+      "Name": "WebUI",
+      "Type": "Port",
+      "Target": "8443",
+      "Default": "8443",
+      "Display": "always",
+      "Required": "true",
+      "Description": "HTTPS Sessions and API communication port."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "tcp",
+      "Name": "Port: 8000",
+      "Type": "Port",
+      "Target": "8000",
+      "Default": "8000",
+      "Display": "always",
+      "Required": "false",
+      "Description": "HTTP fallback API port, only needed by the Chrome extension with a self-signed certificate."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "tcp",
+      "Name": "Port: 8444",
+      "Type": "Port",
+      "Target": "8444",
+      "Default": "8444",
+      "Display": "always",
+      "Required": "false",
+      "Description": "Peer listener, only needed to join several servers into a cluster."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Appdata",
+      "Type": "Path",
+      "Target": "/config",
+      "Default": "",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "All configuration files and metadata for the application."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Path: /storage",
+      "Type": "Path",
+      "Target": "/storage",
+      "Default": "",
+      "Display": "always",
+      "Required": "true",
+      "Description": "All file storage for home directories and ephemeral mounts."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Mode": "rw",
+      "Name": "Path: /var/run/docker.sock",
+      "Type": "Path",
+      "Target": "/var/run/docker.sock",
+      "Default": "",
+      "Display": "always",
+      "Required": "true",
+      "Description": "Docker socket, required to spin up application containers."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "HOST_URL",
+      "Type": "Variable",
+      "Target": "HOST_URL",
+      "Default": "IP or subdomain.domain.com",
+      "Display": "always",
+      "Required": "false",
+      "Description": "On initial setup this will be used to fill in the default admin configuration file in the `/config` directory, if unset the string HOST_URL will need to be replaced."
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "PUID",
+      "Type": "Variable",
+      "Target": "PUID",
+      "Default": "99",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Container Variable: PUID"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "PGID",
+      "Type": "Variable",
+      "Target": "PGID",
+      "Default": "100",
+      "Display": "advanced",
+      "Required": "true",
+      "Description": "Container Variable: PGID"
+     }
+    },
+    {
+     "value": "",
+     "@attributes": {
+      "Mask": "false",
+      "Name": "UMASK",
+      "Type": "Variable",
+      "Target": "UMASK",
+      "Default": "022",
+      "Display": "advanced",
+      "Required": "false",
+      "Description": "Container Variable: UMASK"
+     }
+    }
+   ],
+   "GitHub": "https://github.com/linuxserver/docker-sealskin#application-setup",
+   "ReadMe": "https://github.com/linuxserver/docker-sealskin#readme",
+   "Network": "bridge",
+   "Project": "https://github.com/selkies-project/sealskin/",
+   "Support": "https://github.com/linuxserver/docker-sealskin/issues/new/choose",
+   "Overview": "Sealskin(https://github.com/selkies-project/sealskin/) is a self-hosted browser isolation and remote application streaming platform. It runs desktop applications in isolated containers on a server you control and streams them to any browser or phone. Clients include a browser extension, mobile apps, and a web app served by the server itself. Each turns links, files, downloads, and text selections into something you open remotely instead of locally, so nothing from the web runs on the device in front of you.",
+   "Registry": "https://github.com/orgs/linuxserver/packages/container/package/sealskin",
+   "Privileged": "false",
+   "Repository": "lscr.io/linuxserver/sealskin",
+   "TemplateURL": "https://raw.githubusercontent.com/linuxserver/templates/main/unraid/sealskin.xml",
+   "TemplatePath": "/tmp/GitHub/AppFeed/unraid/sealskin.xml",
+   "ChangeLogPresent": "1",
+   "stars": 1,
+   "downloads": 57780,
+   "downloadtrend": [
+    26558,
+    29733,
+    34486,
+    40650,
+    45490,
+    50016,
+    57780
+   ],
+   "trending": 13.437,
+   "trends": [
+    18.902,
+    10.678,
+    13.782,
+    15.164,
+    10.64,
+    9.049,
+    13.437
+   ],
+   "trendsDate": [
+    1779984444,
+    1782823313,
+    1785424025,
+    1788036726,
+    1790645917,
+    1793428672,
+    1796060270
+   ],
+   "FirstSeen": 1763240885,
+   "LastUpdate": 1795903903,
+   "LastUpdateScan": 1796060270,
+   "topTrending": -5.465000000000002
+  },
+  {
+   "Name": "3U - Unraid Update Utility",
+   "Repo": "0x1917/3U",
+   "Plugin": true,
+   "PluginURL": "https://github.com/0x1917/3u/releases/latest/download/3u.plg",
+   "Overview": "Keeps your Unraid plugins and Docker containers up to date. 3U checks for updates on a schedule and lists every plugin and container on one page, with the changelog, the installed version, the available version, and how long the update has been out.[br][br]Update a single item, a selection, or everything at once. Automatic updates are optional and come with a configurable minimum release age so new versions have time to settle first.[br][br]Updates run through Unraid's own plugin and container tools, the same ones the webGUI uses.",
+   "Icon": "https://raw.githubusercontent.com/0x1917/3u/master/assets/icons/3u-icon-256.png"
+  }
+ ]
+}

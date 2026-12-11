@@ -96,7 +96,14 @@ func serve(args []string) error {
 	}
 	if cfg.CatalogNamespace != "" {
 		srv.Catalog = catalog.NewFetcher()
-		srv.Store = store.New(srv.Catalog.Get)
+		srv.Store = store.New(srv.Catalog.Get, store.Options{MediaGID: cfg.MediaGID})
+		go func() { // warm the catalogs so the first Discover page does not wait for a 20 MB download
+			ctx, cancel := context.WithTimeout(context.Background(), 3*time.Minute)
+			defer cancel()
+			if _, err := srv.Store.Apps(ctx); err != nil {
+				log.Warn("app store catalogs could not be loaded", "err", err)
+			}
+		}()
 	}
 	if cfg.HelperSocket != "" {
 		srv.Helper = &helper.Client{Socket: cfg.HelperSocket}

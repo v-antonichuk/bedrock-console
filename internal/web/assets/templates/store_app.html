@@ -5,7 +5,7 @@
 <div class="app-head">
   {{with .Icon}}<img src="{{media .}}" alt="" width="64" height="64">{{end}}
   <div><h1>{{.Title}}{{if $.Recipe}} <span class="badge recipe">Bedrock</span>{{end}}</h1>
-    <p class="muted">{{range $i, $c := .Categories}}{{if $i}}, {{end}}{{$c}}{{end}}{{with .AppVersion}} · version {{.}}{{end}}{{with .Updated}} · updated {{.}}{{end}}{{with .Home}} · <a href="{{.}}" rel="noopener noreferrer">website</a>{{end}}</p></div>
+    <p class="muted"><span class="badge">{{index $.Sources .Source}}</span> {{.Maintainer}} · {{range $i, $c := .Categories}}{{if $i}}, {{end}}{{$c}}{{end}}{{with .AppVersion}} · version {{.}}{{end}}{{with .Updated}} · updated {{.}}{{end}}{{with .Downloads}} · {{.}} pulls{{end}}{{with .Home}} · <a href="{{.}}" rel="noopener noreferrer">website</a>{{end}}{{with .Support}} · <a href="{{.}}" rel="noopener noreferrer">support</a>{{end}}</p></div>
 </div>
 <section class="card">
   <p>{{.Description}}</p>
@@ -13,10 +13,11 @@
     {{if .Blockers}}
     <p class="alert" role="alert">Not available on Bedrock: {{range $i, $b := .Blockers}}{{if $i}}; {{end}}{{$b}}{{end}}. Apps in the cluster get no host access and run with Pod Security baseline.</p>
     {{else}}
-    <p><a class="button" href="/apps/install?name={{$.App.Name}}">Install</a>
-      <span class="muted small">{{if $.Recipe}}Tested on Bedrock ({{$.Recipe.Tested}}).{{else}}Basic install: review the settings Bedrock read from TrueNAS.{{end}}</span></p>
+    <p><a class="button" href="/apps/install?name={{$.App.ID}}">Install</a>
+      <span class="muted small">{{if $.Recipe}}Tested on Bedrock ({{$.Recipe.Tested}}).{{else}}Basic install: review the settings Bedrock read from {{index $.Sources $.App.Source}}.{{end}}</span></p>
     {{end}}
   {{end}}
+  {{with $.Details}}{{if and (not .Blockers) .Warnings}}<ul class="small muted">{{range .Warnings}}<li>{{.}}</li>{{end}}</ul>{{end}}{{end}}
   {{with $.DetailsError}}<p class="warn">Install details could not be read: {{.}}</p>{{end}}
   {{with $.Recipe}}{{with .Notes}}<ul class="small">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}{{end}}
 </section>

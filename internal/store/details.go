@@ -22,10 +22,19 @@ func appFile(a App, file string) string {
 func (s *Store) Details(ctx context.Context, a App) (Details, error) {
 	now := s.now().Unix()
 	s.mu.Lock()
-	c, ok := s.details[a.Name]
+	c, ok := s.details[a.ID]
 	s.mu.Unlock()
 	if ok && now-c.at < int64(cacheTTL.Seconds()) {
 		return c.d, nil
+	}
+	if a.Source == Unraid {
+		if a.tpl == nil {
+			return Details{}, fmt.Errorf("%s has no template", a.ID)
+		}
+		d := translateUnraid(a, s.opt)
+		d.finish(nil)
+		s.keep(a.ID, d, now)
+		return d, nil
 	}
 	var files [3][]byte
 	for i, f := range []string{"ix_values.yaml", "questions.yaml", "templates/docker-compose.yaml"} {
@@ -39,19 +48,24 @@ func (s *Store) Details(ctx context.Context, a App) (Details, error) {
 	if err != nil {
 		return Details{}, err
 	}
-	if r, ok := s.recipes[a.Name]; ok {
+	if r, ok := s.recipes[a.ID]; ok {
 		d.finish(&r)
 	} else {
 		d.finish(nil)
 	}
-	s.mu.Lock()
-	s.details[a.Name] = cachedDetails{d: d, at: now}
-	s.mu.Unlock()
+	s.keep(a.ID, d, now)
 	return d, nil
 }
 
-// Recipe returns Bedrock's recipe for an app.
-func (s *Store) Recipe(name string) (Recipe, bool) {
-	r, ok := s.recipes[name]
+func (s *Store) keep(id string, d Details, now int64) {
+	s.mu.Lock()
+	s.details[id] = cachedDetails{d: d, at: now}
+	s.mu.Unlock()
+}
+
+// Recipe returns Bedrock's recipe for an app ID. Recipes adjust TrueNAS apps, whose ID is their name;
+// Unraid IDs start with "ur-" and never match one.
+func (s *Store) Recipe(id string) (Recipe, bool) {
+	r, ok := s.recipes[id]
 	return r, ok
 }

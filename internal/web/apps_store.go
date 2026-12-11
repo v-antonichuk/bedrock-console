@@ -49,8 +49,11 @@ func mediaLink(u string) string {
 func (s *Server) discover(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := withTimeout(r)
 	defer cancel()
-	q, category := strings.TrimSpace(r.URL.Query().Get("q")), r.URL.Query().Get("category")
-	data := map[string]any{"Q": q, "Category": category}
+	q, category, source := strings.TrimSpace(r.URL.Query().Get("q")), r.URL.Query().Get("category"), r.URL.Query().Get("source")
+	if _, ok := store.SourceTitles[source]; !ok {
+		source = ""
+	}
+	data := map[string]any{"Q": q, "Category": category, "Source": source, "Sources": store.SourceTitles}
 	if !s.storeOn() {
 		data["Errors"] = []string{errStoreOff.Error()}
 		s.render(w, r, "store", http.StatusServiceUnavailable, data)
@@ -62,13 +65,15 @@ func (s *Server) discover(w http.ResponseWriter, r *http.Request) {
 		s.render(w, r, "store", http.StatusBadGateway, data)
 		return
 	}
-	found := store.Search(apps, q, category)
+	data["Warnings"] = s.Store.Problems()
+	found := store.Search(apps, q, category, source)
 	pages := max(1, (len(found)+store.PageSize-1)/store.PageSize)
 	page, _ := strconv.Atoi(r.URL.Query().Get("page"))
 	page = min(max(page, 1), pages)
 	lo, hi := (page-1)*store.PageSize, min(page*store.PageSize, len(found))
 	link := func(p int) string {
-		return "/apps/discover?" + url.Values{"q": {q}, "category": {category}, "page": {strconv.Itoa(p)}}.Encode()
+		return "/apps/discover?" + url.Values{"q": {q}, "category": {category}, "source": {source},
+			"page": {strconv.Itoa(p)}}.Encode()
 	}
 	data["Apps"], data["Total"], data["Categories"] = found[lo:hi], len(found), store.Categories(apps)
 	data["Page"], data["Pages"] = page, pages
@@ -85,7 +90,7 @@ func (s *Server) discover(w http.ResponseWriter, r *http.Request) {
 func (s *Server) discoverApp(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := withTimeout(r)
 	defer cancel()
-	data := map[string]any{"Name": r.URL.Query().Get("name")}
+	data := map[string]any{"Name": r.URL.Query().Get("name"), "Sources": store.SourceTitles}
 	if !s.storeOn() {
 		data["Errors"] = []string{errStoreOff.Error()}
 		s.render(w, r, "store_app", http.StatusServiceUnavailable, data)
@@ -98,7 +103,7 @@ func (s *Server) discoverApp(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	data["App"] = app
-	if recipe, ok := s.Store.Recipe(app.Name); ok {
+	if recipe, ok := s.Store.Recipe(app.ID); ok {
 		data["Recipe"] = recipe
 	}
 	if d, err := s.Store.Details(ctx, app); err != nil {
@@ -130,7 +135,7 @@ func (s *Server) media(w http.ResponseWriter, r *http.Request) {
 	_, _ = w.Write(body)
 }
 
-// storeIcons maps installed store apps (name → catalog app) to their icons; an unavailable catalog just
+// storeIcons maps installed store apps (name → catalog app ID) to their icons; an unavailable catalog just
 // shows none.
 func (s *Server) storeIcons(r *http.Request, apps map[string]string) map[string]string {
 	icons := map[string]string{}

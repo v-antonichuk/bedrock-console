@@ -12,9 +12,9 @@ import (
 	"github.com/v-antonichuk/bedrock-console/internal/store"
 )
 
-// storeFixtures serves the captured TrueNAS catalog files by URL (the public sources at the boundary).
+// storeFixtures serves the captured TrueNAS and Unraid catalog files by URL (the public sources at the boundary).
 func storeFixtures() store.Getter {
-	files := map[string]string{store.CatalogURL: "catalog.json",
+	files := map[string]string{store.CatalogURL: "catalog.json", store.UnraidFeedURL: "unraid/applicationFeed.json",
 		"https://media.sys.truenas.net/apps/jellyfin/icons/icon.svg": "jellyfin-icon.svg"}
 	for _, app := range []string{"jellyfin", "bazarr", "vaultwarden", "immich"} {
 		base := store.RawBase + "community/" + app + "/"
@@ -33,7 +33,7 @@ func storeFixtures() store.Getter {
 
 func TestStoreInstallConfigure(t *testing.T) {
 	srv, kube := newCatalogServerWith(t, func(s *Server) {
-		s.Store = store.New(storeFixtures())
+		s.Store = store.New(storeFixtures(), store.Options{MediaGID: 1600})
 		s.Cfg.AppsDomain, s.Cfg.NFSServer, s.Cfg.MediaExport, s.Cfg.MediaGID = "bedrock.example.com", "192.0.2.10", "/mnt/data/media", 1600
 	})
 	c := client(srv)
@@ -117,5 +117,44 @@ func TestStoreInstallConfigure(t *testing.T) {
 	code, body = get(t, c, srv, "/apps/configure?name=jellyfin", ck)
 	if code != http.StatusUnprocessableEntity || !strings.Contains(body, "edited by hand") {
 		t.Fatalf("configure after a hand edit: %d", code)
+	}
+}
+
+func TestStoreUnraidInstall(t *testing.T) {
+	srv, kube := newCatalogServerWith(t, func(s *Server) {
+		s.Store = store.New(storeFixtures(), store.Options{MediaGID: 1600})
+		s.Cfg.AppsDomain, s.Cfg.NFSServer, s.Cfg.MediaExport, s.Cfg.MediaGID = "bedrock.example.com", "192.0.2.10", "/mnt/data/media", 1600
+	})
+	c := client(srv)
+	ck := login(t, c, srv)
+	code, body := get(t, c, srv, "/apps/discover?source=unraid&q=jellyfin", ck)
+	if code != http.StatusOK || !strings.Contains(body, "name=ur-jellyfin-linuxserver") || strings.Contains(body, "name=jellyfin\"") ||
+		!strings.Contains(body, "raw.githubusercontent.com") {
+		t.Fatalf("discover unraid: %d\n%.2000s", code, body)
+	}
+	code, body = get(t, c, srv, "/apps/discover/app?name=ur-plex-linuxserver", ck)
+	if code != http.StatusOK || !strings.Contains(body, "needs host networking") {
+		t.Fatalf("plex must show why it cannot run: %d", code)
+	}
+	code, body = get(t, c, srv, "/apps/install?name=ur-jellyfin-linuxserver", ck)
+	if code != http.StatusOK || !strings.Contains(body, `value="/config"`) || !strings.Contains(body, `value="/data"`) ||
+		!strings.Contains(body, "PGID=1600") || !strings.Contains(body, `value="jellyfin"`) {
+		t.Fatalf("install form: %d\n%.3000s", code, body)
+	}
+	form := url.Values{"csrf": {csrfOf(t, body)}, "app": {"ur-jellyfin-linuxserver"}, "name": {"jellyfin-lsio"},
+		"image": {"lscr.io/linuxserver/jellyfin"}, "tag": {"latest"}, "port": {"8096"}, "uid": {"568"}, "gid": {"1600"},
+		"env": {"PUID=568\nPGID=1600\nUMASK=002"}, "media": {"rw"}, "media_path": {"/data"}, "expose": {"on"},
+		"vol_name_0": {"config"}, "vol_path_0": {"/config"}, "vol_size_0": {"5Gi"}}
+	expect(t, post(t, c, srv, "/apps/install", form, ck, true), http.StatusSeeOther, "/apps?deployed=jellyfin-lsio")
+	app := kube.objects[appsAPI+"/jellyfin-lsio"]
+	ann := app["metadata"].(map[string]any)["annotations"].(map[string]any)
+	values := app["spec"].(map[string]any)["source"].(map[string]any)["helm"].(map[string]any)["values"].(string)
+	if ann[store.AppAnnotation] != "ur-jellyfin-linuxserver" || !strings.Contains(values, "lscr.io/linuxserver/jellyfin") ||
+		!strings.Contains(values, "supplementalGroups") || strings.Contains(values, "runAsUser") {
+		t.Fatalf("stored application:\n%v\n%s", ann, values)
+	}
+	code, body = get(t, c, srv, "/apps/configure?name=jellyfin-lsio", ck)
+	if code != http.StatusOK || !strings.Contains(body, `value="/data"`) {
+		t.Fatalf("configure an Unraid app: %d", code)
 	}
 }
