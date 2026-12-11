@@ -85,6 +85,8 @@ func TestMediaURLAllowsOnlyCatalogImages(t *testing.T) {
 		"https://raw.githubusercontent.com/a/b/main/page.html":                                 false,
 		"https://raw.githubusercontent.com:8443/a/b/main/x.png":                                false,
 		"https://hotio.dev/webhook-avatars/jellyfin.png":                                       false,
+		"https://raw.githubusercontent.com/a/b/main/icon.svg":                                  false,
+		"https://cdn.jsdelivr.net/gh/a/b/icon.svg":                                             false,
 	} {
 		if got := mediaURL(raw) != ""; got != ok {
 			t.Errorf("mediaURL(%s) allowed=%v, want %v", raw, got, ok)

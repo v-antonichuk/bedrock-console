@@ -1,5 +1,10 @@
 # Changelog
 
+## [v0.6.1] - 11 Dec 2026
+
+### Security
+- SVG images are accepted only from TrueNAS's media host; GitHub, imgur and jsDelivr serve raster images only (SVG can carry script; about 140 Unraid icons are dropped)
+
 ## [v0.6.0] - 11 Dec 2026
 
 ### Added
