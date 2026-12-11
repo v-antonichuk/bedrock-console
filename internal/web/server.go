@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"github.com/v-antonichuk/bedrock-console/internal/auth"
+	"github.com/v-antonichuk/bedrock-console/internal/catalog"
 	"github.com/v-antonichuk/bedrock-console/internal/config"
 	"github.com/v-antonichuk/bedrock-console/internal/source"
 )
@@ -36,6 +37,7 @@ type Server struct {
 	Prom     source.Prometheus
 	Kube     *source.Kube // nil when the cluster is not configured
 	Helper   Helper       // nil keeps the Console read-only
+	Catalog  *catalog.Fetcher
 	Log      *slog.Logger
 	Version  string
 	sessions *auth.Sessions
@@ -79,6 +81,15 @@ func (s *Server) Handler() (http.Handler, error) {
 		"GET /users": s.users, "GET /users/new": s.userNewPage, "POST /users/new": s.userCreate,
 		"GET /users/password": s.userPasswordPage, "POST /users/password": s.userPassword,
 		"POST /users/enable": s.userEnable, "GET /users/delete": s.userDeletePage, "POST /users/delete": s.userDelete,
+	} {
+		mux.Handle(path, s.requireAuth(h))
+	}
+	for path, h := range map[string]http.HandlerFunc{
+		"GET /apps": s.apps, "GET /apps/repos/new": s.repoNewPage, "POST /apps/repos/new": s.repoAdd,
+		"POST /apps/repos/remove": s.repoRemove, "GET /apps/browse": s.browse,
+		"GET /apps/new": s.appNewPage, "POST /apps/new": s.appCreate, "GET /apps/app": s.appPage,
+		"GET /apps/edit": s.appEditPage, "POST /apps/edit": s.appUpdate, "POST /apps/refresh": s.appRefresh,
+		"GET /apps/delete": s.appDeletePage, "POST /apps/delete": s.appDelete,
 	} {
 		mux.Handle(path, s.requireAuth(h))
 	}

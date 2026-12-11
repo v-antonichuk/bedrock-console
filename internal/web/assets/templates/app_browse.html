@@ -1,0 +1,42 @@
+{{define "title"}}Browse {{.RepoName}}{{end}}
+{{define "content"}}
+<h1>Charts in <code>{{.RepoName}}</code></h1>
+{{with .Repo}}
+<section class="card form">
+  {{if .OCI}}
+  <p>OCI registries do not list their charts. Type the chart name, e.g. <code>jellyfin</code> in TrueCharts or <code>app-template</code> in bjw-s.</p>
+  <form method="get" action="/apps/browse">
+    <input type="hidden" name="repo" value="{{.Name}}">
+    <label for="chart">Chart name</label>
+    <input id="chart" name="chart" required maxlength="64" pattern="[a-z0-9]([a-z0-9._-]*[a-z0-9])?" autocomplete="off">
+    <div class="buttons"><button type="submit">Next</button> <a href="/apps">Cancel</a></div>
+  </form>
+  {{else}}
+  <form method="get" action="/apps/browse">
+    <input type="hidden" name="repo" value="{{.Name}}">
+    <label for="q">Search</label>
+    <input id="q" name="q" value="{{$.Q}}" maxlength="64" autocomplete="off">
+    <div class="buttons"><button type="submit">Search</button> <a href="/apps">Back</a></div>
+  </form>
+  {{end}}
+</section>
+{{if not .OCI}}
+<section class="card">
+  {{if $.Charts}}
+  <table>
+    <thead><tr><th scope="col">Chart</th><th scope="col">Version</th><th scope="col">App version</th><th scope="col">Description</th><th scope="col">Actions</th></tr></thead>
+    <tbody>
+    {{range $.Charts}}
+      <tr><th scope="row">{{.Name}}</th><td><code>{{.Version}}</code></td><td>{{.AppVersion}}</td>
+        <td>{{if .Deprecated}}<span class="warn">deprecated</span> {{end}}{{.Description}}</td>
+        <td class="actions"><a href="/apps/new?repo={{$.RepoName}}&amp;chart={{.Name}}">Deploy</a></td></tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{else}}
+  <p class="muted">No charts match.</p>
+  {{end}}
+</section>
+{{end}}
+{{end}}
+{{end}}

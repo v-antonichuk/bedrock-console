@@ -24,6 +24,8 @@ type Config struct {
 	HiddenPrefix  []string `json:"hidden_dataset_prefixes"`
 	// HelperSocket enables changes through the privileged helper; empty keeps the Console read-only.
 	HelperSocket string `json:"helper_socket"`
+	// CatalogNamespace holds the Argo CD Applications deployed from the Apps page; empty turns the page off.
+	CatalogNamespace string `json:"catalog_namespace"`
 	// Links to the deeper tools, e.g. {"Argo CD": "https://argocd...", "Headlamp": "https://headlamp..."}.
 	Links map[string]string `json:"links"`
 }
@@ -55,6 +57,9 @@ func (c *Config) validate() error {
 	}
 	if len(missing) > 0 {
 		return fmt.Errorf("config: missing %s", strings.Join(missing, ", "))
+	}
+	if c.CatalogNamespace != "" && c.KubeAPI == "" {
+		return errors.New("config: catalog_namespace needs kube_api")
 	}
 	if (c.KubeAPI == "") != (c.KubeTokenFile == "") {
 		return errors.New("config: kube_api and kube_token_file must be set together")

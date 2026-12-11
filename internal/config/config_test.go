@@ -39,6 +39,8 @@ func TestLoadRejects(t *testing.T) {
 		"unknown field":   strings.Replace(valid, `"listen"`, `"listn"`, 1),
 		"missing listen":  strings.Replace(valid, `"listen": "192.0.2.10:8443",`, ``, 1),
 		"kube token only": strings.Replace(valid, `"kube_api": "https://192.0.2.10:6443",`, ``, 1),
+		"catalog without cluster": strings.Replace(strings.Replace(valid, `"kube_api": "https://192.0.2.10:6443",`, `"catalog_namespace": "bedrock-catalog",`, 1),
+			`"kube_token_file": "/etc/bedrock-console/k8s-token",`, ``, 1),
 	}
 	for name, body := range cases {
 		if _, err := load(t, body); err == nil {

@@ -22,6 +22,7 @@ import (
 	"time"
 
 	"github.com/v-antonichuk/bedrock-console/internal/auth"
+	"github.com/v-antonichuk/bedrock-console/internal/catalog"
 	"github.com/v-antonichuk/bedrock-console/internal/config"
 	"github.com/v-antonichuk/bedrock-console/internal/helper"
 	"github.com/v-antonichuk/bedrock-console/internal/source"
@@ -91,6 +92,9 @@ func serve(args []string) error {
 		}
 	} else {
 		log.Warn("kube_api is empty: the Cluster page will say so")
+	}
+	if cfg.CatalogNamespace != "" {
+		srv.Catalog = catalog.NewFetcher()
 	}
 	if cfg.HelperSocket != "" {
 		srv.Helper = &helper.Client{Socket: cfg.HelperSocket}

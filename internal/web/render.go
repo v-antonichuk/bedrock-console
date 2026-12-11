@@ -13,13 +13,20 @@ import (
 )
 
 var pageNames = []string{"login", "overview", "storage", "shares", "cluster",
-	"dataset_new", "dataset_edit", "dataset_delete", "users", "user_new", "user_password", "user_delete"}
+	"dataset_new", "dataset_edit", "dataset_delete", "users", "user_new", "user_password", "user_delete",
+	"apps", "app", "app_new", "app_edit", "app_delete", "app_repo_new", "app_browse"}
+
+// partials are shared blocks some pages include.
+var partials = map[string][]string{"app_new": {"app_form"}, "app_edit": {"app_form"}}
 
 func parsePages() (map[string]*template.Template, error) {
 	pages := map[string]*template.Template{}
 	for _, name := range pageNames {
-		t, err := template.New("layout.html").Funcs(funcs).ParseFS(assets,
-			"assets/templates/layout.html", "assets/templates/"+name+".html")
+		files := []string{"assets/templates/layout.html", "assets/templates/" + name + ".html"}
+		for _, p := range partials[name] {
+			files = append(files, "assets/templates/"+p+".html")
+		}
+		t, err := template.New("layout.html").Funcs(funcs).ParseFS(assets, files...)
 		if err != nil {
 			return nil, fmt.Errorf("template %s: %w", name, err)
 		}
@@ -35,7 +42,7 @@ func (s *Server) render(w http.ResponseWriter, r *http.Request, page string, sta
 	data["Session"] = session(r)
 	data["Writable"] = s.Helper != nil
 	// Forms must not be replaced while typing.
-	data["NoRefresh"] = strings.HasPrefix(page, "dataset_") || strings.HasPrefix(page, "user_")
+	data["NoRefresh"] = strings.HasPrefix(page, "dataset_") || strings.HasPrefix(page, "user_") || strings.HasPrefix(page, "app_")
 	var buf bytes.Buffer
 	if err := s.pages[page].Execute(&buf, data); err != nil {
 		s.Log.Error("render", "page", page, "err", err)

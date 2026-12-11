@@ -1,0 +1,17 @@
+{{define "title"}}Add repository{{end}}
+{{define "content"}}
+<h1>Add repository</h1>
+<section class="card form">
+  {{with .Error}}<p class="alert" role="alert">{{.}}</p>{{end}}
+  <form method="post" action="/apps/repos/new">
+    <input type="hidden" name="csrf" value="{{.Session.CSRF}}">
+    <label for="name">Name</label>
+    <input id="name" name="name" value="{{.Name}}" required maxlength="32" pattern="[a-z0-9]([a-z0-9-]*[a-z0-9])?" autocomplete="off">
+    <label for="url">URL</label>
+    <input id="url" name="url" value="{{.URL}}" required maxlength="256" autocomplete="off" aria-describedby="url-hint">
+    <p id="url-hint" class="muted small">A Helm repository, e.g. <code>https://bjw-s-labs.github.io/helm-charts</code>, or an OCI path,
+      e.g. <code>oci://oci.trueforge.org/truecharts</code>. Public sources only: no credentials.</p>
+    <div class="buttons"><button type="submit">Add</button> <a href="/apps">Cancel</a></div>
+  </form>
+</section>
+{{end}}

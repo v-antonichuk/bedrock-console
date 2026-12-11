@@ -1,0 +1,20 @@
+{{define "title"}}Edit {{.Name}}{{end}}
+{{define "content"}}
+<h1>Edit <code>{{.Name}}</code></h1>
+{{if .Versions}}
+<section class="card form">
+  {{with .Error}}<p class="alert" role="alert">{{.}}</p>{{end}}
+  <p class="muted small"><code>{{.Chart}}</code> from <code>{{.RepoName}}</code>. Saving makes Argo CD upgrade the app to this version and these values.</p>
+  {{template "version-picker" .}}
+  <form method="post" action="/apps/edit">
+    <input type="hidden" name="csrf" value="{{.Session.CSRF}}">
+    <input type="hidden" name="name" value="{{.Name}}"><input type="hidden" name="rv" value="{{.RV}}">
+    <input type="hidden" name="repo" value="{{.RepoName}}"><input type="hidden" name="chart" value="{{.Chart}}">
+    <input type="hidden" name="version" value="{{.ChartVersion}}">
+    {{template "values" .}}
+    <div class="buttons"><button type="submit">Save with {{.ChartVersion}}</button> <a href="/apps/app?name={{.Name}}">Cancel</a></div>
+  </form>
+</section>
+{{template "defaults" .}}
+{{end}}
+{{end}}

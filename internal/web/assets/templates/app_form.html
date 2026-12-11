@@ -1,0 +1,27 @@
+{{define "version-picker"}}
+  <form method="get" action="{{if .Edit}}/apps/edit{{else}}/apps/new{{end}}" class="picker">
+    {{if .Edit}}<input type="hidden" name="name" value="{{.Name}}">{{else}}<input type="hidden" name="repo" value="{{.RepoName}}"><input type="hidden" name="chart" value="{{.Chart}}">{{end}}
+    <label for="version">Chart version</label>
+    <select id="version" name="version">
+      {{range .Versions}}<option value="{{.}}" {{if eq . $.ChartVersion}}selected{{end}}>{{.}}</option>{{end}}
+    </select>
+    <button type="submit" class="link">Show this version</button>
+    <p class="muted small">Pick the version first: switching reloads the defaults below{{if not .Edit}} and clears this form{{end}}.</p>
+  </form>
+{{end}}
+{{define "values"}}
+    <label for="values">Values</label>
+    <textarea id="values" name="values" rows="16" spellcheck="false" aria-describedby="values-hint">{{.Values}}</textarea>
+    <p id="values-hint" class="muted small">YAML that overrides the chart's defaults (shown below); leave empty to use them as they are.
+      Services must stay ClusterIP; publish a web UI with the chart's ingress settings (class <code>traefik</code>, annotation <code>cert-manager.io/cluster-issuer: bedrock-ca</code>).
+      Persistent volumes use <code>bedrock-zfs</code> unless you set <code>bedrock-zfs-retain</code>, which keeps the data when the app is deleted.</p>
+{{end}}
+{{define "defaults"}}
+<section class="card">
+  <details>
+    <summary>Default values of {{.Chart}} {{.ChartVersion}}</summary>
+    {{with .DefaultsError}}<p class="warn">{{.}}</p>{{end}}
+    {{if .Defaults}}<pre class="values">{{.Defaults}}</pre>{{else if not .DefaultsError}}<p class="muted">This chart has no default values.</p>{{end}}
+  </details>
+</section>
+{{end}}

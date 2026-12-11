@@ -1,5 +1,13 @@
 # Changelog
 
+## [v0.4.0] - 10 Dec 2026
+
+### Added
+- Apps page: chart repositories (HTTPS Helm index or `oci://` registry path), chart search, version list, default values, deploy, edit (version, values), refresh and delete; ADR 0003
+- Apps are Argo CD Applications in `catalog_namespace` (project `catalog`, destination `app-<name>`, automated sync with prune and self-heal, Pod Security baseline labels)
+- `catalog_namespace` config option; empty turns the Apps page off
+- Chart fetches: HTTPS only, loopback and link-local addresses refused, size limits, anonymous registry tokens, paged tag lists
+
 ## [v0.3.0] - 10 Dec 2026
 
 ### Added

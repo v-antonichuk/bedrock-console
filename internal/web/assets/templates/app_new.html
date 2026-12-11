@@ -1,0 +1,21 @@
+{{define "title"}}Deploy {{.Chart}}{{end}}
+{{define "content"}}
+<h1>Deploy <code>{{.Chart}}</code> from <code>{{.RepoName}}</code></h1>
+{{if .Versions}}
+<section class="card form">
+  {{with .Error}}<p class="alert" role="alert">{{.}}</p>{{end}}
+  {{template "version-picker" .}}
+  <form method="post" action="/apps/new">
+    <input type="hidden" name="csrf" value="{{.Session.CSRF}}">
+    <input type="hidden" name="repo" value="{{.RepoName}}"><input type="hidden" name="chart" value="{{.Chart}}">
+    <input type="hidden" name="version" value="{{.ChartVersion}}">
+    <label for="name">App name</label>
+    <input id="name" name="name" value="{{.Name}}" required maxlength="40" pattern="[a-z]([a-z0-9-]*[a-z0-9])?" autocomplete="off" aria-describedby="name-hint">
+    <p id="name-hint" class="muted small">Lowercase letters, digits or '-'. The app goes into namespace <code>app-&lt;name&gt;</code>; the name cannot change later.</p>
+    {{template "values" .}}
+    <div class="buttons"><button type="submit">Deploy {{.ChartVersion}}</button> <a href="/apps">Cancel</a></div>
+  </form>
+</section>
+{{template "defaults" .}}
+{{end}}
+{{end}}

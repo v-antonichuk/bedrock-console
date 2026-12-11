@@ -4,7 +4,6 @@ import (
 	"context"
 	"crypto/tls"
 	"crypto/x509"
-	"encoding/json"
 	"fmt"
 	"net/http"
 	"os"
@@ -31,7 +30,8 @@ type App struct {
 	Name, Sync, Health, Revision string
 }
 
-// Kube reads the Kubernetes API with a read-only ServiceAccount token. Plain REST: v0.1 needs no client-go.
+// Kube talks to the Kubernetes API with the Console's ServiceAccount token: read-only cluster-wide, plus
+// Applications and one ConfigMap in the catalog namespace (kube_write.go). Plain REST, no client-go.
 type Kube struct {
 	API       string
 	TokenFile string
@@ -155,23 +155,5 @@ func (k *Kube) Apps(ctx context.Context, namespace string) ([]App, error) {
 }
 
 func (k *Kube) get(ctx context.Context, path string, into any) error {
-	token, err := os.ReadFile(k.TokenFile)
-	if err != nil {
-		return fmt.Errorf("kube: token: %w", err)
-	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, k.API+path, nil)
-	if err != nil {
-		return err
-	}
-	req.Header.Set("Authorization", "Bearer "+strings.TrimSpace(string(token)))
-	req.Header.Set("Accept", "application/json")
-	resp, err := k.Client.Do(req)
-	if err != nil {
-		return fmt.Errorf("kube: %w", err)
-	}
-	defer resp.Body.Close()
-	if resp.StatusCode != http.StatusOK {
-		return fmt.Errorf("kube: GET %s: HTTP %d", path, resp.StatusCode)
-	}
-	return json.NewDecoder(resp.Body).Decode(into)
+	return k.do(ctx, http.MethodGet, path, "", nil, into)
 }

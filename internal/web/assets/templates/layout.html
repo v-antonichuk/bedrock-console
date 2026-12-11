@@ -17,6 +17,7 @@
     <a href="/storage" {{if eq .Page "storage"}}aria-current="page"{{end}}>Storage</a>
     <a href="/shares" {{if eq .Page "shares"}}aria-current="page"{{end}}>Shares</a>
     <a href="/users" {{if eq .Page "users"}}aria-current="page"{{end}}>Users</a>
+    <a href="/apps" {{if or (eq .Page "apps") (eq .Page "app")}}aria-current="page"{{end}}>Apps</a>
     <a href="/cluster" {{if eq .Page "cluster"}}aria-current="page"{{end}}>Cluster</a>
   </nav>
   <form method="post" action="/logout" class="logout">
@@ -34,6 +35,6 @@
 {{end}}
 {{block "content" .}}{{end}}
 </main>
-<footer class="muted">Bedrock Console {{.Version}} · {{if .Writable}}user datasets change here; the platform changes through Ansible{{else}}read-only{{end}} (ADR 0005)</footer>
+<footer class="muted">Bedrock Console {{.Version}} · {{if .Writable}}user datasets, NAS users and apps change here; the platform changes through Ansible and Git{{else}}read-only{{end}} (ADR 0005)</footer>
 </body>
 </html>
