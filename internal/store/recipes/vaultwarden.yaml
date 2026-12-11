@@ -1,0 +1,20 @@
+name: vaultwarden
+tested: "2026-12-11"
+volume_sizes: { data: 2Gi }
+ignore_images: [postgres_17, postgres_18, postgres_upgrade]
+drop_env: [DATABASE_URL]
+notes:
+  - Data is kept in SQLite on the app's ZFS volume (TrueNAS uses Postgres); snapshots and backups cover it.
+  - Browsers only allow the web vault over HTTPS, so keep "Publish the web UI" on.
+questions:
+  - key: signups
+    label: Allow new accounts
+    description: Turn off once your accounts exist.
+    type: bool
+    env: SIGNUPS_ALLOWED
+    default: "true"
+  - key: admin_token
+    label: Admin page token
+    description: Optional. Enables /admin; leave empty to keep it off. Stored in the Argo CD Application.
+    type: password
+    env: ADMIN_TOKEN

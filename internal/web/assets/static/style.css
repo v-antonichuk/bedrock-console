@@ -73,3 +73,34 @@ textarea { width: 100%; padding: 0.5rem; font: 0.85rem/1.4 ui-monospace, SFMono-
 pre.values { max-height: 32rem; overflow: auto; padding: 0.75rem; font-size: 0.8rem; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; }
 form.picker { margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
 details summary { cursor: pointer; font-weight: 600; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+form.search { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+form.search input { flex: 1 1 16rem; width: auto; }
+form.search select { flex: 0 1 14rem; width: auto; }
+.apps-grid { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.75rem; }
+.app-card { display: flex; gap: 0.75rem; height: 100%; box-sizing: border-box; padding: 0.75rem; background: var(--card); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.app-card:hover { border-color: var(--accent); }
+.app-card img, .icon-blank { flex: 0 0 48px; width: 48px; height: 48px; object-fit: contain; border-radius: 8px; }
+.icon-blank { background: var(--bg); }
+.app-card-text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.badge { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 0 0.4rem; border-radius: 4px; border: 1px solid var(--ok); color: var(--ok); width: fit-content; }
+.pager { display: flex; gap: 1.5rem; margin-bottom: 1rem; }
+.app-head { display: flex; gap: 1rem; align-items: center; }
+.app-head img { object-fit: contain; border-radius: 10px; }
+.shots { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 0.75rem; }
+.shots img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 6px; display: block; }
+.readme p { margin: 0.4rem 0; }
+.form.wide { max-width: 48rem; }
+label.check { display: flex; gap: 0.5rem; align-items: center; }
+label.check input, .vols input[type="checkbox"] { width: auto; }
+fieldset { border: 1px solid var(--border); border-radius: 6px; margin: 1rem 0; padding: 0.5rem 0.75rem; }
+legend { font-weight: 600; padding: 0 0.25rem; }
+.vols td { padding: 0.25rem; border: none; }
+.vols input { padding: 0.35rem; }
+.pair { display: flex; gap: 1rem; }
+.pair span { flex: 1; }
+.warn-box { border: 1px solid var(--warn); border-left-width: 4px; border-radius: 6px; padding: 0.5rem 1rem; margin-bottom: 1rem; }
+th.named img { vertical-align: middle; margin-right: 0.4rem; object-fit: contain; }
+.button.secondary { background: transparent; color: var(--accent); }
+details { margin-top: 1rem; }

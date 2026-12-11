@@ -1,0 +1,7 @@
+name: sonarr
+tested: "2026-12-11"
+volume_sizes: { config: 5Gi }
+media: /media
+media_mode: rw
+notes:
+  - Point root folders and the download client's path at /media, so imports are moves within one share.

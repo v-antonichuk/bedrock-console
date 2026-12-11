@@ -9,6 +9,7 @@ import (
 
 	"github.com/v-antonichuk/bedrock-console/internal/catalog"
 	"github.com/v-antonichuk/bedrock-console/internal/source"
+	"github.com/v-antonichuk/bedrock-console/internal/store"
 )
 
 // The repository list lives in one ConfigMap in the catalog namespace (created by the bedrock console role).
@@ -62,9 +63,14 @@ func (s *Server) apps(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		errs = append(errs, "applications: "+err.Error())
 	}
+	fromStore := map[string]string{}
 	for i := range apps {
 		apps[i].Chart = catalog.ChartOf(apps[i].RepoURL, apps[i].Chart)
+		if c := apps[i].Annotations[store.AppAnnotation]; c != "" {
+			fromStore[apps[i].Name] = c
+		}
 	}
+	data["Icons"], data["StoreOn"] = s.storeIcons(r, fromStore), s.storeOn()
 	for _, action := range []string{"deployed", "updated", "deleted", "unchanged", "refreshed", "added", "removed"} {
 		if name := r.URL.Query().Get(action); name != "" {
 			data["Done"], data["DoneName"] = action, name

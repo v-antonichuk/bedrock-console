@@ -26,6 +26,7 @@ import (
 	"github.com/v-antonichuk/bedrock-console/internal/config"
 	"github.com/v-antonichuk/bedrock-console/internal/helper"
 	"github.com/v-antonichuk/bedrock-console/internal/source"
+	"github.com/v-antonichuk/bedrock-console/internal/store"
 	"github.com/v-antonichuk/bedrock-console/internal/web"
 )
 
@@ -95,6 +96,7 @@ func serve(args []string) error {
 	}
 	if cfg.CatalogNamespace != "" {
 		srv.Catalog = catalog.NewFetcher()
+		srv.Store = store.New(srv.Catalog.Get)
 	}
 	if cfg.HelperSocket != "" {
 		srv.Helper = &helper.Client{Socket: cfg.HelperSocket}

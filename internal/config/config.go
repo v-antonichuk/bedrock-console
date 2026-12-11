@@ -26,6 +26,14 @@ type Config struct {
 	HelperSocket string `json:"helper_socket"`
 	// CatalogNamespace holds the Argo CD Applications deployed from the Apps page; empty turns the page off.
 	CatalogNamespace string `json:"catalog_namespace"`
+	// App store (Apps → Discover). Installed apps are published at <name>.<apps_domain> (empty: not
+	// published) and may mount the NAS media export from nfs_server (empty media_export: no media option).
+	AppsDomain         string `json:"apps_domain"`
+	NFSServer          string `json:"nfs_server"`
+	MediaExport        string `json:"media_export"`
+	MediaGID           int    `json:"media_gid"`
+	Timezone           string `json:"timezone"`
+	AppTemplateVersion string `json:"app_template_version"`
 	// Links to the deeper tools, e.g. {"Argo CD": "https://argocd...", "Headlamp": "https://headlamp..."}.
 	Links map[string]string `json:"links"`
 }
@@ -60,6 +68,9 @@ func (c *Config) validate() error {
 	}
 	if c.CatalogNamespace != "" && c.KubeAPI == "" {
 		return errors.New("config: catalog_namespace needs kube_api")
+	}
+	if c.MediaExport != "" && (c.NFSServer == "" || c.MediaGID <= 0) {
+		return errors.New("config: media_export needs nfs_server and media_gid")
 	}
 	if (c.KubeAPI == "") != (c.KubeTokenFile == "") {
 		return errors.New("config: kube_api and kube_token_file must be set together")

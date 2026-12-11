@@ -29,3 +29,13 @@
 **Symptom**: HTTP 403 on submitting the login form in a browser (v0.1.0 only).
 **Cause**: `Referrer-Policy: no-referrer` makes browsers send `Origin: null` on same-origin form posts; the hand-written Origin check rejected it. curl tests set a real Origin, so they missed it.
 **Fix**: v0.1.1 sends `Referrer-Policy: same-origin` and uses `http.CrossOriginProtection` (`Sec-Fetch-Site`). Tests now post the headers a browser sends.
+
+## Problem: Discover page shows "app store unavailable"
+**Symptom**: Apps → Discover shows a red box instead of the catalog.
+**Cause**: the Console cannot fetch `raw.githubusercontent.com` (no internet, DNS, or GitHub rate limit). After a failure it waits 2 minutes before retrying; a cached catalog is kept for 6 hours and shown stale on errors.
+**Fix**: check `journalctl -u bedrock-console`; `curl -sI https://raw.githubusercontent.com/truenas/apps/master/catalog.json` from the node.
+
+## Problem: Configure says the app was "edited by hand"
+**Symptom**: Configure on a store app returns 422.
+**Cause**: Edit values removes the `bedrock.io/store-spec` annotation; the form can no longer describe the app.
+**Fix**: keep editing values by hand, or delete and reinstall the app from Discover (volumes on `bedrock-zfs` are deleted with it).

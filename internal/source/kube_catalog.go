@@ -15,6 +15,7 @@ type CatalogApp struct {
 	Resources                                              []AppResource
 	ResourceVersion                                        string
 	Deleting                                               bool
+	Annotations                                            map[string]string
 }
 
 // AppResource is one object the Application manages.
@@ -62,7 +63,7 @@ func (r rawApp) catalogApp(repoAnnotation string) CatalogApp {
 		Values: r.Spec.Source.Helm.Values, Namespace: r.Spec.Destination.Namespace,
 		Sync: r.Status.Sync.Status, Health: r.Status.Health.Status, Phase: r.Status.Operation.Phase,
 		Message: r.Status.Operation.Message, ResourceVersion: r.Metadata.ResourceVersion,
-		Deleting: r.Metadata.DeletionTimestamp != ""}
+		Deleting: r.Metadata.DeletionTimestamp != "", Annotations: r.Metadata.Annotations}
 	if a.Message == "" {
 		a.Message = r.Status.Health.Message
 	}

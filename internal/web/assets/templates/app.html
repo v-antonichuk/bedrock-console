@@ -1,16 +1,19 @@
 {{define "title"}}{{.Name}}{{end}}
 {{define "content"}}
 {{with .App}}
-<h1>App <code>{{.Name}}</code></h1>
+<div class="app-head">{{with $.Icon}}<img src="{{.}}" alt="" width="48" height="48">{{end}}<h1>App <code>{{.Name}}</code></h1></div>
+{{with $.Update}}<p class="notice" role="status">A newer image is in the catalog: <code>{{.}}</code>. <a href="/apps/configure?name={{$.App.Name}}&amp;update=1">Update</a></p>{{end}}
 <section class="card">
   <div class="heading"><h2>Status</h2>
-    <span><a class="button" href="/apps/edit?name={{.Name}}">Edit</a>
+    <span>{{if $.Configurable}}<a class="button" href="/apps/configure?name={{.Name}}">Configure</a> {{end}}<a class="button{{if $.Configurable}} secondary{{end}}" href="/apps/edit?name={{.Name}}">{{if $.Configurable}}Edit values{{else}}Edit{{end}}</a>
     <form method="post" action="/apps/refresh" class="inline">
       <input type="hidden" name="csrf" value="{{$.Session.CSRF}}"><input type="hidden" name="name" value="{{.Name}}">
       <button type="submit">Refresh now</button>
     </form>
     <a class="button danger" href="/apps/delete?name={{.Name}}">Delete</a></span></div>
   <dl class="kv">
+    {{with $.URL}}<dt>Address</dt><dd><a href="{{.}}" rel="noopener">{{.}}</a></dd>{{end}}
+    {{with $.StoreApp}}<dt>From the store</dt><dd><a href="/apps/discover/app?name={{.}}">{{.}}</a>{{with $.Spec}} · image <code>{{.Image}}:{{.Tag}}</code>{{end}}{{if not $.Configurable}} · <span class="warn">values edited by hand; Configure is off</span>{{end}}</dd>{{end}}
     <dt>Chart</dt><dd><code>{{.Chart}}</code> {{.Version}} from {{.Repo}} (<code>{{.RepoURL}}</code>)</dd>
     <dt>Namespace</dt><dd><code>{{.Namespace}}</code></dd>
     <dt>Sync</dt><dd>{{if .Deleting}}<span class="warn">deleting</span>{{else if eq .Sync "Synced"}}<span class="ok">Synced</span>{{else}}<span class="bad">{{or .Sync "Unknown"}}</span>{{end}}</dd>

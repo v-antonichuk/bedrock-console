@@ -5,6 +5,7 @@ import (
 
 	"github.com/v-antonichuk/bedrock-console/internal/catalog"
 	"github.com/v-antonichuk/bedrock-console/internal/source"
+	"github.com/v-antonichuk/bedrock-console/internal/store"
 )
 
 // appPage shows one app's sync and health, Argo CD's messages and the objects it manages.
@@ -26,7 +27,33 @@ func (s *Server) appPage(w http.ResponseWriter, r *http.Request) {
 	}
 	app.Chart = catalog.ChartOf(app.RepoURL, app.Chart)
 	data["App"] = app
+	s.storeStatus(r, app, data)
 	s.render(w, r, "app", http.StatusOK, data)
+}
+
+// storeStatus adds, for an app from the store, its catalog entry, address and any newer image.
+func (s *Server) storeStatus(r *http.Request, app source.CatalogApp, data map[string]any) {
+	catalogName := app.Annotations[store.AppAnnotation]
+	if catalogName == "" || !s.storeOn() {
+		return
+	}
+	data["StoreApp"], data["Configurable"] = catalogName, app.Annotations[store.SpecAnnotation] != ""
+	spec, err := store.DecodeSpec(app.Annotations[store.SpecAnnotation])
+	if err != nil {
+		return
+	}
+	data["Spec"] = spec
+	if spec.Expose && s.Cfg.AppsDomain != "" {
+		data["URL"] = "https://" + s.storeCluster().Host(app.Name)
+	}
+	ctx, cancel := withTimeout(r)
+	defer cancel()
+	if a, err := s.Store.Find(ctx, catalogName); err == nil {
+		data["Icon"] = mediaLink(a.Icon)
+		if d, err := s.Store.Details(ctx, a); err == nil && (d.Spec.Image != spec.Image || d.Spec.Tag != spec.Tag) {
+			data["Update"] = d.Spec.Tag
+		}
+	}
 }
 
 // volumes are the claims Argo CD deletes with the app; on bedrock-zfs that destroys the dataset.

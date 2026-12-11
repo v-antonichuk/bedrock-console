@@ -19,6 +19,7 @@ import (
 	"github.com/v-antonichuk/bedrock-console/internal/catalog"
 	"github.com/v-antonichuk/bedrock-console/internal/config"
 	"github.com/v-antonichuk/bedrock-console/internal/source"
+	"github.com/v-antonichuk/bedrock-console/internal/store"
 )
 
 //go:embed assets
@@ -38,6 +39,7 @@ type Server struct {
 	Kube     *source.Kube // nil when the cluster is not configured
 	Helper   Helper       // nil keeps the Console read-only
 	Catalog  *catalog.Fetcher
+	Store    *store.Store // app store; nil with the Apps page off
 	Log      *slog.Logger
 	Version  string
 	sessions *auth.Sessions
@@ -90,6 +92,9 @@ func (s *Server) Handler() (http.Handler, error) {
 		"GET /apps/new": s.appNewPage, "POST /apps/new": s.appCreate, "GET /apps/app": s.appPage,
 		"GET /apps/edit": s.appEditPage, "POST /apps/edit": s.appUpdate, "POST /apps/refresh": s.appRefresh,
 		"GET /apps/delete": s.appDeletePage, "POST /apps/delete": s.appDelete,
+		"GET /apps/discover": s.discover, "GET /apps/discover/app": s.discoverApp, "GET /apps/media": s.media,
+		"GET /apps/install": s.installPage, "POST /apps/install": s.install,
+		"GET /apps/configure": s.configurePage, "POST /apps/configure": s.configure,
 	} {
 		mux.Handle(path, s.requireAuth(h))
 	}

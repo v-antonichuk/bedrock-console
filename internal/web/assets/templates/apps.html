@@ -1,6 +1,6 @@
 {{define "title"}}Apps{{end}}
 {{define "content"}}
-<h1>Apps</h1>
+<div class="heading"><h1>Apps</h1>{{if .StoreOn}}<a class="button" href="/apps/discover">Discover apps</a>{{end}}</div>
 {{with .Done}}<p class="notice" role="status">{{if or (eq . "added") (eq . "removed")}}Repository{{else}}App{{end}} <code>{{$.DoneName}}</code> {{.}}.</p>{{end}}
 <section class="card">
   <h2>Installed</h2>
@@ -10,16 +10,16 @@
     <thead><tr><th scope="col">App</th><th scope="col">Chart</th><th scope="col">Version</th><th scope="col">Repository</th><th scope="col">Sync</th><th scope="col">Health</th><th scope="col">Actions</th></tr></thead>
     <tbody>
     {{range .Apps}}
-      <tr><th scope="row"><a href="/apps/app?name={{.Name}}">{{.Name}}</a></th>
+      <tr><th scope="row" class="named">{{with index $.Icons .Name}}<img src="{{.}}" alt="" width="20" height="20">{{end}}<a href="/apps/app?name={{.Name}}">{{.Name}}</a></th>
         <td>{{.Chart}}</td><td><code>{{.Version}}</code></td><td>{{.Repo}}</td>
         <td>{{if .Deleting}}<span class="warn">deleting</span>{{else if eq .Sync "Synced"}}<span class="ok">Synced</span>{{else}}<span class="bad">{{or .Sync "Unknown"}}</span>{{end}}</td>
         <td>{{if eq .Health "Healthy"}}<span class="ok">Healthy</span>{{else if eq .Health "Progressing"}}<span class="warn">Progressing</span>{{else}}<span class="bad">{{or .Health "Unknown"}}</span>{{end}}</td>
-        <td class="actions"><a href="/apps/edit?name={{.Name}}">Edit</a> <a class="danger" href="/apps/delete?name={{.Name}}">Delete</a></td></tr>
+        <td class="actions">{{if index .Annotations "bedrock.io/store-spec"}}<a href="/apps/configure?name={{.Name}}">Configure</a>{{else}}<a href="/apps/edit?name={{.Name}}">Edit</a>{{end}} <a class="danger" href="/apps/delete?name={{.Name}}">Delete</a></td></tr>
     {{end}}
     </tbody>
   </table>
   {{else}}
-  <p class="muted">No apps yet. Pick a chart from a repository below.</p>
+  <p class="muted">No apps yet. {{if .StoreOn}}<a href="/apps/discover">Discover apps</a>, or pick{{else}}Pick{{end}} a chart from a repository below.</p>
   {{end}}
 </section>
 <section class="card">

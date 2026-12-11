@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/v-antonichuk/bedrock-console/internal/catalog"
+	"github.com/v-antonichuk/bedrock-console/internal/store"
 )
 
 // deployForm fills versions and the chart's default values for repo/chart at the chosen version.
@@ -28,6 +29,9 @@ func (s *Server) deployForm(w http.ResponseWriter, r *http.Request, status int, 
 		return
 	}
 	repo, ok := catalog.Find(repos, data["RepoName"].(string))
+	if !ok && data["RepoName"] == storeRepo.Name {
+		repo, ok = storeRepo, true
+	}
 	if !ok {
 		data["Errors"] = []string{"no repository named " + data["RepoName"].(string) + "; add it again to change this app"}
 		s.render(w, r, page, http.StatusNotFound, data)
@@ -138,7 +142,9 @@ func (s *Server) appUpdate(w http.ResponseWriter, r *http.Request) {
 		err = errCatalogOff
 	}
 	if err == nil {
-		patch := map[string]any{"metadata": map[string]any{"resourceVersion": r.PostFormValue("rv")},
+		// Hand-edited values no longer match the install form, so Configure is withdrawn.
+		patch := map[string]any{"metadata": map[string]any{"resourceVersion": r.PostFormValue("rv"),
+			"annotations": map[string]any{store.SpecAnnotation: nil}},
 			"spec": map[string]any{"source": map[string]any{"targetRevision": version,
 				"helm": map[string]any{"values": values}}}}
 		err = s.Kube.PatchApplication(ctx, s.Cfg.CatalogNamespace, name, patch)

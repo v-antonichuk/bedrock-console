@@ -1,0 +1,38 @@
+{{define "title"}}{{with .App}}{{.Title}}{{else}}App{{end}}{{end}}
+{{define "content"}}
+<p><a href="/apps/discover">← Discover</a></p>
+{{with .App}}
+<div class="app-head">
+  {{with .Icon}}<img src="{{media .}}" alt="" width="64" height="64">{{end}}
+  <div><h1>{{.Title}}{{if $.Recipe}} <span class="badge recipe">Bedrock</span>{{end}}</h1>
+    <p class="muted">{{range $i, $c := .Categories}}{{if $i}}, {{end}}{{$c}}{{end}}{{with .AppVersion}} · version {{.}}{{end}}{{with .Updated}} · updated {{.}}{{end}}{{with .Home}} · <a href="{{.}}" rel="noopener noreferrer">website</a>{{end}}</p></div>
+</div>
+<section class="card">
+  <p>{{.Description}}</p>
+  {{with $.Details}}
+    {{if .Blockers}}
+    <p class="alert" role="alert">Not available on Bedrock: {{range $i, $b := .Blockers}}{{if $i}}; {{end}}{{$b}}{{end}}. Apps in the cluster get no host access and run with Pod Security baseline.</p>
+    {{else}}
+    <p><a class="button" href="/apps/install?name={{$.App.Name}}">Install</a>
+      <span class="muted small">{{if $.Recipe}}Tested on Bedrock ({{$.Recipe.Tested}}).{{else}}Basic install: review the settings Bedrock read from TrueNAS.{{end}}</span></p>
+    {{end}}
+  {{end}}
+  {{with $.DetailsError}}<p class="warn">Install details could not be read: {{.}}</p>{{end}}
+  {{with $.Recipe}}{{with .Notes}}<ul class="small">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}{{end}}
+</section>
+{{with .Screenshots}}
+<section class="card">
+  <h2>Screenshots</h2>
+  <ul class="shots">
+    {{range .}}<li><a href="{{media .}}" target="_blank" rel="noopener"><img src="{{media .}}" alt="Screenshot of {{$.App.Title}}" loading="lazy"></a></li>{{end}}
+  </ul>
+</section>
+{{end}}
+{{with .Readme}}
+<section class="card readme">
+  <h2>About</h2>
+  {{range .}}<p>{{.}}</p>{{end}}
+</section>
+{{end}}
+{{end}}
+{{end}}

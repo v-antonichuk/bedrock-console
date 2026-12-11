@@ -50,10 +50,11 @@ func ValidateValues(v string) error {
 	return nil
 }
 
-// Install is what the deploy form asks for.
+// Install is what the deploy form asks for. Annotations are added to the Application (app store spec).
 type Install struct {
 	Name, Chart, Version, Values string
 	Repo                         Repo
+	Annotations                  map[string]string
 }
 
 // Source is the Argo CD source of a chart: native OCI (repoURL oci://…/chart, path ".") or an HTTPS
@@ -71,6 +72,10 @@ func Source(repo Repo, chart, version, values, release string) map[string]any {
 
 // Application is the Argo CD Application for in, created in the catalog namespace.
 func Application(namespace string, in Install) map[string]any {
+	annotations := map[string]any{RepoAnnotation: in.Repo.Name}
+	for k, v := range in.Annotations {
+		annotations[k] = v
+	}
 	labels := map[string]any{"bedrock.io/catalog": "true"}
 	for k, v := range PodSecurity {
 		labels[k] = v
@@ -81,7 +86,7 @@ func Application(namespace string, in Install) map[string]any {
 		"metadata": map[string]any{
 			"name": in.Name, "namespace": namespace,
 			"labels":      map[string]any{"app.kubernetes.io/managed-by": ManagedBy},
-			"annotations": map[string]any{RepoAnnotation: in.Repo.Name},
+			"annotations": annotations,
 			// Deleting the Application deletes what it deployed.
 			"finalizers": []any{"resources-finalizer.argocd.argoproj.io"},
 		},

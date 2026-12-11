@@ -53,6 +53,15 @@ func bjwsRepo(t *testing.T) *httptest.Server {
 }
 
 func newCatalogServer(t *testing.T, enabled bool) (*httptest.Server, *kubeStore) {
+	return newCatalogServerOpts(t, enabled, nil)
+}
+
+// newCatalogServerWith is an enabled catalog server with extra settings.
+func newCatalogServerWith(t *testing.T, adjust func(*Server)) (*httptest.Server, *kubeStore) {
+	return newCatalogServerOpts(t, true, adjust)
+}
+
+func newCatalogServerOpts(t *testing.T, enabled bool, adjust func(*Server)) (*httptest.Server, *kubeStore) {
 	repo := bjwsRepo(t)
 	store := &kubeStore{objects: map[string]map[string]any{reposCMPath: {
 		"metadata": map[string]any{"name": "catalog-repos", "resourceVersion": "1"},
@@ -64,6 +73,9 @@ func newCatalogServer(t *testing.T, enabled bool) (*httptest.Server, *kubeStore)
 		if enabled {
 			s.Cfg.CatalogNamespace = catalogNS
 			s.Catalog = &catalog.Fetcher{Client: repo.Client()}
+		}
+		if adjust != nil {
+			adjust(s)
 		}
 	})
 	return srv, store

@@ -1,0 +1,32 @@
+{{define "title"}}Discover apps{{end}}
+{{define "content"}}
+<h1>Discover apps</h1>
+<form method="get" action="/apps/discover" class="search" role="search">
+  <label for="q" class="visually-hidden">Search apps</label>
+  <input id="q" name="q" value="{{.Q}}" placeholder="Search apps" autocomplete="off">
+  <label for="category" class="visually-hidden">Category</label>
+  <select id="category" name="category">
+    <option value="">All categories</option>
+    {{range .Categories}}<option value="{{.}}" {{if eq . $.Category}}selected{{end}}>{{.}}</option>{{end}}
+  </select>
+  <button type="submit">Search</button>
+</form>
+{{if .Apps}}
+<p class="muted small">{{.Total}} apps{{if gt .Pages 1}} · page {{.Page}} of {{.Pages}}{{end}}. <span class="badge recipe">Bedrock</span> apps are tested here with a tailored form; the others install from their TrueNAS settings, which you review first.</p>
+<ul class="apps-grid">
+  {{range .Apps}}
+  <li><a class="app-card" href="/apps/discover/app?name={{.Name}}">
+    {{with .Icon}}<img src="{{media .}}" alt="" width="48" height="48" loading="lazy">{{else}}<span class="icon-blank"></span>{{end}}
+    <span class="app-card-text"><strong>{{.Title}}</strong>
+      <span class="muted small">{{range $i, $c := .Categories}}{{if $i}}, {{end}}{{$c}}{{end}}{{with .AppVersion}} · {{.}}{{end}}</span>
+      <span class="small clamp">{{.Description}}</span>
+      {{if .Recipe}}<span class="badge recipe">Bedrock</span>{{end}}</span>
+  </a></li>
+  {{end}}
+</ul>
+<nav class="pager" aria-label="Pages">{{with .Prev}}<a href="{{.}}">← Previous</a>{{end}} {{with .Next}}<a href="{{.}}">Next →</a>{{end}}</nav>
+{{else if not .Errors}}
+<p class="muted">No app matches. <a href="/apps/discover">Show all</a>.</p>
+{{end}}
+<p class="muted small">App information, icons and screenshots: the <a href="https://github.com/truenas/apps" rel="noopener noreferrer">TrueNAS apps catalog</a> (LGPL-3.0). Bedrock installs them into the cluster with its own forms; TrueNAS is not involved.</p>
+{{end}}

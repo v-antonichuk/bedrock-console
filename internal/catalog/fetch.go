@@ -116,6 +116,12 @@ func (f *Fetcher) get(ctx context.Context, url string, limit int64, hdr map[stri
 	return body, resp.Header, nil
 }
 
+// Get fetches a public HTTPS URL, reading at most limit bytes (the app store's source of catalog files).
+func (f *Fetcher) Get(ctx context.Context, url string, limit int64) ([]byte, error) {
+	body, _, err := f.get(ctx, url, limit, nil)
+	return body, err
+}
+
 // Versions lists a chart's versions, newest first.
 func (f *Fetcher) Versions(ctx context.Context, repo Repo, chart string) ([]string, error) {
 	if err := validChart(chart); err != nil {

@@ -1,5 +1,18 @@
 # Changelog
 
+## [v0.5.0] - 11 Dec 2026
+
+### Added
+- App store (Apps → Discover): TrueNAS catalog apps with icons, screenshots, readme, categories and search; ADR 0004
+- Install and Configure forms for single-container apps: image, tag, port, user, env, ZFS volumes, NAS media share (ro/rw), public address, memory limit; installs use the bjw-s `app-template` chart
+- Ten tested Bedrock recipes (jellyfin, sonarr, radarr, lidarr, prowlarr, qbittorrent, navidrome, actual-budget, uptime-kuma, vaultwarden)
+- Apps that cannot run under Pod Security baseline or need several containers are listed with the reason
+- Config options `apps_domain`, `nfs_server`, `media_export`, `media_gid`, `timezone`, `app_template_version`
+
+### Security
+- Catalog images are proxied from `media.sys.truenas.net` only (https, fixed path pattern, 5 MiB limit, sandbox CSP)
+- Store pods drop all capabilities, add only baseline ones, run with `allowPrivilegeEscalation: false` and RuntimeDefault seccomp
+
 ## [v0.4.1] - 10 Dec 2026
 
 ### Security

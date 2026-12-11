@@ -1,0 +1,362 @@
+{
+ "stable": {},
+ "community": {
+  "jellyfin": {
+   "app_readme": "<h1>Jellyfin</h1> <p><a href=\"https://jellyfin.org/\">Jellyfin</a> is a Free Software Media System that puts you in control of managing and streaming your media.</p> <!-- x-readme:warnings:start -->  <p><strong>!!! WARNING !!!</strong></p> <p>This application can be granted additional elevated permissions beyond standard containerization protections, depending on the configuration. Use at your own risk.</p> <p>The following additional privileges may be enabled from installing this application:</p> <p>\u2022 Host Networking</p> <!-- x-readme:warnings:end -->",
+   "categories": [
+    "media"
+   ],
+   "description": "Jellyfin is a Free Software Media System that puts you in control of managing and streaming your media.",
+   "healthy": true,
+   "healthy_error": null,
+   "home": "https://jellyfin.org/",
+   "location": "/__w/apps/apps/trains/community/jellyfin",
+   "latest_version": "1.3.27",
+   "latest_app_version": "12.4",
+   "latest_human_version": "12.4_1.3.27",
+   "last_update": "2026-12-04 13:22:48",
+   "name": "jellyfin",
+   "recommended": false,
+   "title": "Jellyfin",
+   "maintainers": [
+    {
+     "email": "dev@truenas.com",
+     "name": "truenas",
+     "url": "https://www.truenas.com/"
+    }
+   ],
+   "tags": [
+    "entertainment",
+    "movies",
+    "series",
+    "tv",
+    "media",
+    "streaming"
+   ],
+   "screenshots": [
+    "https://media.sys.truenas.net/apps/jellyfin/screenshots/screenshot1.png",
+    "https://media.sys.truenas.net/apps/jellyfin/screenshots/screenshot2.png"
+   ],
+   "sources": [
+    "https://apps.truenas.com/catalog/jellyfin_community/",
+    "https://jellyfin.org/"
+   ],
+   "icon_url": "https://media.sys.truenas.net/apps/jellyfin/icons/icon.svg",
+   "capabilities": [],
+   "run_as_context": [
+    {
+     "description": "Container [jellyfin] can run as any non-root user and group.",
+     "gid": 568,
+     "group_name": "Host group is [apps]",
+     "uid": 568,
+     "user_name": "Host user is [apps]"
+    }
+   ],
+   "risks": [
+    {
+     "key": "host_network",
+     "label": "Host Networking"
+    }
+   ]
+  },
+  "bazarr": {
+   "app_readme": "<h1>Bazarr</h1> <p><a href=\"https://www.bazarr.media/\">Bazarr</a> is a companion application to Sonarr and Radarr. It manages and downloads subtitles based on your requirements.</p> <!-- x-readme:warnings:start -->  <p><strong>!!! WARNING !!!</strong></p> <p>This application can be granted additional elevated permissions beyond standard containerization protections, depending on the configuration. Use at your own risk.</p> <p>The following additional privileges may be enabled from installing this application:</p> <p>\u2022 Host Networking</p> <!-- x-readme:warnings:end -->",
+   "categories": [
+    "media"
+   ],
+   "description": "Bazarr is a companion application to Sonarr and Radarr. It manages and downloads subtitles based on your requirements.",
+   "healthy": true,
+   "healthy_error": null,
+   "home": "https://www.bazarr.media",
+   "location": "/__w/apps/apps/trains/community/bazarr",
+   "latest_version": "1.3.22",
+   "latest_app_version": "1.6.2",
+   "latest_human_version": "1.6.2_1.3.22",
+   "last_update": "2026-12-04 13:22:48",
+   "name": "bazarr",
+   "recommended": false,
+   "title": "Bazarr",
+   "maintainers": [
+    {
+     "email": "dev@truenas.com",
+     "name": "truenas",
+     "url": "https://www.truenas.com/"
+    }
+   ],
+   "tags": [
+    "media",
+    "subtitles"
+   ],
+   "screenshots": [
+    "https://media.sys.truenas.net/apps/bazarr/screenshots/screenshot1.png",
+    "https://media.sys.truenas.net/apps/bazarr/screenshots/screenshot2.png"
+   ],
+   "sources": [
+    "https://apps.truenas.com/catalog/bazarr_community/",
+    "https://github.com/home-operations/containers/tree/main/apps/bazarr",
+    "https://github.com/morpheus65535/bazarr"
+   ],
+   "icon_url": "https://media.sys.truenas.net/apps/bazarr/icons/icon.png",
+   "capabilities": [],
+   "run_as_context": [
+    {
+     "description": "Container [bazarr] can run as any non-root user and group.",
+     "gid": 568,
+     "group_name": "Host group is [apps]",
+     "uid": 568,
+     "user_name": "Host user is [apps]"
+    }
+   ],
+   "risks": [
+    {
+     "key": "host_network",
+     "label": "Host Networking"
+    }
+   ]
+  },
+  "vaultwarden": {
+   "app_readme": "<h1>Vaultwarden</h1> <p><a href=\"https://github.com/dani-garcia/vaultwarden\">Vaultwarden</a> Alternative implementation of the <strong>Bitwarden</strong> server API written in Rust and compatible with upstream Bitwarden clients</p>",
+   "categories": [
+    "security"
+   ],
+   "description": "Alternative implementation of the Bitwarden server API written in Rust and compatible with upstream Bitwarden clients.",
+   "healthy": true,
+   "healthy_error": null,
+   "home": "https://github.com/dani-garcia/vaultwarden",
+   "location": "/__w/apps/apps/trains/community/vaultwarden",
+   "latest_version": "1.6.60",
+   "latest_app_version": "1.37.5",
+   "latest_human_version": "1.37.5_1.6.60",
+   "last_update": "2026-12-09 17:45:05",
+   "name": "vaultwarden",
+   "recommended": false,
+   "title": "Vaultwarden",
+   "maintainers": [
+    {
+     "email": "dev@truenas.com",
+     "name": "truenas",
+     "url": "https://www.truenas.com/"
+    }
+   ],
+   "tags": [
+    "password",
+    "manager"
+   ],
+   "screenshots": [
+    "https://media.sys.truenas.net/apps/vaultwarden/screenshots/screenshot1.png"
+   ],
+   "sources": [
+    "https://apps.truenas.com/catalog/vaultwarden_community/",
+    "https://github.com/dani-garcia/vaultwarden"
+   ],
+   "icon_url": "https://media.sys.truenas.net/apps/vaultwarden/icons/icon.svg",
+   "capabilities": [],
+   "run_as_context": [
+    {
+     "description": "Container [postgres] runs as non-root user and group.",
+     "gid": 999,
+     "group_name": "Host group is [docker]",
+     "uid": 999,
+     "user_name": "Host user is [netdata]"
+    },
+    {
+     "description": "Container [vaultwarden] can run as any non-root user and group.",
+     "gid": 568,
+     "group_name": "Host group is [apps]",
+     "uid": 568,
+     "user_name": "Host user is [apps]"
+    }
+   ],
+   "risks": []
+  },
+  "immich": {
+   "app_readme": "<h1>Immich</h1> <p><a href=\"https://immich.app\">Immich</a> - Self-hosted backup solution for photos and videos on mobile device</p>",
+   "categories": [
+    "media"
+   ],
+   "description": "Immich is a self-hosted photo and video backup solution directly from your mobile phone.",
+   "healthy": true,
+   "healthy_error": null,
+   "home": "https://immich.app",
+   "location": "/__w/apps/apps/trains/community/immich",
+   "latest_version": "1.14.79",
+   "latest_app_version": "v3.4.2",
+   "latest_human_version": "v3.4.2_1.14.79",
+   "last_update": "2026-12-09 17:45:05",
+   "name": "immich",
+   "recommended": false,
+   "title": "Immich",
+   "maintainers": [
+    {
+     "email": "dev@truenas.com",
+     "name": "truenas",
+     "url": "https://www.truenas.com/"
+    }
+   ],
+   "tags": [
+    "photos",
+    "backup"
+   ],
+   "screenshots": [],
+   "sources": [
+    "https://apps.truenas.com/catalog/immich_community/",
+    "https://github.com/immich-app/immich",
+    "https://immich.app"
+   ],
+   "icon_url": "https://media.sys.truenas.net/apps/immich/icons/icon.svg",
+   "capabilities": [],
+   "run_as_context": [
+    {
+     "description": "Container [machine-learning] can run as any non-root user and group.",
+     "gid": 568,
+     "group_name": "Host group is [apps]",
+     "uid": 568,
+     "user_name": "Host user is [apps]"
+    },
+    {
+     "description": "Container [pgvecto] runs as non-root user and group.",
+     "gid": 999,
+     "group_name": "Host group is [docker]",
+     "uid": 999,
+     "user_name": "Host user is [netdata]"
+    },
+    {
+     "description": "Container [redis] can run as any non-root user and group.",
+     "gid": 568,
+     "group_name": "Host group is [apps]",
+     "uid": 568,
+     "user_name": "Host user is [apps]"
+    },
+    {
+     "description": "Container [server] can run as any non-root user and group.",
+     "gid": 568,
+     "group_name": "Host group is [apps]",
+     "uid": 568,
+     "user_name": "Host user is [apps]"
+    }
+   ],
+   "risks": []
+  },
+  "uptime-kuma": {
+   "app_readme": "<h1>Uptime Kuma</h1> <p><a href=\"https://github.com/louislam/uptime-kuma\">Uptime Kuma</a> - A fancy self-hosted monitoring tool</p> <p>Uptime Kuma is an easy-to-use self-hosted monitoring tool.</p> <!-- x-readme:warnings:start -->  <p><strong>!!! WARNING !!!</strong></p> <p>This application can be granted additional elevated permissions beyond standard containerization protections, depending on the configuration. Use at your own risk.</p> <p>The following additional privileges may be enabled from installing this application:</p> <p>\u2022 Docker Socket Access</p> <p>\u2022 Host Networking</p> <!-- x-readme:warnings:end -->",
+   "categories": [
+    "monitoring"
+   ],
+   "description": "A fancy self-hosted monitoring tool",
+   "healthy": true,
+   "healthy_error": null,
+   "home": "https://github.com/louislam/uptime-kuma",
+   "location": "/__w/apps/apps/trains/community/uptime-kuma",
+   "latest_version": "1.2.32",
+   "latest_app_version": "2.5.13",
+   "latest_human_version": "2.5.13_1.2.32",
+   "last_update": "2026-12-04 13:22:48",
+   "name": "uptime-kuma",
+   "recommended": false,
+   "title": "Uptime Kuma",
+   "maintainers": [
+    {
+     "email": "dev@truenas.com",
+     "name": "truenas",
+     "url": "https://www.truenas.com/"
+    }
+   ],
+   "tags": [
+    "uptime",
+    "monitor"
+   ],
+   "screenshots": [
+    "https://media.sys.truenas.net/apps/uptime-kuma/screenshots/screenshot1.jpg",
+    "https://media.sys.truenas.net/apps/uptime-kuma/screenshots/screenshot2.jpg"
+   ],
+   "sources": [
+    "https://apps.truenas.com/catalog/uptime-kuma_community/",
+    "https://github.com/louislam/uptime-kuma"
+   ],
+   "icon_url": "https://media.sys.truenas.net/apps/uptime-kuma/icons/icon.svg",
+   "capabilities": [
+    {
+     "description": "Uptime Kuma is able to use raw and packet sockets",
+     "name": "NET_RAW"
+    }
+   ],
+   "run_as_context": [
+    {
+     "description": "Container [uptime-kuma] runs as root user and group.",
+     "gid": 0,
+     "group_name": "Host group is [root]",
+     "uid": 0,
+     "user_name": "Host user is [root]"
+    }
+   ],
+   "risks": [
+    {
+     "key": "docker_access",
+     "label": "Docker Socket Access"
+    },
+    {
+     "key": "host_network",
+     "label": "Host Networking"
+    }
+   ]
+  }
+ },
+ "test": {
+  "nginx": {
+   "app_readme": "<h1>Nginx</h1> <p>It is a test app</p>",
+   "categories": [
+    "networking"
+   ],
+   "description": "Nginx description",
+   "healthy": true,
+   "healthy_error": null,
+   "home": "https://nginx.org/",
+   "location": "/__w/apps/apps/trains/test/nginx",
+   "latest_version": "1.0.12",
+   "latest_app_version": "v1",
+   "latest_human_version": "v1_1.0.12",
+   "last_update": "2026-10-20 14:38:45",
+   "name": "nginx",
+   "recommended": false,
+   "title": "Nginx",
+   "maintainers": [
+    {
+     "email": "dev@ixsystems.com",
+     "name": "truenas",
+     "url": "https://www.truenas.com/"
+    }
+   ],
+   "tags": [
+    "dns",
+    "adblock"
+   ],
+   "screenshots": [
+    "https://media.sys.truenas.net/apps/adguard-home/screenshots/screenshot1.png",
+    "https://media.sys.truenas.net/apps/adguard-home/screenshots/screenshot2.png"
+   ],
+   "sources": [
+    "https://github.com/AdguardTeam/AdGuardHome",
+    "https://hub.docker.com/r/adguard/adguardhome"
+   ],
+   "icon_url": "https://media.sys.truenas.net/apps/ix-app/icons/icon.webp",
+   "capabilities": [
+    {
+     "description": "Just here as an example",
+     "name": "NET_RAW"
+    }
+   ],
+   "run_as_context": [
+    {
+     "description": "Test app.",
+     "gid": 0,
+     "group_name": "root",
+     "uid": 0,
+     "user_name": "root"
+    }
+   ],
+   "risks": []
+  }
+ },
+ "dev": {},
+ "enterprise": {}
+}

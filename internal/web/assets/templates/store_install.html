@@ -1,0 +1,94 @@
+{{define "title"}}{{if .Configure}}Configure {{.AppName}}{{else}}Install {{with .App}}{{.Title}}{{end}}{{end}}{{end}}
+{{define "content"}}
+<p>{{if .Configure}}<a href="/apps/app?name={{.AppName}}">← {{.AppName}}</a>{{else}}{{with .App}}<a href="/apps/discover/app?name={{.Name}}">← {{.Title}}</a>{{end}}{{end}}</p>
+<h1>{{if .Configure}}Configure <code>{{.AppName}}</code>{{else}}Install {{with .App}}{{.Title}}{{end}}{{end}}</h1>
+{{with .Form}}
+<section class="card form wide">
+  {{with $.Error}}<p class="alert" role="alert">{{.}}</p>{{end}}
+  {{with $.Update}}{{if $.Updating}}<p class="notice" role="status">The image below is the catalog's current one, <code>{{.}}</code>. Save to update.</p>{{else}}<p class="notice" role="status">The catalog has a newer image: <code>{{.}}</code>. <a href="/apps/configure?name={{$.AppName}}&amp;update=1">Use it</a></p>{{end}}{{end}}
+  {{with $.Warnings}}<div class="warn-box"><p><strong>Check before installing</strong></p><ul class="small">{{range .}}<li>{{.}}</li>{{end}}</ul></div>{{end}}
+  <form method="post" action="{{if $.Configure}}/apps/configure{{else}}/apps/install{{end}}">
+    <input type="hidden" name="csrf" value="{{$.Session.CSRF}}">
+    {{if $.Configure}}<input type="hidden" name="name" value="{{$.AppName}}"><input type="hidden" name="rv" value="{{$.RV}}">
+    {{else}}
+    {{with $.App}}<input type="hidden" name="app" value="{{.Name}}">{{end}}
+    <label for="name">App name</label>
+    <input id="name" name="name" value="{{$.AppName}}" required maxlength="40" pattern="[a-z]([a-z0-9-]*[a-z0-9])?" autocomplete="off" aria-describedby="name-hint">
+    <p id="name-hint" class="muted small">Namespace <code>app-&lt;name&gt;</code>{{if $.Cluster.Domain}} and address <code>https://&lt;name&gt;.{{$.Cluster.Domain}}</code>{{end}}. Cannot change later.</p>
+    {{end}}
+
+    {{with $.Recipe}}{{range .Questions}}
+    {{$v := index $.Form.Answers .Key}}
+    {{if eq .Type "bool"}}
+    <label class="check"><input type="checkbox" name="q_{{.Key}}" {{if eq $v "true"}}checked{{end}}> {{.Label}}</label>
+    {{else if eq .Type "select"}}
+    <label for="q_{{.Key}}">{{.Label}}</label>
+    <select id="q_{{.Key}}" name="q_{{.Key}}">{{range .Options}}<option {{if eq . $v}}selected{{end}}>{{.}}</option>{{end}}</select>
+    {{else}}
+    <label for="q_{{.Key}}">{{.Label}}</label>
+    <input id="q_{{.Key}}" name="q_{{.Key}}" type="{{if eq .Type "password"}}password{{else}}text{{end}}" value="{{$v}}" autocomplete="off">
+    {{end}}
+    {{with .Description}}<p class="muted small">{{.}}</p>{{end}}
+    {{end}}{{end}}
+
+    {{if $.Cluster.Domain}}
+    <label class="check"><input type="checkbox" name="expose" {{if .Spec.Expose}}checked{{end}}> Publish the web UI over HTTPS</label>
+    <p class="muted small">At <code>https://&lt;name&gt;.{{$.Cluster.Domain}}</code> with a Bedrock CA certificate, through Traefik. Off: reachable inside the cluster only.</p>
+    {{end}}
+
+    {{if $.MediaOn}}
+    <label for="media">NAS media share</label>
+    <select id="media" name="media" aria-describedby="media-hint">
+      <option value="" {{if eq .Spec.Media ""}}selected{{end}}>Not mounted</option>
+      <option value="ro" {{if eq .Spec.Media "ro"}}selected{{end}}>Read-only</option>
+      <option value="rw" {{if eq .Spec.Media "rw"}}selected{{end}}>Read and write (as group bedrock-nas)</option>
+    </select>
+    <label for="media_path">Mounted at</label>
+    <input id="media_path" name="media_path" value="{{or .Spec.MediaPath "/media"}}" autocomplete="off">
+    <p id="media-hint" class="muted small">The same files NAS users see over SMB and NFS.</p>
+    {{end}}
+
+    <fieldset><legend>Storage</legend>
+    <p class="muted small">Each volume is a ZFS dataset on the apps pool (class <code>bedrock-zfs</code>), covered by snapshots and the nightly backup. It is deleted with the app. Temporary volumes live in memory or on the node and are emptied on restart.</p>
+    <table class="vols">
+      <thead><tr><th scope="col">Name</th><th scope="col">Mount path</th><th scope="col">Size</th><th scope="col">Temporary</th></tr></thead>
+      <tbody>
+      {{range $i, $v := .Rows}}
+        <tr><td><input name="vol_name_{{$i}}" value="{{$v.Name}}" aria-label="Volume {{add $i 1}} name" autocomplete="off"></td>
+          <td><input name="vol_path_{{$i}}" value="{{$v.Path}}" aria-label="Volume {{add $i 1}} mount path" autocomplete="off"></td>
+          <td><input name="vol_size_{{$i}}" value="{{$v.Size}}" placeholder="10Gi" aria-label="Volume {{add $i 1}} size" autocomplete="off"></td>
+          <td><input type="checkbox" name="vol_temp_{{$i}}" {{if $v.Temp}}checked{{end}} aria-label="Volume {{add $i 1}} is temporary"></td></tr>
+      {{end}}
+      </tbody>
+    </table>
+    <p class="muted small">Clear a row's name and path to remove it. Sizes can grow later, not shrink.</p>
+    </fieldset>
+
+    <details {{if not $.Recipe}}open{{end}}>
+      <summary>Container</summary>
+      <label for="image">Image</label>
+      <input id="image" name="image" value="{{.Spec.Image}}" required autocomplete="off">
+      <label for="tag">Tag</label>
+      <input id="tag" name="tag" value="{{.Spec.Tag}}" required autocomplete="off">
+      <label for="port">Web port (inside the container)</label>
+      <input id="port" name="port" value="{{if .Spec.Port}}{{.Spec.Port}}{{end}}" required inputmode="numeric" autocomplete="off">
+      <label class="check"><input type="checkbox" name="run_as_user" {{if .Spec.RunAsUser}}checked{{end}}> Run as this user and group</label>
+      <div class="pair"><span><label for="uid">User id</label><input id="uid" name="uid" value="{{.Spec.UID}}" inputmode="numeric"></span>
+        <span><label for="gid">Group id</label><input id="gid" name="gid" value="{{.Spec.GID}}" inputmode="numeric"></span></div>
+      <p class="muted small">Unchecked, the image's own user runs (often root that drops to PUID/PGID). Volumes get the group id either way.</p>
+      <label for="env">Environment</label>
+      <textarea id="env" name="env" rows="8" spellcheck="false" aria-describedby="env-hint">{{.EnvText}}</textarea>
+      <p id="env-hint" class="muted small">One <code>NAME=value</code> per line. An empty <code>TZ</code> uses the Node's time zone ({{$.Cluster.Timezone}}). Values are stored in the Argo CD Application.</p>
+      <label for="memory">Memory limit</label>
+      <input id="memory" name="memory" value="{{.Spec.Memory}}" placeholder="none, or e.g. 2Gi" autocomplete="off">
+      {{if or .Spec.Command .Spec.Args .Spec.Caps}}<p class="muted small">From the catalog, not editable here:
+        {{with .Spec.Command}}command <code>{{range .}}{{.}} {{end}}</code>{{end}}
+        {{with .Spec.Args}}arguments <code>{{range .}}{{.}} {{end}}</code>{{end}}
+        {{with .Spec.Caps}}capabilities <code>{{range .}}{{.}} {{end}}</code>{{end}}</p>{{end}}
+    </details>
+    <p class="muted small">Every container drops all Linux capabilities except those listed, cannot gain privileges, and runs under Pod Security baseline in its own namespace.</p>
+    <div class="buttons"><button type="submit">{{if $.Configure}}Save{{else}}Install{{end}}</button> <a href="{{if $.Configure}}/apps/app?name={{$.AppName}}{{else}}/apps/discover{{end}}">Cancel</a></div>
+  </form>
+</section>
+{{end}}
+{{end}}

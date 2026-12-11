@@ -1,0 +1,5 @@
+name: prowlarr
+tested: "2026-12-11"
+volume_sizes: { config: 2Gi }
+notes:
+  - Add Sonarr, Radarr and Lidarr under Settings → Apps with their cluster addresses, e.g. http://sonarr.app-sonarr:<port>.

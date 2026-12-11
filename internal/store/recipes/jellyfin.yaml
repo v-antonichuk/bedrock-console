@@ -1,0 +1,16 @@
+name: jellyfin
+tested: "2026-12-11"
+volume_sizes: { config: 5Gi, cache: 20Gi }
+volumes:
+  - { name: transcodes, path: /cache/transcodes, temp: true }
+media: /media
+media_mode: ro
+notes:
+  - The library is the NAS media share at /media (read-only). Add folders in Dashboard → Libraries.
+  - Hardware transcoding needs host devices, which app namespaces do not get.
+questions:
+  - key: published_url
+    label: Published server URL
+    description: Optional. The address clients see, e.g. https://jellyfin.bedrock.example.com.
+    type: text
+    env: JELLYFIN_PublishedServerUrl

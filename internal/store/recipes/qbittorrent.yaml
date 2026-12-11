@@ -1,0 +1,10 @@
+name: qbittorrent
+tested: "2026-12-11"
+volume_sizes: { config: 2Gi }
+drop_volumes: [downloads]
+media: /media
+media_mode: rw
+notes:
+  - Downloads go to the NAS media share; set the save path to a folder under /media.
+  - The torrent port is not reachable from outside the cluster (ClusterIP only), so peers cannot connect in.
+  - The first login password is printed in the pod log (Headlamp → namespace app-<name> → logs).

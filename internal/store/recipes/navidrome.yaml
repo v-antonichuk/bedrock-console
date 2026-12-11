@@ -1,0 +1,15 @@
+name: navidrome
+tested: "2026-12-11"
+volume_sizes: { data: 5Gi }
+drop_volumes: [music]
+media: /music
+media_mode: ro
+notes:
+  - The music library is the NAS media share, mounted read-only at /music.
+questions:
+  - key: scan_schedule
+    label: Library scan schedule
+    description: How often to scan /music for changes (Go duration or cron, e.g. 1h).
+    type: text
+    env: ND_SCANSCHEDULE
+    default: 1h

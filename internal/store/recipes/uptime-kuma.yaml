@@ -1,0 +1,6 @@
+name: uptime-kuma
+tested: "2026-12-11"
+volume_sizes: { data: 2Gi }
+caps: []
+notes:
+  - Ping (ICMP) monitors need NET_RAW, which Pod Security baseline does not allow; use HTTP or TCP monitors.
